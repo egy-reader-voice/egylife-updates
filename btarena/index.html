@@ -9785,17 +9785,17 @@ reg(raceGame({id:'pingpong',name:'بنج بونج',icon:'🏓',col:1,hint:'حر�
  serve(1);
  return{ptr:function(x,y,ty){if(S.dead)return;S.px=Math.max(34,Math.min(326,x))},
  tick:function(dt){if(S.dead)return;S.t+=dt;
-  var asp=82+S.t*1.1;
+  var asp=72+S.t;
   if(S.ax<S.bx-4)S.ax=Math.min(S.bx,S.ax+asp*dt);
   else if(S.ax>S.bx+4)S.ax=Math.max(S.bx,S.ax-asp*dt);
   S.bx+=S.bvx*dt;S.by+=S.bvy*dt;
   if(S.bx<12){S.bx=12;S.bvx=Math.abs(S.bvx)}
   if(S.bx>348){S.bx=348;S.bvx=-Math.abs(S.bvx)}
-  if(S.bvy<0&&S.by<46&&Math.abs(S.bx-S.ax)<31&&S.by>20){
-   S.by=46;S.bvy=Math.abs(S.bvy)*1.045;S.bvx+=(S.bx-S.ax)*3.4;env.snd('tap')}
+  if(S.bvy<0&&S.by<116&&Math.abs(S.bx-S.ax)<28&&S.by>90){
+   S.by=116;S.bvy=Math.abs(S.bvy)*1.06;S.bvx+=(S.bx-S.ax)*3.4;env.snd('tap')}
   if(S.bvy>0&&S.by>452&&Math.abs(S.bx-S.px)<36&&S.by<478){
    S.by=452;S.bvy=-Math.abs(S.bvy)*1.045;S.bvx+=(S.bx-S.px)*3.4;env.snd('coin')}
-  if(S.by<8){S.sc++;serve(1)}
+  if(S.by<78){S.sc++;serve(1)}
   if(S.by>492){serve(-1)}
   if(S.t>=45)S.dead=true},
  auto:function(){if(S.dead)return;S.px=Math.max(34,Math.min(326,S.bx))},
@@ -9804,23 +9804,22 @@ reg(raceGame({id:'pingpong',name:'بنج بونج',icon:'🏓',col:1,hint:'حر�
   var g=c.createLinearGradient(0,0,0,500);g.addColorStop(0,'#0b3d2e');g.addColorStop(1,'#052017');
   c.fillStyle=g;c.fillRect(0,0,W,500);
   c.strokeStyle='rgba(255,255,255,.55)';c.lineWidth=2;c.setLineDash([10,8]);
-  c.beginPath();c.moveTo(0,250);c.lineTo(W,250);c.stroke();c.setLineDash([]);
+  c.beginPath();c.moveTo(0,285);c.lineTo(W,285);c.stroke();c.setLineDash([]);
   c.strokeStyle='rgba(255,255,255,.3)';rr(c,6,6,W-12,488,8);c.stroke();
   function pad(x,y,col){var g2=c.createLinearGradient(x-34,y,x+34,y);
    g2.addColorStop(0,col[0]);g2.addColorStop(.5,col[1]);g2.addColorStop(1,col[0]);
    c.fillStyle=g2;rr(c,x-34,y-7,68,14,7);c.fill();
    c.strokeStyle='rgba(255,255,255,.6)';c.lineWidth=1.5;rr(c,x-34,y-7,68,14,7);c.stroke()}
-  pad(S.ax,32,['#c92a2a','#ff8787']);
+  pad(S.ax,102,['#c92a2a','#ff8787']);
   pad(S.px,468,['#1864ab','#74c0fc']);
   var bg=c.createRadialGradient(S.bx-3,S.by-3,1,S.bx,S.by,10);
   bg.addColorStop(0,'#fff');bg.addColorStop(1,'#fab005');
   c.fillStyle=bg;c.beginPath();c.arc(S.bx,S.by,9,0,7);c.fill();
   c.strokeStyle='rgba(0,0,0,.3)';c.lineWidth=1.5;c.beginPath();c.arc(S.bx,S.by,9,0,7);c.stroke();
-  txt(c,'رد الكورة بالمضرب الأزرق',W/2,496,12,'#b9d8c9');
   hud(c,S.sc,peer,dn)}}}}));
 
 /* --- حارس مرمى (S5 picked — goalkeeper penalty saves vs same-seed shots) --- */
-reg(raceGame({id:'keeper',name:'حارس مرمى',icon:'🧤',col:1,hint:'إنت الحارس! التسديدات جاية على 3 اتجاهات: شمال نص يمين. دوس على الاتجاه الصح قبل ما الكورة توصل عشان تصدها. كل تصدي نقطة',make:function(env){
+reg(raceGame({id:'keeper',name:'الحارس',icon:'🧤',col:1,hint:'إنت الحارس! التسديدات جاية على 3 اتجاهات: شمال نص يمين. دوس على الاتجاه الصح قبل ما الكورة توصل عشان تصدها. كل تصدي نقطة',make:function(env){
  var ZX=[90,180,270];
  var S={shots:[],nxt:1.1,sc:0,dead:false,t:0,dive:-1,dt2:0,miss:0};
  function spawn(){S.shots.push({z:(env.rnd()*3)|0,y:60,sp:300+S.t*3.5,done:false});
@@ -9863,7 +9862,7 @@ reg(raceGame({id:'keeper',name:'حارس مرمى',icon:'🧤',col:1,hint:'إن�
   hud(c,S.sc,peer,dn)}}}}));
 
 /* --- تصادم (S6 picked — bumper cars arena vs same-seed AI cars) --- */
-reg(raceGame({id:'bumper',name:'تصادم',icon:'🚗',col:1,hint:'دوس يمين أو شمال عشان تلف عربيتك — العربية ماشية لوحدها. اخبط عربيات المنافسين عشان تسجل نقط. كل خبطة نقطة',make:function(env){
+reg(raceGame({id:'bumper',name:'تصادم',icon:'🚗',col:1,hint:'دوس يمين أو شمال عشان تلف عربيتك، العربية ماشية لوحدها. اخبط عربيات المنافسين عشان تسجل نقط. كل خبطة نقطة',make:function(env){
  var S={x:180,y:380,th:-Math.PI/2,turn:0,t:0,sc:0,dead:false,cd:0,cars:[]};
  for(var i=0;i<3;i++)S.cars.push({x:60+env.rnd()*240,y:60+env.rnd()*200,th:env.rnd()*6.28,cd:0});
  return{ptr:function(x,y,ty){if(S.dead)return;
