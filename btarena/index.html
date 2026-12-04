@@ -137,7 +137,7 @@ function doJoin(){if(!hasBT()){dlg('البلوتوث',"التطبيق بيشتغ
 function listDevs(){var l=$('dl');l.innerHTML='';Net.devs.forEach(function(d){var e=document.createElement('div');e.className='dv';e.textContent=d[1]+(d[2]?' ✓':'');e.onclick=function(){Net.pick=false;BT.connect(d[0]);dlg('بتوصّل…','بيتصل بـ '+d[1],[['إلغاء',function(){BT.close();closeDlg()},'alt']])};l.appendChild(e)});dlg('اختار موبايل صاحبك','✓ = مقترن قبل كده. لو مش ظاهر اقترن بيه من إعدادات البلوتوث وارجع. في أندرويد 11 وأقدم لازم الموقع (GPS) يبقى شغّال عشان البحث يشتغل.',[['إلغاء',function(){BT.close();closeDlg()},'alt'],['بحث تاني',function(){BT.scan()}]],1);}
 function doDisc(){if(window.BT)BT.close();Net.linked=false;drawMenu()}
 /* menu */
-var SECS=[['ألعاب لوحية','#ff8a5c',['connect4','gomoku','checkers','chess','reversi','mancala','morris','hex','backgammon','utt','bkt','atarigo','pentago','quoridor','konane','loa','quarto','santorini','onitama','abalone','quixo','kamisado','breakthrough','neutron','clobber','chomp','domineering','col','simtri','chopsticks','boop','yavalath','twixt','squadro','gobblet','teeko','pente','dodgem','bridgit','ygame','hexapawn','cram','amazons','ordchaos','kayles','notakto','snort','fifteen','wythoff','subsq','euclid','fibnim','toads','grundy','northc','turtle','nimble','cake','sylver','ataxx','bachet','nodek','geog','popout','hack','wild','lasker','isola','qubic','squava','dao']],['حظ وسباق','#b197fc',['xo','ludo','snakes','dominoes','rps','memory','simon','nim','fox','uno','basra','fulus','joker','war','gofish','bj','svn','scopa','sol','spd','trn','trx','hnd','knk','pkr','chr','bmb']],['حرب وأكشن','#25c9c0',['battleship','dots','artillery','pong','hockey','tug','react','math','snake','twd','fsb','tnk','hsc','box','ping','arch','snp','bmr','pbl','fls','mlz','lsr','frg','mgh','p42','sbm','chp','wrs','aag','atr','tch','wwd','smr','cur','ihk','snf','kite']],['سباق وبطولة','#ffa94d',['fly','dodge','catch','brick','balloon','bil','coi','twr','traf','fish','btk','jmp','sqs','dsm','tank','srf','bgd','rwl','spk','hdl','gsn','twb','mgn','brt','zgk','vol','ttr','mol','sim','sli','str','cnt','prc','rop','bal','ln3','rhy','ord','sqz','stk','srt','dir','odd','big','mth','mdt','ink','lnr','nxt','shm','pty','stp','cls','srn','mzr','prv','cnb','lgt','pat','frz','slp','mkt','fnd','shd','gmp','lmp','cld','ptn','bln','stc','cin','clr','bsk','ffl','rkd','lan','fcl','ice','clk','gls','dic','bks','bdg','mnt','pzz','rbw','spt','pie','pac','mrg','rope','bwl','snk','zum','glf','pin','duk','btf','knf','tmb','cns','rng','typ','squid','chkn','heli','jetp','keep','camel','moto','jetski','bump','ski','sled','boat','estg','egg','wbal','thumb','kora','taht','hogl','till','elst','eat','chf','bgr','pza','ssh','icr','cof','cnd','ck','dgr','hsj','bfly','mk','ftg','shk','bee','ant','pgn','msl','rov','sat','spw','bkh','cmt','mnb','sht','pdf','igl','snw','ire','ibr','ifc','fsk','fir','amb','frm','crn','brb','dlv','trk','dragon','potions','ogre','aladdin','sinbad','alibaba','excalibur','pirates','geniepalace','whoami','charades','dressup','babysitter','zoo','circus','wheel','birthday','g2048','spotdiff','flowfree','rivercross','drums','pianotiles','dj','maestro','dancedance','glassharp','swp','drhythm','qdraw','camelrace','jetpack','pingpong','keeper','bumper','dragonboat','lightsout','mole','archery','bowling','darts','skeeb','icemaze','limbo','plinko','claw','codebreak','strongman','slicer','drag','juggle','skipst','topspin','tight','pend','lockpick','stopw','digmem','pour','slide8','para','sheep','lasso','metro','orbit','lift','tilt','tunnel','magnet','lander','ricochet','gaps','sonar','plates','blimp','rowing','cmatch','cups','hop','park','lhouse','scal','pcake','candy','gauge','sweep','shield','gates','torch','tray','holes','rail','tramp','shadow','belt','detect','change','stroop','pots','pulse','zig','wipe','xing','flap','candles','nail','bank','beams','fire','pearl','umb','garden','roll','radio','tape','hang','sandglass','twister','trace','cells','marbles','herd','mower','canoe','knife','sandwich','monster','bingo','lumber','vacbot','snowball','pattern','stamp','ramp','popcorn','yahtzee','shutbox','pigdice','flood','farkle','sosgame','wsearch','match3','queens','knighttour','shipcrew','sokoban','beetle','dropdead','wordle5','jumble','rushhour','horseshoes','cornhole','tiddly','bocce','shuffle','jenga','quoits','mikado','simonsays','kubb','lawnbowls','shoveha','crokinole','ladderball','skittles','mahjong','dobble','conkers','tetherball','pegsol','foosball','boomerang','kendama','pintail','sackrace','threeleg','hotpotato','stacking','jacks','hotcold','tagchase','yoyo','hulahoop','pogo','kickcan','paperfb','origami','spintop','duckgoose','pinata','eggtoss','leapfrog','washers','monkeybars','seesaw','carousel','foursquare','redlight','bubbles','marcopolo','seedspit','applebob','slipslide','fireworks','waterjet','coconut','barrow','snails','paperboat','pancake','cottoncandy','falafel','toytrain','shaduf','pottery','sugarcane','calligraphy','windmill','paintroll','shoeshine','pet','crossing','waterrocket','stirpot','switchboard','ferry','typewriter','bathtub','scissors']],['حسابات','#51cf66',['mtbe','mtbt','mtbh','cupf','cupm','mns','inv','bask','grv','rkl','txi','slg','arc','drt','pnl','qiz','flg','brn','capt','acap','curr','invt','anml','figr','elmt','plnt','mnmt','doc','csh']],['جري وتسلق','#ffa94d',['njw','clm','tpr','sub','skt','pkz','zbr','bmx','trp','gflip']]];
+var SECS=[['ألعاب لوحية','#ff8a5c',['connect4','gomoku','checkers','chess','reversi','mancala','morris','hex','backgammon','utt','bkt','atarigo','pentago','quoridor','konane','loa','quarto','santorini','onitama','abalone','quixo','kamisado','breakthrough','neutron','clobber','chomp','domineering','col','simtri','chopsticks','boop','yavalath','twixt','squadro','gobblet','teeko','pente','dodgem','bridgit','ygame','hexapawn','cram','amazons','ordchaos','kayles','notakto','snort','fifteen','wythoff','subsq','euclid','fibnim','toads','grundy','northc','turtle','nimble','cake','sylver','ataxx','bachet','nodek','geog','popout','hack','wild','lasker','isola','qubic','squava','dao']],['حظ وسباق','#b197fc',['xo','ludo','snakes','dominoes','rps','memory','simon','nim','fox','uno','basra','fulus','joker','war','gofish','bj','svn','scopa','sol','spd','trn','trx','hnd','knk','pkr','chr','bmb']],['حرب وأكشن','#25c9c0',['battleship','dots','artillery','pong','hockey','tug','react','math','snake','twd','fsb','tnk','hsc','box','ping','arch','snp','bmr','pbl','fls','mlz','lsr','frg','mgh','p42','sbm','chp','wrs','aag','atr','tch','wwd','smr','cur','ihk','snf','kite']],['سباق وبطولة','#ffa94d',['fly','dodge','catch','brick','balloon','bil','coi','twr','traf','fish','btk','jmp','sqs','dsm','tank','srf','bgd','rwl','spk','hdl','gsn','twb','mgn','brt','zgk','vol','ttr','mol','sim','sli','str','cnt','prc','rop','bal','ln3','rhy','ord','sqz','stk','srt','dir','odd','big','mth','mdt','ink','lnr','nxt','shm','pty','stp','cls','srn','mzr','prv','cnb','lgt','pat','frz','slp','mkt','fnd','shd','gmp','lmp','cld','ptn','bln','stc','cin','clr','bsk','ffl','rkd','lan','fcl','ice','clk','gls','dic','bks','bdg','mnt','pzz','rbw','spt','pie','pac','mrg','rope','bwl','snk','zum','glf','pin','duk','btf','knf','tmb','cns','rng','typ','squid','chkn','heli','jetp','keep','camel','moto','jetski','bump','ski','sled','boat','estg','egg','wbal','thumb','kora','taht','hogl','till','elst','eat','chf','bgr','pza','ssh','icr','cof','cnd','ck','dgr','hsj','bfly','mk','ftg','shk','bee','ant','pgn','msl','rov','sat','spw','bkh','cmt','mnb','sht','pdf','igl','snw','ire','ibr','ifc','fsk','fir','amb','frm','crn','brb','dlv','trk','dragon','potions','ogre','aladdin','sinbad','alibaba','excalibur','pirates','geniepalace','whoami','charades','dressup','babysitter','zoo','circus','wheel','birthday','g2048','spotdiff','flowfree','rivercross','drums','pianotiles','dj','maestro','dancedance','glassharp','swp','drhythm','qdraw','camelrace','jetpack','pingpong','keeper','bumper','dragonboat','lightsout','mole','archery','bowling','darts','skeeb','icemaze','limbo','plinko','claw','codebreak','strongman','slicer','drag','juggle','skipst','topspin','tight','pend','lockpick','stopw','digmem','pour','slide8','para','sheep','lasso','metro','orbit','lift','tilt','tunnel','magnet','lander','ricochet','gaps','sonar','plates','blimp','rowing','cmatch','cups','hop','park','lhouse','scal','pcake','candy','gauge','sweep','shield','gates','torch','tray','holes','rail','tramp','shadow','belt','detect','change','stroop','pots','pulse','zig','wipe','xing','flap','candles','nail','bank','beams','fire','pearl','umb','garden','roll','radio','tape','hang','sandglass','twister','trace','cells','marbles','herd','mower','canoe','knife','sandwich','monster','bingo','lumber','vacbot','snowball','pattern','stamp','ramp','popcorn','yahtzee','shutbox','pigdice','flood','farkle','sosgame','wsearch','match3','queens','knighttour','shipcrew','sokoban','beetle','dropdead','wordle5','jumble','rushhour','horseshoes','cornhole','tiddly','bocce','shuffle','jenga','quoits','mikado','simonsays','kubb','lawnbowls','shoveha','crokinole','ladderball','skittles','mahjong','dobble','conkers','tetherball','pegsol','foosball','boomerang','kendama','pintail','sackrace','threeleg','hotpotato','stacking','jacks','hotcold','tagchase','yoyo','hulahoop','pogo','kickcan','paperfb','origami','spintop','duckgoose','pinata','eggtoss','leapfrog','washers','monkeybars','seesaw','carousel','foursquare','redlight','bubbles','marcopolo','seedspit','applebob','slipslide','fireworks','waterjet','coconut','barrow','snails','paperboat','pancake','cottoncandy','falafel','toytrain','shaduf','pottery','sugarcane','calligraphy','windmill','paintroll','shoeshine','pet','crossing','waterrocket','stirpot','switchboard','ferry','typewriter','bathtub','scissors','sewing','camera','iron','waiter','oven','postman','plow','parking','morse','hatch','compass','abacus','fizzbuzz','kim','guessnum','binary','roman','primes','braille','sevenseg']],['حسابات','#51cf66',['mtbe','mtbt','mtbh','cupf','cupm','mns','inv','bask','grv','rkl','txi','slg','arc','drt','pnl','qiz','flg','brn','capt','acap','curr','invt','anml','figr','elmt','plnt','mnmt','doc','csh']],['جري وتسلق','#ffa94d',['njw','clm','tpr','sub','skt','pkz','zbr','bmx','trp','gflip']]];
 function favs(){try{return JSON.parse(localStorage.getItem('btfav')||'[]')}catch(e){return[]}}
 function setFavs(a){try{localStorage.setItem('btfav',JSON.stringify(a))}catch(e){}}
 function isFav(id){return favs().indexOf(id)>=0}
@@ -157,7 +157,7 @@ function drawMenu(){if(cur)return;var m=$('menu'),h='<div class="hero"><h2>سا�
  if(fv.length){h+='<div class="sec" style="--c:#ffd43b">المفضلة</div>';fv.forEach(function(id){var g=GAMES.filter(function(x){return x.id==id})[0];h+=cardH(id,g)})}
  SECS.forEach(function(s){h+='<div class="sec" style="--c:'+s[1]+'">'+s[0]+'</div>';s[2].forEach(function(id){var g=GAMES.filter(function(x){return x.id==id})[0];if(!g)return;h+=cardH(id,g)})});
  m.innerHTML=h;$('menu').style.display='grid';$('game').style.display='none';$('top').style.display='none'}
-var RACEIDS=',p42,sbm,chp,wrs,aag,atr,rope,bwl,twd,zum,glf,pin,duk,qiz,flg,brn,capt,acap,curr,invt,anml,figr,elmt,plnt,mnmt,njw,clm,tpr,sub,skt,pkz,zbr,bmx,trp,slg,arc,drt,pnl,bask,grv,rkl,txi,inv,mns,bsk,rkd,hdl,srf,cupf,cupm,mtbe,mtbt,mtbh,fly,dodge,catch,brick,balloon,coi,twr,traf,fish,btk,jmp,sqs,tank,rwl,vol,ttr,mol,sli,rop,bal,ln3,rhy,stk,pat,mkt,pac,mrg,btf,knf,tmb,cns,rng,typ,squid,chkn,chr,heli,jetp,keep,camel,moto,jetski,bump,ski,sled,boat,estg,egg,wbal,thumb,kora,taht,hogl,till,elst,igl,snw,ire,ibr,ifc,fsk,fir,amb,frm,crn,brb,dlv,trk,doc,csh,dragon,potions,ogre,aladdin,sinbad,alibaba,excalibur,pirates,geniepalace,whoami,charades,dressup,babysitter,zoo,circus,wheel,birthday,g2048,spotdiff,flowfree,rivercross,drums,pianotiles,dj,maestro,dancedance,glassharp,gflip,swp,drhythm,qdraw,camelrace,jetpack,pingpong,keeper,bumper,dragonboat,lightsout,mole,archery,bowling,darts,skeeb,icemaze,limbo,plinko,claw,codebreak,strongman,slicer,drag,juggle,skipst,topspin,tight,pend,lockpick,stopw,digmem,pour,slide8,para,sheep,lasso,metro,orbit,lift,tilt,tunnel,magnet,lander,ricochet,gaps,sonar,plates,blimp,rowing,cmatch,cups,hop,park,lhouse,scal,pcake,candy,gauge,sweep,shield,gates,torch,tray,holes,rail,tramp,shadow,belt,detect,change,stroop,pots,pulse,zig,wipe,xing,flap,candles,nail,bank,beams,fire,pearl,umb,garden,roll,radio,tape,hang,sandglass,twister,trace,cells,marbles,herd,mower,canoe,knife,sandwich,monster,bingo,lumber,vacbot,snowball,pattern,stamp,ramp,popcorn,yahtzee,shutbox,pigdice,flood,farkle,sosgame,wsearch,match3,queens,knighttour,shipcrew,sokoban,beetle,dropdead,wordle5,jumble,rushhour,horseshoes,cornhole,tiddly,bocce,shuffle,jenga,quoits,mikado,simonsays,kubb,lawnbowls,shoveha,crokinole,ladderball,skittles,mahjong,dobble,conkers,tetherball,pegsol,foosball,boomerang,kendama,pintail,sackrace,threeleg,hotpotato,stacking,jacks,hotcold,tagchase,yoyo,hulahoop,pogo,kickcan,paperfb,origami,spintop,duckgoose,pinata,eggtoss,leapfrog,washers,monkeybars,seesaw,carousel,foursquare,redlight,bubbles,marcopolo,seedspit,applebob,slipslide,fireworks,waterjet,coconut,barrow,snails,paperboat,pancake,cottoncandy,falafel,toytrain,shaduf,pottery,sugarcane,calligraphy,windmill,paintroll,shoeshine,pet,crossing,waterrocket,stirpot,switchboard,ferry,typewriter,bathtub,scissors,',RTIDS=',';
+var RACEIDS=',p42,sbm,chp,wrs,aag,atr,rope,bwl,twd,zum,glf,pin,duk,qiz,flg,brn,capt,acap,curr,invt,anml,figr,elmt,plnt,mnmt,njw,clm,tpr,sub,skt,pkz,zbr,bmx,trp,slg,arc,drt,pnl,bask,grv,rkl,txi,inv,mns,bsk,rkd,hdl,srf,cupf,cupm,mtbe,mtbt,mtbh,fly,dodge,catch,brick,balloon,coi,twr,traf,fish,btk,jmp,sqs,tank,rwl,vol,ttr,mol,sli,rop,bal,ln3,rhy,stk,pat,mkt,pac,mrg,btf,knf,tmb,cns,rng,typ,squid,chkn,chr,heli,jetp,keep,camel,moto,jetski,bump,ski,sled,boat,estg,egg,wbal,thumb,kora,taht,hogl,till,elst,igl,snw,ire,ibr,ifc,fsk,fir,amb,frm,crn,brb,dlv,trk,doc,csh,dragon,potions,ogre,aladdin,sinbad,alibaba,excalibur,pirates,geniepalace,whoami,charades,dressup,babysitter,zoo,circus,wheel,birthday,g2048,spotdiff,flowfree,rivercross,drums,pianotiles,dj,maestro,dancedance,glassharp,gflip,swp,drhythm,qdraw,camelrace,jetpack,pingpong,keeper,bumper,dragonboat,lightsout,mole,archery,bowling,darts,skeeb,icemaze,limbo,plinko,claw,codebreak,strongman,slicer,drag,juggle,skipst,topspin,tight,pend,lockpick,stopw,digmem,pour,slide8,para,sheep,lasso,metro,orbit,lift,tilt,tunnel,magnet,lander,ricochet,gaps,sonar,plates,blimp,rowing,cmatch,cups,hop,park,lhouse,scal,pcake,candy,gauge,sweep,shield,gates,torch,tray,holes,rail,tramp,shadow,belt,detect,change,stroop,pots,pulse,zig,wipe,xing,flap,candles,nail,bank,beams,fire,pearl,umb,garden,roll,radio,tape,hang,sandglass,twister,trace,cells,marbles,herd,mower,canoe,knife,sandwich,monster,bingo,lumber,vacbot,snowball,pattern,stamp,ramp,popcorn,yahtzee,shutbox,pigdice,flood,farkle,sosgame,wsearch,match3,queens,knighttour,shipcrew,sokoban,beetle,dropdead,wordle5,jumble,rushhour,horseshoes,cornhole,tiddly,bocce,shuffle,jenga,quoits,mikado,simonsays,kubb,lawnbowls,shoveha,crokinole,ladderball,skittles,mahjong,dobble,conkers,tetherball,pegsol,foosball,boomerang,kendama,pintail,sackrace,threeleg,hotpotato,stacking,jacks,hotcold,tagchase,yoyo,hulahoop,pogo,kickcan,paperfb,origami,spintop,duckgoose,pinata,eggtoss,leapfrog,washers,monkeybars,seesaw,carousel,foursquare,redlight,bubbles,marcopolo,seedspit,applebob,slipslide,fireworks,waterjet,coconut,barrow,snails,paperboat,pancake,cottoncandy,falafel,toytrain,shaduf,pottery,sugarcane,calligraphy,windmill,paintroll,shoeshine,pet,crossing,waterrocket,stirpot,switchboard,ferry,typewriter,bathtub,scissors,sewing,camera,iron,waiter,oven,postman,plow,parking,morse,hatch,compass,abacus,fizzbuzz,kim,guessnum,binary,roman,primes,braille,sevenseg,',RTIDS=',';
 function pickGame(id,cf0){var g=GAMES.filter(function(x){return x.id==id})[0];var cf=cf0!=null?cf0:window.__MCODE;if(g&&g.multi&&cf==null){dlg(g.name,'كام لاعب؟ (لو موبايل واحد: اللاعبين البشر بتختارهم بعدين، والباقي روبوت)',[['2 لاعبين',function(){pickGame(id,0)}],['3 لاعبين',function(){pickGame(id,4)}],['4 لاعبين',function(){pickGame(id,8)}]].concat(g.maxN?[['5 لاعبين',function(){pickGame(id,12)}],['6 لاعبين',function(){pickGame(id,13)}]]:[]).concat([['رجوع',closeDlg,'alt']]));return}
  function ms(s){if(!(g&&g.multi))return s;var c2=cf&15;if(Net.linked){var nn=2+(c2>>2);c2=(c2&12)|(Math.max(1,Math.min(nn,Net.nph||2))-1)}return((s>>4)<<4)|c2}
  if(g&&g.soloOnly&&Net.linked){dlg(g.name,'لعبة فردية. افصل البلوتوث الأول لو عايز تلعبها.',[['حسناً',closeDlg]]);return}
@@ -228,7 +228,7 @@ function raceGame(d){return{id:d.id,name:d.name,icon:d.icon,col:d.col,btOnly:d.b
  auto:function(){if(go&&!myDone&&!over&&G.auto)G.auto();return true},aim:function(){var cap=null,p=G.ptr;G.ptr=function(x,y,ty){cap=[x,y,ty]};try{if(go&&!myDone&&!over&&G.auto)G.auto()}finally{G.ptr=p}return cap},want:function(){return go&&!myDone&&!over&&G.want?G.want():null},hash:function(){return G.score()+':'+myDone+':'+peerF},over:function(){return over},
  draw:function(t){__kit=1;try{G.draw(t,bt&&!over?peer:null,bt&&myDone&&!over,peerF,over)}finally{__kit=0}if(!go){var c=env.ctx;c.fillStyle='rgba(0,0,0,.62)';c.fillRect(0,0,W,H);if(two)txt(c,'دور اللاعب '+(p1==null?1:2),W/2,H/2-80,28,'#fff');if(prdy||rwt>6)txt(c,''+Math.max(1,Math.ceil(cd)),W/2,H/2,72,'#ffe066');else txt(c,'مستني صاحبك…',W/2,H/2,22,'#fff')}}};
  var NOTE=(window.__CASUAL||'').indexOf(','+d.id+',')>=0?' (لعبة سرعة وتوقيت: سرعة تجاوب موبايلك بتفرق شوية)':'';env.info(d.hint+NOTE);return I}}}
-window.__CASUAL=',p42,sbm,chp,wrs,aag,atr,bmb,str,dir,srt,odd,big,mth,mdt,ink,lnr,nxt,shm,pty,cnb,mzr,prv,prc,stp,cls,frz,mol,rhy,sli,stk,slp,mkt,fnd,bal,shd,gmp,lmp,cld,ptn,bln,stc,cin,clr,bsk,ffl,rkd,lan,fcl,ice,clk,gls,dic,bks,bdg,mnt,pzz,rbw,spt,pie,pac,mrg,btf,knf,tmb,cns,rng,chr,heli,jetp,keep,camel,moto,jetski,bump,ski,sled,boat,estg,egg,wbal,thumb,kora,taht,hogl,till,elst,arch,snp,bmr,pbl,fls,mlz,lsr,frg,mgh,eat,chf,bgr,pza,ssh,icr,cof,cnd,ck,dgr,hsj,bfly,mk,ftg,shk,bee,ant,pgn,msl,rov,sat,spw,bkh,cmt,mnb,sht,pdf,njw,clm,tpr,sub,skt,pkz,zbr,bmx,trp,igl,snw,ire,ibr,ifc,fsk,fir,amb,frm,crn,brb,dlv,trk,doc,csh,dragon,potions,ogre,aladdin,sinbad,alibaba,excalibur,pirates,geniepalace,whoami,charades,dressup,babysitter,zoo,circus,wheel,birthday,g2048,spotdiff,flowfree,rivercross,drums,pianotiles,dj,maestro,dancedance,glassharp,gflip,swp,drhythm,qdraw,camelrace,jetpack,pingpong,keeper,bumper,dragonboat,lightsout,mole,archery,bowling,darts,skeeb,icemaze,limbo,plinko,claw,codebreak,strongman,slicer,drag,juggle,skipst,topspin,tight,pend,lockpick,stopw,digmem,pour,slide8,para,sheep,lasso,metro,orbit,lift,tilt,tunnel,magnet,lander,ricochet,gaps,sonar,plates,blimp,rowing,cmatch,cups,hop,park,lhouse,scal,pcake,candy,gauge,sweep,shield,gates,torch,tray,holes,rail,tramp,shadow,belt,detect,change,stroop,pots,pulse,zig,wipe,xing,flap,candles,nail,bank,beams,fire,pearl,umb,garden,roll,radio,tape,hang,sandglass,twister,trace,cells,marbles,herd,mower,canoe,knife,sandwich,monster,bingo,lumber,vacbot,snowball,pattern,stamp,ramp,popcorn,yahtzee,shutbox,pigdice,flood,farkle,sosgame,wsearch,match3,queens,knighttour,shipcrew,sokoban,beetle,dropdead,wordle5,jumble,rushhour,horseshoes,cornhole,tiddly,bocce,shuffle,jenga,quoits,mikado,simonsays,kubb,lawnbowls,shoveha,crokinole,ladderball,skittles,mahjong,dobble,conkers,tetherball,pegsol,foosball,boomerang,kendama,pintail,sackrace,threeleg,hotpotato,stacking,jacks,hotcold,tagchase,yoyo,hulahoop,pogo,kickcan,paperfb,origami,spintop,duckgoose,pinata,eggtoss,leapfrog,washers,monkeybars,seesaw,carousel,foursquare,redlight,bubbles,marcopolo,seedspit,applebob,slipslide,fireworks,waterjet,coconut,barrow,snails,paperboat,pancake,cottoncandy,falafel,toytrain,shaduf,pottery,sugarcane,calligraphy,windmill,paintroll,shoeshine,pet,crossing,waterrocket,stirpot,switchboard,ferry,typewriter,bathtub,scissors,';
+window.__CASUAL=',p42,sbm,chp,wrs,aag,atr,bmb,str,dir,srt,odd,big,mth,mdt,ink,lnr,nxt,shm,pty,cnb,mzr,prv,prc,stp,cls,frz,mol,rhy,sli,stk,slp,mkt,fnd,bal,shd,gmp,lmp,cld,ptn,bln,stc,cin,clr,bsk,ffl,rkd,lan,fcl,ice,clk,gls,dic,bks,bdg,mnt,pzz,rbw,spt,pie,pac,mrg,btf,knf,tmb,cns,rng,chr,heli,jetp,keep,camel,moto,jetski,bump,ski,sled,boat,estg,egg,wbal,thumb,kora,taht,hogl,till,elst,arch,snp,bmr,pbl,fls,mlz,lsr,frg,mgh,eat,chf,bgr,pza,ssh,icr,cof,cnd,ck,dgr,hsj,bfly,mk,ftg,shk,bee,ant,pgn,msl,rov,sat,spw,bkh,cmt,mnb,sht,pdf,njw,clm,tpr,sub,skt,pkz,zbr,bmx,trp,igl,snw,ire,ibr,ifc,fsk,fir,amb,frm,crn,brb,dlv,trk,doc,csh,dragon,potions,ogre,aladdin,sinbad,alibaba,excalibur,pirates,geniepalace,whoami,charades,dressup,babysitter,zoo,circus,wheel,birthday,g2048,spotdiff,flowfree,rivercross,drums,pianotiles,dj,maestro,dancedance,glassharp,gflip,swp,drhythm,qdraw,camelrace,jetpack,pingpong,keeper,bumper,dragonboat,lightsout,mole,archery,bowling,darts,skeeb,icemaze,limbo,plinko,claw,codebreak,strongman,slicer,drag,juggle,skipst,topspin,tight,pend,lockpick,stopw,digmem,pour,slide8,para,sheep,lasso,metro,orbit,lift,tilt,tunnel,magnet,lander,ricochet,gaps,sonar,plates,blimp,rowing,cmatch,cups,hop,park,lhouse,scal,pcake,candy,gauge,sweep,shield,gates,torch,tray,holes,rail,tramp,shadow,belt,detect,change,stroop,pots,pulse,zig,wipe,xing,flap,candles,nail,bank,beams,fire,pearl,umb,garden,roll,radio,tape,hang,sandglass,twister,trace,cells,marbles,herd,mower,canoe,knife,sandwich,monster,bingo,lumber,vacbot,snowball,pattern,stamp,ramp,popcorn,yahtzee,shutbox,pigdice,flood,farkle,sosgame,wsearch,match3,queens,knighttour,shipcrew,sokoban,beetle,dropdead,wordle5,jumble,rushhour,horseshoes,cornhole,tiddly,bocce,shuffle,jenga,quoits,mikado,simonsays,kubb,lawnbowls,shoveha,crokinole,ladderball,skittles,mahjong,dobble,conkers,tetherball,pegsol,foosball,boomerang,kendama,pintail,sackrace,threeleg,hotpotato,stacking,jacks,hotcold,tagchase,yoyo,hulahoop,pogo,kickcan,paperfb,origami,spintop,duckgoose,pinata,eggtoss,leapfrog,washers,monkeybars,seesaw,carousel,foursquare,redlight,bubbles,marcopolo,seedspit,applebob,slipslide,fireworks,waterjet,coconut,barrow,snails,paperboat,pancake,cottoncandy,falafel,toytrain,shaduf,pottery,sugarcane,calligraphy,windmill,paintroll,shoeshine,pet,crossing,waterrocket,stirpot,switchboard,ferry,typewriter,bathtub,scissors,sewing,camera,iron,waiter,oven,postman,plow,parking,morse,hatch,compass,abacus,fizzbuzz,kim,guessnum,binary,roman,primes,braille,sevenseg,';
 /* shared helpers */
 function inb(x,y,a,b,w,h){return x>=a&&x<a+w&&y>=b&&y<b+h}
 if(TEST){window.BT={host:function(){parent.postMessage({k:'host',id:name},'*')},scan:function(){parent.postMessage({k:'scan',id:name},'*')},connect:function(a){parent.postMessage({k:'conn',id:name},'*')},close:function(){},lock:function(){},unlock:function(){},send:function(l){parent.postMessage({k:'msg',id:name,l:l},'*');return true}};
@@ -2676,6 +2676,522 @@ reg(raceGame({id:'scissors',name:'المقص',icon:'✂️',col:3,hint:'لعبة
   else if(S.cx<=30&&S.pause<=0){c.fillStyle='#2f9e44';c.beginPath();c.arc(30,fy(30),9,0,7);c.fill()}
   if(S.ms>0&&S.msg)txt(c,S.msg,W/2,104,15,'#4a3a00');
   txt(c,'اسحب على الخط من الشمال لحد اخره',W/2,478,12,'#4a3a00');
+  hud(c,S.sc,peer,dn)}};return API}}));
+/* ===== Batch S88: sewing, camera, iron, waiter ===== */
+
+/* --- الخياطة (Sewing: a needle is pushed through the cloth to make stitches in a line; here tap when the bobbing needle is level with the marked hole, 12 stitches; arcade original, https://en.wikipedia.org/wiki/Sewing) --- */
+reg(raceGame({id:'sewing',name:'الخياطة',icon:'🧵',col:0,hint:'لعبة الخياطة بالإبرة (لعبة توقيت، مش لعبة بقواعد رسمية). الإبرة بتطلع وتنزل، وفيه علامة على القماش. دوس لما الإبرة تبقى في مستوى العلامة. غرزة مظبوطة 3 نقط، وقريبة نقطة، وبعيدة صفر. 12 غرزة، وكل ما تخيط الإبرة تسرع',make:function(env){
+ var S={i:0,hy:300,ys:[],sc:0,t:0,dead:false,msg:'',ms:0,ph:0};
+ S.hy=240+((env.rnd()*140)|0);
+ function ny(){return 310+110*Math.sin(S.ph)}
+ var API={ptr:function(x,y,ty){if(ty!='down'||S.dead)return;var e=Math.abs(ny()-S.hy),pt=e<12?3:e<28?1:0;S.sc+=pt;S.msg=pt==3?'غرزة مظبوطة +3':pt==1?'قريبة +1':'فاتت';S.ms=.8;env.snd(pt>0?'coin':'lose');S.ys.push(S.hy);S.i++;if(S.i>=12){S.sc+=2;S.dead=true}else S.hy=240+((env.rnd()*140)|0)},
+ tick:function(dt){if(S.dead)return;S.t+=dt;S.ms-=dt;if(S.t>=90){S.dead=true;return}S.ph+=dt*(3+S.i*.18)},
+ auto:function(){if(S.dead)return;if(Math.abs(ny()-S.hy)<14)API.ptr(0,0,'down')},
+ score:function(){return S.sc},dead:function(){return S.dead},
+ draw:function(t,peer,dn){var c=env.ctx;
+  var g=c.createLinearGradient(0,0,0,500);g.addColorStop(0,'#ffc9c9');g.addColorStop(1,'#e64980');c.fillStyle=g;c.fillRect(0,0,W,500);
+  txt(c,'غرزة '+Math.min(12,S.i+1)+'/12',W/2,128,13,'#4a0a24');
+  c.fillStyle='#fff5f5';rr(c,14,180,332,260,8);c.fill();c.strokeStyle='#fcc2d7';c.lineWidth=2;for(var k=0;k<7;k++){c.beginPath();c.moveTo(14,200+k*36);c.lineTo(346,200+k*36);c.stroke()}
+  var hx=34+S.i*26;
+  c.strokeStyle='#4263eb';c.lineWidth=3;c.beginPath();for(var j=0;j<S.ys.length;j++){var x=34+j*26;if(j==0)c.moveTo(x,S.ys[j]);else c.lineTo(x,S.ys[j])}c.stroke();
+  c.fillStyle='#4263eb';for(var j2=0;j2<S.ys.length;j2++){c.beginPath();c.arc(34+j2*26,S.ys[j2],4,0,7);c.fill()}
+  if(!S.dead){c.strokeStyle='#e03131';c.lineWidth=3;c.beginPath();c.arc(hx,S.hy,10,0,7);c.stroke();
+   var y=ny();c.strokeStyle='#868e96';c.lineWidth=4;c.lineCap='round';c.beginPath();c.moveTo(hx,y);c.lineTo(hx,y-70);c.stroke();c.fillStyle='#fff';c.beginPath();c.ellipse(hx,y-62,2.5,6,0,0,7);c.fill();c.fillStyle='#ced4da';c.beginPath();c.moveTo(hx-3,y);c.lineTo(hx+3,y);c.lineTo(hx,y+8);c.fill()}
+  if(S.ms>0&&S.msg)txt(c,S.msg,W/2,104,15,'#4a0a24');
+  txt(c,'دوس لما الإبرة تحاذي العلامة',W/2,478,12,'#4a0a24');
+  hud(c,S.sc,peer,dn)}};return API}}));
+
+/* --- الكاميرا (Camera: a photographer waits for the subject to be framed before pressing the shutter; here tap the shutter when the moving subject is inside the frame, 8 photos; arcade original, https://en.wikipedia.org/wiki/Camera) --- */
+reg(raceGame({id:'camera',name:'الكاميرا',icon:'📷',col:1,hint:'لعبة التصوير بالكاميرا (لعبة توقيت، مش لعبة بقواعد رسمية). فيه شخص بيتحرك على المشهد وفيه اطار في النص. دوس على الشاشة لما الشخص يبقى جوه الاطار. لو في نص الاطار بالظبط 10 نقط، وقريب 6 او 3، وبره الاطار صفر. 8 صور',make:function(env){
+ var S={n:0,sc:0,t:0,dead:false,msg:'',ms:0,pause:0,fl:0,ph:env.rnd()*6,ph2:env.rnd()*6,sx:180,sy:320};
+ function pos(){var k=1+S.n*.1;S.sx=180+120*Math.sin(S.t*.9*k+S.ph);S.sy=320+70*Math.sin(S.t*1.3*k+S.ph2)}
+ var API={ptr:function(x,y,ty){if(ty!='down'||S.dead||S.pause>0)return;var d=Math.hypot(S.sx-180,S.sy-320),pt=d<16?10:d<34?6:d<55?3:0;S.sc+=pt;S.msg=pt>=10?'صورة تحفة +10':pt>0?'صورة كويسة +'+pt:'الشخص طلع بره';S.ms=1;S.fl=.25;env.snd(pt>0?'coin':'lose');S.n++;S.pause=.8},
+ tick:function(dt){if(S.dead)return;S.t+=dt;S.ms-=dt;S.fl-=dt;if(S.t>=120){S.dead=true;return}pos();
+  if(S.pause>0){S.pause-=dt;if(S.pause<=0&&S.n>=8)S.dead=true}},
+ auto:function(){if(S.dead||S.pause>0)return;pos();if(Math.hypot(S.sx-180,S.sy-320)<20)API.ptr(0,0,'down')},
+ score:function(){return S.sc},dead:function(){return S.dead},
+ draw:function(t,peer,dn){var c=env.ctx;pos();
+  var g=c.createLinearGradient(0,0,0,500);g.addColorStop(0,'#74c0fc');g.addColorStop(.6,'#b2f2bb');g.addColorStop(1,'#51cf66');c.fillStyle=g;c.fillRect(0,0,W,500);
+  txt(c,'صورة '+Math.min(8,S.n+1)+'/8',W/2,128,13,'#0b3d20');
+  c.fillStyle='#ffd43b';c.beginPath();c.arc(300,190,22,0,7);c.fill();c.fillStyle='#69db7c';c.beginPath();c.arc(70,430,90,Math.PI,0);c.fill();
+  var x=S.sx,y=S.sy;c.fillStyle='#ffd8a8';c.beginPath();c.arc(x,y-18,14,0,7);c.fill();c.fillStyle='#1c7ed6';rr(c,x-12,y-4,24,30,6);c.fill();c.fillStyle='#212529';c.fillRect(x-7,y-22,4,4);c.fillRect(x+3,y-22,4,4);
+  c.strokeStyle='#fff';c.lineWidth=3;var L=60;[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(function(q){c.beginPath();c.moveTo(180+q[0]*L,320+q[1]*(L-22));c.lineTo(180+q[0]*L,320+q[1]*L);c.lineTo(180+q[0]*(L-22),320+q[1]*L);c.stroke()});
+  c.beginPath();c.moveTo(174,320);c.lineTo(186,320);c.moveTo(180,314);c.lineTo(180,326);c.stroke();
+  c.fillStyle='#343a40';rr(c,140,450,80,28,8);c.fill();c.fillStyle='#e03131';c.beginPath();c.arc(180,464,9,0,7);c.fill();
+  if(S.fl>0){c.fillStyle='rgba(255,255,255,'+Math.min(1,S.fl*4)+')';c.fillRect(0,0,W,500)}
+  if(S.ms>0&&S.msg)txt(c,S.msg,W/2,104,15,'#0b3d20');
+  hud(c,S.sc,peer,dn)}};return API}}));
+
+/* --- المكواة (Clothes iron: a hot iron is pushed back and forth over cloth to smooth the wrinkles; here drag your finger over each wrinkle until it flattens, 4 cloths of 6 wrinkles; arcade original, https://en.wikipedia.org/wiki/Clothes_iron) --- */
+reg(raceGame({id:'iron',name:'المكواة',icon:'👔',col:2,hint:'لعبة كي الهدوم بالمكواة (لعبة سرعة، مش لعبة بقواعد رسمية). القماش فيه تكرمشات. حرك صباعك رايح جاي فوق كل تكرمشة لحد ما تتفرد. كل تكرمشة نقطتين، والقماش كله 4 زيادة. 4 قطع، 25 ثانية لكل قطعة',make:function(env){
+ var S={w:[],n:0,sc:0,t:0,ct:0,dead:false,msg:'',ms:0,pause:0,on:false,px:180,py:300,lx:0,ly:0,k:0};
+ function nc(){S.w=[];for(var i=0;i<6;i++)S.w.push({x:70+((env.rnd()*220)|0),y:210+((env.rnd()*190)|0),h:1});S.ct=0;S.on=false}
+ nc();
+ var API={ptr:function(x,y,ty){if(S.dead||S.pause>0)return;
+  if(ty=='down'){S.on=true;S.lx=x;S.ly=y;S.px=x;S.py=y;return}
+  if(ty=='up'){S.on=false;return}
+  if(!S.on)return;var d=Math.hypot(x-S.lx,y-S.ly);S.lx=x;S.ly=y;S.px=x;S.py=y;
+  S.w.forEach(function(w){if(w.h>0&&Math.hypot(w.x-x,w.y-y)<34){w.h-=d/160;if(w.h<=0){w.h=0;S.sc+=2;env.snd('coin')}}});
+  if(S.w.every(function(w){return w.h<=0})){S.sc+=4;S.msg='القماشة اتكوت +4';S.ms=1.2;env.snd('win');S.n++;S.pause=.9;S.on=false}},
+ tick:function(dt){if(S.dead)return;S.t+=dt;S.ms-=dt;if(S.t>=160){S.dead=true;return}
+  if(S.pause>0){S.pause-=dt;if(S.pause<=0){if(S.n>=4)S.dead=true;else nc()}return}
+  S.ct+=dt;if(S.ct>=25){S.msg='الوقت خلص';S.ms=1.2;S.n++;S.pause=.9;S.on=false}},
+ auto:function(){if(S.dead||S.pause>0)return;var w=null;for(var i=0;i<S.w.length;i++)if(S.w[i].h>0){w=S.w[i];break}if(!w)return;
+  if(!S.on||Math.hypot(S.lx-w.x,S.ly-w.y)>60){S.on=false;API.ptr(w.x,w.y,'down');return}
+  S.k++;API.ptr(w.x+(S.k%2?28:-28),w.y,'move')},
+ score:function(){return S.sc},dead:function(){return S.dead},
+ draw:function(t,peer,dn){var c=env.ctx;
+  var g=c.createLinearGradient(0,0,0,500);g.addColorStop(0,'#d0ebff');g.addColorStop(1,'#4dabf7');c.fillStyle=g;c.fillRect(0,0,W,500);
+  txt(c,'قطعة '+Math.min(4,S.n+1)+'/4',W/2,128,13,'#0b2a4a');
+  c.fillStyle='#f1f3f5';rr(c,24,170,312,280,10);c.fill();c.fillStyle='#e9ecef';c.fillRect(24,170,312,18);
+  S.w.forEach(function(w){if(w.h<=0)return;c.strokeStyle='rgba(73,80,87,'+(.25+.55*w.h)+')';c.lineWidth=3;c.beginPath();c.moveTo(w.x-26,w.y);for(var k=1;k<=6;k++)c.lineTo(w.x-26+k*9,w.y+(k%2?-7:7)*w.h);c.stroke()});
+  if(S.on||S.px!=180){var x=S.px,y=S.py;c.fillStyle='#ced4da';c.beginPath();c.moveTo(x-22,y+8);c.lineTo(x+26,y+8);c.lineTo(x+14,y-10);c.lineTo(x-14,y-10);c.closePath();c.fill();c.fillStyle='#e03131';rr(c,x-12,y-16,22,8,3);c.fill()}
+  txt(c,'الوقت '+Math.max(0,Math.ceil(25-S.ct)),W/2,150,12,'#0b2a4a');
+  if(S.ms>0&&S.msg)txt(c,S.msg,W/2,104,15,'#0b2a4a');
+  hud(c,S.sc,peer,dn)}};return API}}));
+
+/* --- الجرسون (Waiter: a waiter carries a drink on a tray and keeps it from sliding off; here tap the left or right half to nudge the glass back, 3 glasses; arcade original, https://en.wikipedia.org/wiki/Waiter) --- */
+reg(raceGame({id:'waiter',name:'الجرسون',icon:'🍹',col:3,hint:'لعبة الجرسون اللي شايل صينية عليها كوباية (لعبة توازن، مش لعبة بقواعد رسمية). الكوباية بتزحلق على الصينية. دوس على النص الشمال عشان تزقها شمال، وعلى النص اليمين عشان تزقها يمين. لو وقعت من الحرف بتخسر كوباية. معاك 3 كوبايات، ونقطتين لكل ثانية',make:function(env){
+ var S={x:0,v:0,lv:3,sc:0,sf:0,t:0,dead:false,msg:'',ms:0,pause:0,ph:env.rnd()*6,ft:0};
+ var API={ptr:function(x,y,ty){if(ty!='down'||S.dead||S.pause>0)return;S.v+=(x<180?-1:1)*70;env.snd('tap')},
+ tick:function(dt){if(S.dead)return;S.t+=dt;S.ms-=dt;if(S.t>=120){S.dead=true;return}
+  if(S.pause>0){S.pause-=dt;if(S.pause<=0){S.x=0;S.v=0}return}
+  var amp=35+S.t*.5;S.v+=(Math.sin(S.t*1.1+S.ph)*amp+Math.sin(S.t*2.7)*amp*.5+S.x*.6)*dt;S.v*=Math.exp(-.25*dt);S.x+=S.v*dt;
+  S.sf+=2*dt;if(S.sf>=1){S.sc+=Math.floor(S.sf);S.sf-=Math.floor(S.sf)}
+  if(Math.abs(S.x)>110){S.lv--;S.msg='الكوباية وقعت';S.ms=1.2;env.snd('lose');S.pause=.9;if(S.lv<=0)S.dead=true}},
+ auto:function(){if(S.dead||S.pause>0)return;if(S.x>8||S.v>25)API.ptr(0,0,'down');else if(S.x<-8||S.v<-25)API.ptr(300,0,'down')},
+ score:function(){return S.sc},dead:function(){return S.dead},
+ draw:function(t,peer,dn){var c=env.ctx;
+  var g=c.createLinearGradient(0,0,0,500);g.addColorStop(0,'#3b2f2f');g.addColorStop(1,'#7a4a2a');c.fillStyle=g;c.fillRect(0,0,W,500);
+  txt(c,'كوبايات '+S.lv,W/2,128,13,'#ffe8cc');
+  c.fillStyle='#ced4da';rr(c,50,360,260,16,8);c.fill();c.fillStyle='#868e96';rr(c,50,368,260,8,4);c.fill();
+  c.fillStyle='#adb5bd';rr(c,172,376,16,60,6);c.fill();
+  if(S.pause<=0||S.lv>0){var gx=180+S.x;if(S.pause>0){c.globalAlpha=.4}
+   c.fillStyle='rgba(255,255,255,.35)';c.beginPath();c.moveTo(gx-18,290);c.lineTo(gx+18,290);c.lineTo(gx+13,360);c.lineTo(gx-13,360);c.closePath();c.fill();c.fillStyle='#f76707';c.beginPath();c.moveTo(gx-16,308);c.lineTo(gx+16,308);c.lineTo(gx+13,360);c.lineTo(gx-13,360);c.closePath();c.fill();c.strokeStyle='#fff';c.lineWidth=2;c.beginPath();c.moveTo(gx-18,290);c.lineTo(gx+18,290);c.lineTo(gx+13,360);c.lineTo(gx-13,360);c.closePath();c.stroke();c.globalAlpha=1}
+  c.fillStyle='#e03131';c.fillRect(50+30,350,4,10);c.fillRect(310-34,350,4,10);
+  if(S.ms>0&&S.msg)txt(c,S.msg,W/2,104,15,'#ffe8cc');
+  txt(c,'دوس يمين او شمال عشان تزق الكوباية',W/2,478,12,'#ffe8cc');
+  hud(c,S.sc,peer,dn)}};return API}}));
+/* ===== Batch S89: oven, postman, plow, parking ===== */
+
+/* --- الفرن (Oven: bread is baked for the right time, pulled too early it is raw and too late it burns; here tap each loaf when golden, 6 loaves in the oven; arcade original, https://en.wikipedia.org/wiki/Baker%27s_oven) --- */
+reg(raceGame({id:'oven',name:'الفرن',icon:'🍞',col:0,hint:'لعبة فرن العيش (لعبة توقيت، مش لعبة بقواعد رسمية). 6 أرغفة في الفرن ولونها بيغمق. دوس على الرغيف لما يبقى دهبي عشان تطلعه: دهبي 5 نقط، لسه فاتح نقطة، ولو اتحرق بياخد نقطة خصم. الوقت 70 ثانية',make:function(env){
+ var S={l:[],sc:0,t:0,dead:false,msg:'',ms:0};
+ function nl(i){S.l[i]={p:0,v:.07+env.rnd()*.07,w:.4+env.rnd()*.8,x:70+(i%3)*110,y:250+((i/3)|0)*110}}
+ for(var i=0;i<6;i++){nl(i);S.l[i].p=env.rnd()*.3}
+ function take(i){var L=S.l[i];if(L.w>0)return;var p=L.p,pt=p>=.62&&p<=.88?5:p<.62?1:0;if(p>1)pt=-1;S.sc=Math.max(0,S.sc+pt);S.msg=pt==5?'دهبي +5':pt==1?'لسه فاتح +1':pt<0?'اتحرق -1':'غامق';S.ms=.8;env.snd(pt>0?'coin':'lose');L.w=.6;L.p=0}
+ var API={ptr:function(x,y,ty){if(ty!='down'||S.dead)return;for(var i=0;i<6;i++){var L=S.l[i];if(Math.abs(x-L.x)<48&&Math.abs(y-L.y)<40){take(i);break}}},
+ tick:function(dt){if(S.dead)return;S.t+=dt;S.ms-=dt;if(S.t>=70){S.dead=true;return}
+  S.l.forEach(function(L,i){if(L.w>0){L.w-=dt;if(L.w<=0){L.w=0;L.p=0;L.v=.07+env.rnd()*.07}return}L.p+=L.v*dt;if(L.p>1.25){S.msg='اتحرق -1';S.ms=.8;S.sc=Math.max(0,S.sc-1);env.snd('lose');L.w=.6;L.p=0}})},
+ auto:function(){if(S.dead)return;for(var i=0;i<6;i++){var L=S.l[i];if(L.w<=0&&L.p>.7&&L.p<.85){take(i);break}}},
+ score:function(){return S.sc},dead:function(){return S.dead},
+ draw:function(t,peer,dn){var c=env.ctx;
+  var g=c.createLinearGradient(0,0,0,500);g.addColorStop(0,'#5c3a21');g.addColorStop(1,'#2b1a0e');c.fillStyle=g;c.fillRect(0,0,W,500);
+  txt(c,'الوقت '+Math.max(0,Math.ceil(70-S.t)),W/2,128,13,'#ffe8cc');
+  c.fillStyle='#e8590c';rr(c,16,190,328,260,16);c.fill();c.fillStyle='#2b1a0e';rr(c,28,200,304,240,12);c.fill();
+  S.l.forEach(function(L){if(L.w>0){c.fillStyle='rgba(255,255,255,.08)';c.beginPath();c.ellipse(L.x,L.y,40,24,0,0,7);c.fill();return}
+   var p=Math.min(1.2,L.p),col=p<.6?'#f3d9a0':p<.88?'#d9902f':p<1?'#8a4b14':'#2a160a';
+   c.fillStyle=col;c.beginPath();c.ellipse(L.x,L.y,40,24,0,0,7);c.fill();c.strokeStyle='rgba(0,0,0,.25)';c.lineWidth=2;for(var k=-1;k<=1;k++){c.beginPath();c.moveTo(L.x+k*14-5,L.y-10);c.lineTo(L.x+k*14+5,L.y+10);c.stroke()}
+   if(L.p>.62&&L.p<=.88){c.strokeStyle='#ffd43b';c.lineWidth=3;c.beginPath();c.ellipse(L.x,L.y,46,29,0,0,7);c.stroke()}});
+  if(S.ms>0&&S.msg)txt(c,S.msg,W/2,104,15,'#ffe8cc');
+  txt(c,'دوس على الرغيف لما يبقى دهبي',W/2,478,12,'#ffe8cc');
+  hud(c,S.sc,peer,dn)}};return API}}));
+
+/* --- البوسطجي (Postman: mail carriers deliver letters to the boxes of houses along a street; here tap to throw a letter into a mailbox with its flag up as it passes, 15 letters; arcade original, https://en.wikipedia.org/wiki/Mail_carrier) --- */
+reg(raceGame({id:'postman',name:'البوسطجي',icon:'✉️',col:1,hint:'لعبة البوسطجي اللي بيوزع الجوابات (لعبة توقيت، مش لعبة بقواعد رسمية). الصناديق بتعدي على الشارع، ولما تدوس الجواب بيطير لحد علامة على الارض. الصندوق اللي علمه فوق بياخد الجواب وبـ3 نقط، واللي علمه تحت بيخصم نقطة. 15 جواب',make:function(env){
+ var S={b:[],lt:[],left:15,sc:0,t:0,dead:false,msg:'',ms:0,nx:60,sp:90,end:0};
+ var LX=130,FT=.55;
+ function spawn(){S.b.push({x:410,up:env.rnd()<.65})}
+ spawn();
+ function thr(){if(S.dead||S.left<=0)return;S.left--;S.lt.push({t:FT});env.snd('tap')}
+ var API={ptr:function(x,y,ty){if(ty=='down')thr()},
+ tick:function(dt){if(S.dead)return;S.t+=dt;S.ms-=dt;if(S.t>=90){S.dead=true;return}
+  S.nx-=dt;if(S.nx<=0){spawn();S.nx=1.1+env.rnd()*1.3}
+  S.b.forEach(function(b){b.x-=S.sp*dt});S.b=S.b.filter(function(b){return b.x>-40});
+  S.lt.forEach(function(l){l.t-=dt;if(l.t<=0&&!l.d){l.d=true;var hit=null;S.b.forEach(function(b){if(Math.abs(b.x-LX)<28)hit=b});
+   if(hit&&hit.up&&!hit.got){hit.got=true;S.sc+=3;S.msg='وصل +3';S.ms=.8;env.snd('coin')}else if(hit&&!hit.up){S.sc=Math.max(0,S.sc-1);S.msg='الصندوق مش مستني -1';S.ms=.8;env.snd('lose')}else{S.msg='الجواب وقع';S.ms=.8;env.snd('lose')}}});
+  S.lt=S.lt.filter(function(l){return !l.d});
+  if(S.left<=0&&S.lt.length==0){S.end+=dt;if(S.end>.8)S.dead=true}},
+ auto:function(){if(S.dead||S.left<=0)return;for(var i=0;i<S.b.length;i++){var b=S.b[i];if(b.up&&!b.got&&Math.abs(b.x-S.sp*FT-LX)<16){var pend=S.lt.some(function(l){return l.t>FT-.3});if(!pend)thr();break}}},
+ score:function(){return S.sc},dead:function(){return S.dead},
+ draw:function(t,peer,dn){var c=env.ctx;
+  var g=c.createLinearGradient(0,0,0,500);g.addColorStop(0,'#a5d8ff');g.addColorStop(1,'#d3f9d8');c.fillStyle=g;c.fillRect(0,0,W,500);
+  txt(c,'جوابات '+S.left,W/2,128,13,'#0b2a4a');
+  c.fillStyle='#868e96';c.fillRect(0,380,W,70);c.fillStyle='#69db7c';c.fillRect(0,300,W,80);
+  c.fillStyle='#e03131';c.beginPath();c.arc(LX,372,6,0,7);c.fill();c.strokeStyle='#fff';c.lineWidth=2;c.beginPath();c.arc(LX,372,10,0,7);c.stroke();
+  S.b.forEach(function(b){c.fillStyle='#795548';c.fillRect(b.x-3,330,6,50);c.fillStyle='#1c7ed6';rr(c,b.x-18,310,36,24,6);c.fill();c.fillStyle='#fff';c.fillRect(b.x-10,318,20,3);c.fillStyle=b.up?'#e03131':'#868e96';if(b.up)c.fillRect(b.x+16,296,4,26),c.fillRect(b.x+16,296,12,8);else c.fillRect(b.x+16,320,12,4)});
+  S.lt.forEach(function(l){var u=1-l.t/FT,x=60+(LX-60)*u,y=420-Math.sin(u*Math.PI)*110;c.fillStyle='#fff';rr(c,x-8,y-5,16,10,2);c.fill();c.strokeStyle='#e03131';c.lineWidth=1.5;c.beginPath();c.moveTo(x-8,y-5);c.lineTo(x,y+1);c.lineTo(x+8,y-5);c.stroke()});
+  c.fillStyle='#fcc419';c.beginPath();c.arc(50,414,12,0,7);c.fill();c.fillStyle='#1971c2';rr(c,38,424,24,28,6);c.fill();
+  if(S.ms>0&&S.msg)txt(c,S.msg,W/2,104,15,'#0b2a4a');
+  txt(c,'دوس لما الصندوق ذو العلم الاحمر يقرب من العلامة',W/2,478,12,'#0b2a4a');
+  hud(c,S.sc,peer,dn)}};return API}}));
+
+/* --- المحراث (Plough: a tractor pulls a plough along the field to turn the soil in rows; here tap left or right half to change lane, plough fresh squares and dodge rocks, 3 tractors; arcade original, https://en.wikipedia.org/wiki/Plough) --- */
+reg(raceGame({id:'plow',name:'المحراث',icon:'🚜',col:2,hint:'لعبة جرار الفلاحة اللي بيحرث الارض (لعبة سواقة، مش لعبة بقواعد رسمية). الارض 4 خطوط. دوس على النص الشمال عشان الجرار يروح خط شمال، وعلى اليمين عشان يروح خط يمين. كل مربع تراب جديد تحرثه نقطة، والتراب المحروث قبل كده مفيهوش نقط. لو خبطت حجر بتخسر جرار من 3',make:function(env){
+ var S={rows:[],off:0,ln:1,sc:0,t:0,dead:false,msg:'',ms:0,lv:3,inv:0};
+ var LN=[60,140,220,300];
+ function addRow(){var r=[];for(var i=0;i<4;i++)r.push(env.rnd()<.25?2:(env.rnd()<.3?1:0));var k=0;for(var j=0;j<4;j++)if(r[j]==2)k++;if(k>=3){r[0]=0;r[3]=0}S.rows.push(r)}
+ for(var i=0;i<10;i++)addRow();S.rows[0]=[0,0,0,0];
+ var API={ptr:function(x,y,ty){if(ty!='down'||S.dead)return;S.ln=Math.max(0,Math.min(3,S.ln+(x<180?-1:1)));env.snd('tap')},
+ tick:function(dt){if(S.dead)return;S.t+=dt;S.ms-=dt;S.inv-=dt;if(S.t>=120){S.dead=true;return}
+  S.off+=(70+S.t*.6)*dt;
+  while(S.off>=44){S.off-=44;var r=S.rows.shift();addRow();var v=r[S.ln];
+   if(v==2){if(S.inv<=0){S.lv--;S.inv=1;S.msg='خبطت حجر';S.ms=1;env.snd('lose');if(S.lv<=0)S.dead=true}}
+   else if(v==0){S.sc++;env.snd('tap')}}},
+ auto:function(){if(S.dead)return;var best=S.ln,bs=-99;for(var l=0;l<4;l++){var s=(S.rows[1][l]==2?-9:S.rows[1][l]==0?1:0)+(S.rows[0][l]==2&&Math.abs(l-S.ln)<=0?-9:0)-Math.abs(l-S.ln)*.6;if(s>bs){bs=s;best=l}}
+  if(best<S.ln)API.ptr(0,0,'down');else if(best>S.ln)API.ptr(300,0,'down')},
+ score:function(){return S.sc},dead:function(){return S.dead},
+ draw:function(t,peer,dn){var c=env.ctx;
+  c.fillStyle='#a67c52';c.fillRect(0,0,W,500);
+  txt(c,'جرارات '+S.lv,W/2,128,13,'#2b1a0e');
+  for(var i=0;i<9;i++){var y=396+S.off-44*i;if(y<150)continue;var r=S.rows[i];for(var l=0;l<4;l++){var x=LN[l]-34;c.fillStyle=r[l]==1?'#5b3a1c':'#c19a6b';c.fillRect(x,y-22,68,42);
+    if(r[l]==1){c.strokeStyle='#3b2412';c.lineWidth=2;c.beginPath();c.moveTo(x+6,y-10);c.lineTo(x+62,y-10);c.moveTo(x+6,y+8);c.lineTo(x+62,y+8);c.stroke()}
+    else if(r[l]==2){c.fillStyle='#868e96';c.beginPath();c.ellipse(LN[l],y,20,15,0,0,7);c.fill();c.fillStyle='#adb5bd';c.beginPath();c.ellipse(LN[l]-5,y-4,9,6,0,0,7);c.fill()}}}
+  c.strokeStyle='rgba(0,0,0,.25)';c.lineWidth=2;for(var q=1;q<4;q++){c.beginPath();c.moveTo(q*80,150);c.lineTo(q*80,440);c.stroke()}
+  var tx=LN[S.ln];if(S.inv<=0||((S.t*10)|0)%2==0){c.fillStyle='#2f9e44';rr(c,tx-18,426,36,34,6);c.fill();c.fillStyle='#212529';rr(c,tx-24,430,8,16,3);c.fill();rr(c,tx+16,430,8,16,3);c.fill();c.fillStyle='#ffd43b';c.fillRect(tx-6,418,12,10)}
+  if(S.ms>0&&S.msg)txt(c,S.msg,W/2,104,15,'#2b1a0e');
+  hud(c,S.sc,peer,dn)}};return API}}));
+
+/* --- الركنة (Parking: a car is driven into a free parking space between two parked cars; here drag the car into the marked space without touching the others, 5 cars; arcade original, https://en.wikipedia.org/wiki/Parking) --- */
+reg(raceGame({id:'parking',name:'الركنة',icon:'🅿️',col:3,hint:'لعبة ركن العربية في الجراج (لعبة سواقة، مش لعبة بقواعد رسمية). اسحب العربية الحمرا بصباعك لحد المكان الفاضي بين العربيتين ثم ارفع صباعك. لو لمست عربية واقفة بترجع مكانها. في نص المكان 10 نقط، قريب 6، وفي المكان بس 3. 5 عربيات، 14 ثانية لكل عربية',make:function(env){
+ var S={x:180,y:210,dr:false,sx:180,n:0,sc:0,t:0,ct:0,dead:false,msg:'',ms:0,pause:0};
+ function np(){S.x=180;S.y=210;S.dr=false;S.sx=115+((env.rnd()*130)|0);S.ct=0}
+ np();
+ function hit(x,y){var px=[S.sx-75,S.sx+75];for(var i=0;i<2;i++)if(Math.abs(x-px[i])<40&&Math.abs(y-390)<62)return true;return false}
+ function fin(ok,ex){var pt=ok?(ex<6?10:ex<14?6:3):0;S.sc+=pt;S.msg=ok?(pt==10?'ركنة مظبوطة +10':'اتركنت +'+pt):'الوقت خلص';S.ms=1.2;env.snd(pt>0?'coin':'lose');S.n++;S.pause=.9;S.dr=false}
+ var API={ptr:function(x,y,ty){if(S.dead||S.pause>0)return;
+  if(ty=='down'){if(Math.abs(x-S.x)<50&&Math.abs(y-S.y)<60)S.dr=true;return}
+  if(ty=='up'){if(S.dr){S.dr=false;if(Math.abs(S.x-S.sx)<30&&S.y>350&&S.y<430)fin(true,Math.abs(S.x-S.sx))}return}
+  if(!S.dr)return;var nx=Math.max(30,Math.min(330,x)),ny=Math.max(170,Math.min(440,y));if(!hit(nx,ny)){S.x=nx;S.y=ny}},
+ tick:function(dt){if(S.dead)return;S.t+=dt;S.ms-=dt;if(S.t>=150){S.dead=true;return}
+  if(S.pause>0){S.pause-=dt;if(S.pause<=0){if(S.n>=5)S.dead=true;else np()}return}
+  S.ct+=dt;if(S.ct>=14)fin(false,0)},
+ auto:function(){if(S.dead||S.pause>0)return;if(!S.dr){API.ptr(S.x,S.y,'down');return}
+  if(Math.abs(S.x-S.sx)>6&&S.y<260){API.ptr(S.x+Math.max(-30,Math.min(30,S.sx-S.x)),S.y,'move');return}
+  if(Math.abs(S.y-385)>8){API.ptr(S.x,S.y+Math.max(-30,Math.min(30,385-S.y)),'move');return}
+  API.ptr(S.x,S.y,'up')},
+ score:function(){return S.sc},dead:function(){return S.dead},
+ draw:function(t,peer,dn){var c=env.ctx;
+  c.fillStyle='#495057';c.fillRect(0,0,W,500);
+  txt(c,'عربية '+Math.min(5,S.n+1)+'/5',W/2,128,13,'#f1f3f5');txt(c,'الوقت '+Math.max(0,Math.ceil(14-S.ct)),W/2,150,12,'#f1f3f5');
+  c.strokeStyle='#fff';c.lineWidth=3;c.beginPath();c.moveTo(S.sx-37,330);c.lineTo(S.sx-37,450);c.moveTo(S.sx+37,330);c.lineTo(S.sx+37,450);c.stroke();
+  c.fillStyle='rgba(255,212,59,.25)';c.fillRect(S.sx-36,332,72,116);
+  [S.sx-75,S.sx+75].forEach(function(px,i){c.fillStyle=i?'#1c7ed6':'#2f9e44';rr(c,px-22,330,44,120,8);c.fill();c.fillStyle='rgba(255,255,255,.4)';rr(c,px-16,345,32,24,4);c.fill()});
+  c.fillStyle=S.dr?'#ff6b6b':'#e03131';rr(c,S.x-20,S.y-34,40,68,8);c.fill();c.fillStyle='rgba(255,255,255,.5)';rr(c,S.x-14,S.y-22,28,20,4);c.fill();c.fillStyle='#ffd43b';c.fillRect(S.x-16,S.y+28,8,4);c.fillRect(S.x+8,S.y+28,8,4);
+  if(S.ms>0&&S.msg)txt(c,S.msg,W/2,104,15,'#f1f3f5');
+  hud(c,S.sc,peer,dn)}};return API}}));
+/* ===== Batch S90: morse, hatch, compass, abacus ===== */
+
+/* --- المورس (Morse code: International Morse spells letters with short dots and long dashes; here read the chart and tap the dots and dashes of the shown letter, 10 letters; real International Morse patterns, https://en.wikipedia.org/wiki/Morse_code) --- */
+reg(raceGame({id:'morse',name:'المورس',icon:'📡',col:0,hint:'لعبة شفرة مورس الحقيقية (International Morse). فيه حرف كبير فوق، وجدول تحت بيوريك نقط وشرط كل حرف. دوسة قصيرة تطلع نقطة، ودوسة طويلة (امسك الشاشة حوالي ثلث ثانية) تطلع شرطة. لما تكتب عدد الرموز الصح الحرف بيتراجع. حرف صح 3 نقط. 10 حروف',make:function(env){
+ var T={E:'.',T:'-',A:'.-',N:'-.',I:'..',M:'--',S:'...',O:'---',D:'-..',K:'-.-'},KS=Object.keys(T);
+ var S={ch:'E',buf:'',dn:-1,n:0,sc:0,t:0,dead:false,msg:'',ms:0,pause:0,hold:0};
+ function nx(){var k;do{k=KS[(env.rnd()*KS.length)|0]}while(k==S.ch&&S.n>0);S.ch=k;S.buf=''}
+ nx();
+ function sym(c){if(S.pause>0||S.dead)return;S.buf+=c;env.snd('tap');if(S.buf.length>=T[S.ch].length){if(S.buf==T[S.ch]){S.sc+=3;S.msg='صح +3';env.snd('coin')}else{S.msg='غلط';env.snd('lose')}S.ms=.9;S.n++;S.pause=.9}}
+ var API={ptr:function(x,y,ty){if(S.dead||S.pause>0)return;if(ty=='down'){S.dn=S.t;S.hold=0}else if(ty=='up'&&S.dn>=0){var d=S.t-S.dn;S.dn=-1;sym(d<.3?'.':'-')}},
+ tick:function(dt){if(S.dead)return;S.t+=dt;S.ms-=dt;if(S.dn>=0)S.hold=S.t-S.dn;if(S.t>=100){S.dead=true;return}
+  if(S.pause>0){S.pause-=dt;if(S.pause<=0){if(S.n>=10)S.dead=true;else nx()}}},
+ auto:function(){if(S.dead||S.pause>0)return;sym(T[S.ch].charAt(S.buf.length))},
+ score:function(){return S.sc},dead:function(){return S.dead},
+ draw:function(t,peer,dn){var c=env.ctx;
+  var g=c.createLinearGradient(0,0,0,500);g.addColorStop(0,'#212529');g.addColorStop(1,'#495057');c.fillStyle=g;c.fillRect(0,0,W,500);
+  txt(c,'حرف '+Math.min(10,S.n+1)+'/10',W/2,128,13,'#dee2e6');
+  txt(c,S.ch,W/2,200,64,'#ffd43b');
+  var bx=180-S.buf.length*16;for(var i=0;i<S.buf.length;i++){c.fillStyle='#69db7c';if(S.buf[i]=='.'){c.beginPath();c.arc(bx+i*32+16,262,7,0,7);c.fill()}else rr(c,bx+i*32+2,257,28,10,4),c.fill()}
+  if(S.dn>=0){c.fillStyle=S.hold>=.3?'#ff922b':'#74c0fc';c.fillRect(60,292,Math.min(240,S.hold/.6*240),6);c.fillStyle='#fff';c.fillRect(60+120-1,288,2,14)}
+  var k=0;KS.forEach(function(L){var col=k%2,row=(k/2)|0,x=40+col*160,y=330+row*28;k++;txt(c,L,x+10,y,16,'#fff');var p=T[L];for(var j=0;j<p.length;j++){c.fillStyle='#adb5bd';if(p[j]=='.'){c.beginPath();c.arc(x+44+j*22,y,4,0,7);c.fill()}else rr(c,x+36+j*22,y-3,16,6,3),c.fill()}});
+  if(S.ms>0&&S.msg)txt(c,S.msg,W/2,104,15,'#dee2e6');
+  txt(c,'دوسة قصيرة نقطة وطويلة شرطة',W/2,478,12,'#dee2e6');
+  hud(c,S.sc,peer,dn)}};return API}}));
+
+/* --- الكتكوت (Hatching: a chick pecks at the eggshell until it cracks open; here tap when the marker is in the green zone to crack the egg three times, two bad taps lose the egg, 6 eggs; arcade original, https://en.wikipedia.org/wiki/Egg_incubation) --- */
+reg(raceGame({id:'hatch',name:'الكتكوت',icon:'🐣',col:1,hint:'لعبة فقس البيضة (لعبة توقيت، مش لعبة بقواعد رسمية). العلامة بتتحرك على الشريط. دوس لما تبقى في المنطقة الخضرا عشان تكسر القشرة. 3 كسرات صح يطلع الكتكوت وياخد 5 نقط. دوستين غلط والبيضة تضيع. 6 بيضات وكل ما تفقس العلامة تسرع',make:function(env){
+ var S={m:0,dir:1,cr:0,bad:0,n:0,sc:0,t:0,dead:false,msg:'',ms:0,pause:0,hz:0,zx:.4,res:0};
+ function nz(){S.zx=.15+env.rnd()*.55}
+ nz();
+ function tap(){if(S.dead||S.pause>0)return;var ok=S.m>=S.zx&&S.m<=S.zx+.22;if(ok){S.cr++;env.snd('tap');if(S.cr>=3){S.sc+=5;S.msg='فقس +5';S.ms=1;S.res=1;S.n++;S.pause=1;env.snd('win')}else nz()}else{S.bad++;env.snd('lose');if(S.bad>=2){S.msg='البيضة ضاعت';S.ms=1;S.res=2;S.n++;S.pause=1}}}
+ var API={ptr:function(x,y,ty){if(ty=='down')tap()},
+ tick:function(dt){if(S.dead)return;S.t+=dt;S.ms-=dt;if(S.t>=120){S.dead=true;return}
+  if(S.pause>0){S.pause-=dt;if(S.pause<=0){if(S.n>=6)S.dead=true;else{S.cr=0;S.bad=0;S.res=0;nz()}}return}
+  S.m+=S.dir*dt*(.7+S.n*.12);if(S.m>=1){S.m=1;S.dir=-1}if(S.m<=0){S.m=0;S.dir=1}},
+ auto:function(){if(S.dead||S.pause>0)return;if(S.m>=S.zx+.05&&S.m<=S.zx+.17)tap()},
+ score:function(){return S.sc},dead:function(){return S.dead},
+ draw:function(t,peer,dn){var c=env.ctx;
+  var g=c.createLinearGradient(0,0,0,500);g.addColorStop(0,'#fff3bf');g.addColorStop(1,'#ffa94d');c.fillStyle=g;c.fillRect(0,0,W,500);
+  txt(c,'بيضة '+Math.min(6,S.n+1)+'/6',W/2,128,13,'#5a3000');
+  c.fillStyle='#a67c52';c.beginPath();c.ellipse(180,372,110,34,0,0,7);c.fill();c.fillStyle='#c9a26d';c.beginPath();c.ellipse(180,366,100,26,0,0,7);c.fill();
+  if(S.res==1){c.fillStyle='#ffd43b';c.beginPath();c.arc(180,300,34,0,7);c.fill();c.fillStyle='#ff922b';c.beginPath();c.moveTo(176,300);c.lineTo(188,304);c.lineTo(176,310);c.fill();c.fillStyle='#212529';c.beginPath();c.arc(168,292,4,0,7);c.fill();c.fillStyle='#fff';c.beginPath();c.moveTo(130,330);c.lineTo(150,316);c.lineTo(165,336);c.lineTo(195,318);c.lineTo(215,338);c.lineTo(235,320);c.lineTo(230,345);c.lineTo(130,345);c.fill()}
+  else{c.fillStyle=S.res==2?'#adb5bd':'#fff8e8';c.beginPath();c.ellipse(180,300,46,60,0,0,7);c.fill();c.strokeStyle='#8a6a3a';c.lineWidth=3;
+   for(var k=0;k<S.cr;k++){c.beginPath();c.moveTo(150+k*10,280+k*14);c.lineTo(165+k*10,292+k*14);c.lineTo(160+k*10,302+k*14);c.lineTo(180+k*10,312+k*14);c.stroke()}
+   c.strokeStyle='#e03131';for(var b=0;b<S.bad;b++){c.beginPath();c.moveTo(214,250+b*14);c.lineTo(226,262+b*14);c.stroke()}}
+  c.fillStyle='rgba(0,0,0,.2)';rr(c,40,430,280,16,8);c.fill();c.fillStyle='#51cf66';c.fillRect(40+280*S.zx,430,280*.22,16);c.fillStyle='#fff';c.fillRect(40+280*S.m-3,424,6,28);
+  if(S.ms>0&&S.msg)txt(c,S.msg,W/2,104,15,'#5a3000');
+  txt(c,'دوس لما العلامة تبقى في الاخضر',W/2,478,12,'#5a3000');
+  hud(c,S.sc,peer,dn)}};return API}}));
+
+/* --- البوصلة (Compass: a magnetic needle points to north and the card shows the eight directions; here drag the needle to the asked direction and release, 8 questions; real compass points, https://en.wikipedia.org/wiki/Compass) --- */
+reg(raceGame({id:'compass',name:'البوصلة',icon:'🧭',col:2,hint:'لعبة البوصلة الحقيقية. الشمال فوق والشرق على اليمين والجنوب تحت والغرب على الشمال. فيه اتجاه مطلوب فوق زي شمال شرق. اسحب الإبرة بصباعك ناحية الاتجاه المطلوب وارفع صباعك. الدقة جوه 20 درجة 10 نقط، وجوه 40 درجة 5 نقط. 8 أسئلة',make:function(env){
+ var DN=['شمال','شمال شرق','شرق','جنوب شرق','جنوب','جنوب غرب','غرب','شمال غرب'];
+ var S={a:0,tg:2,dr:false,n:0,sc:0,t:0,dead:false,msg:'',ms:0,pause:0};
+ function nq(){var k;do{k=(env.rnd()*8)|0}while(k==S.tg&&S.n>0);S.tg=k;S.a=0;S.dr=false}
+ nq();S.tg=2;
+ function sub(){var e=Math.abs(((S.a-S.tg*45)%360+540)%360-180);var pt=e<=20?10:e<=40?5:0;S.sc+=pt;S.msg=pt==10?'مظبوط +10':pt==5?'قريب +5':'غلط';S.ms=1;env.snd(pt>0?'coin':'lose');S.n++;S.pause=1;S.dr=false}
+ var API={ptr:function(x,y,ty){if(S.dead||S.pause>0)return;
+  if(ty=='up'){if(S.dr)sub();return}
+  var a=Math.atan2(x-180,330-y)*180/Math.PI;if(a<0)a+=360;
+  if(ty=='down'){if(Math.hypot(x-180,y-330)<150){S.dr=true;S.a=a}return}
+  if(S.dr)S.a=a},
+ tick:function(dt){if(S.dead)return;S.t+=dt;S.ms-=dt;if(S.t>=120){S.dead=true;return}
+  if(S.pause>0){S.pause-=dt;if(S.pause<=0){if(S.n>=8)S.dead=true;else nq()}}},
+ auto:function(){if(S.dead||S.pause>0)return;var a=S.tg*45*Math.PI/180;if(!S.dr)API.ptr(180,330-80,'down');API.ptr(180+100*Math.sin(a),330-100*Math.cos(a),'move');API.ptr(0,0,'up')},
+ score:function(){return S.sc},dead:function(){return S.dead},
+ draw:function(t,peer,dn){var c=env.ctx;
+  var g=c.createLinearGradient(0,0,0,500);g.addColorStop(0,'#fff9db');g.addColorStop(1,'#e9c46a');c.fillStyle=g;c.fillRect(0,0,W,500);
+  txt(c,'سؤال '+Math.min(8,S.n+1)+'/8',W/2,128,13,'#4a3000');
+  txt(c,'ودّي الإبرة ناحية: '+DN[S.tg],W/2,160,17,'#4a3000');
+  c.fillStyle='#5c3a21';c.beginPath();c.arc(180,330,132,0,7);c.fill();c.fillStyle='#f8f0dc';c.beginPath();c.arc(180,330,122,0,7);c.fill();
+  c.strokeStyle='#8a6a3a';c.lineWidth=2;for(var k=0;k<8;k++){var an=k*Math.PI/4,r1=k%2?100:80;c.beginPath();c.moveTo(180+Math.sin(an)*r1,330-Math.cos(an)*r1);c.lineTo(180+Math.sin(an)*118,330-Math.cos(an)*118);c.stroke()}
+  txt(c,'شمال',180,226,12,'#c92a2a');txt(c,'جنوب',180,434,12,'#4a3000');txt(c,'شرق',282,330,12,'#4a3000');txt(c,'غرب',78,330,12,'#4a3000');
+  var ar=S.a*Math.PI/180,sx=Math.sin(ar),cy=-Math.cos(ar);
+  c.fillStyle='#e03131';c.beginPath();c.moveTo(180+sx*92,330+cy*92);c.lineTo(180-cy*8,330+sx*8);c.lineTo(180+cy*8,330-sx*8);c.closePath();c.fill();
+  c.fillStyle='#495057';c.beginPath();c.moveTo(180-sx*70,330-cy*70);c.lineTo(180-cy*8,330+sx*8);c.lineTo(180+cy*8,330-sx*8);c.closePath();c.fill();
+  c.fillStyle='#fff';c.beginPath();c.arc(180,330,4,0,7);c.fill();
+  if(S.ms>0&&S.msg)txt(c,S.msg,W/2,104,15,'#4a3000');
+  hud(c,S.sc,peer,dn)}};return API}}));
+
+/* --- المعداد (Abacus: numbers are shown by sliding beads along rods, one rod per place value; here set the shown number on three decimal rods and press check, 8 numbers; real decimal rod abacus, https://en.wikipedia.org/wiki/Abacus) --- */
+reg(raceGame({id:'abacus',name:'المعداد',icon:'🧮',col:3,hint:'لعبة المعداد الحقيقي. فيه 3 قضبان: المئات فوق والعشرات في النص والآحاد تحت، وعلى كل قضيب 10 خرزات. دوس على خرزة عشان تزق هي واللي قبلها لليمين، وكل خرزة على اليمين بواحد. اظبط الرقم المطلوب وبعدين دوس على تأكد. صح 5 نقط، وغلط بتحاول تاني. 8 أرقام',make:function(env){
+ var S={v:[0,0,0],tg:0,n:0,sc:0,t:0,dead:false,msg:'',ms:0,pause:0,try_:0};
+ var RY=[230,300,370];
+ function nt(){S.tg=11+((env.rnd()*988)|0);S.v=[0,0,0];S.try_=0}
+ nt();
+ function bx(v,i){return i<v?330-11-(v-1-i)*22:30+11+(i-v)*22}
+ function tapBead(r,x){var v=S.v[r];for(var i=0;i<10;i++)if(Math.abs(x-bx(v,i))<11){S.v[r]=(i<v)?i:i+1;env.snd('tap');return}}
+ function check(){var val=S.v[0]*100+S.v[1]*10+S.v[2];if(val==S.tg){S.sc+=Math.max(2,5-S.try_);S.msg='صح +'+Math.max(2,5-S.try_);S.ms=1;env.snd('coin');S.n++;S.pause=.9}else{S.try_++;S.msg='غلط، جرب تاني';S.ms=1;env.snd('lose')}}
+ var API={ptr:function(x,y,ty){if(ty!='down'||S.dead||S.pause>0)return;
+  if(x>120&&x<240&&y>422&&y<460){check();return}
+  for(var r=0;r<3;r++)if(Math.abs(y-RY[r])<22){tapBead(r,x);return}},
+ tick:function(dt){if(S.dead)return;S.t+=dt;S.ms-=dt;if(S.t>=150){S.dead=true;return}
+  if(S.pause>0){S.pause-=dt;if(S.pause<=0){if(S.n>=8)S.dead=true;else nt()}}},
+ auto:function(){if(S.dead||S.pause>0)return;var d=[(S.tg/100)|0,((S.tg/10)|0)%10,S.tg%10];
+  for(var r=0;r<3;r++)if(S.v[r]!=d[r]){var want=d[r];if(want==0){API.ptr(bx(S.v[r],0),RY[r],'down')}else{API.ptr(bx(S.v[r],want-1),RY[r],'down')}return}
+  API.ptr(180,440,'down')},
+ score:function(){return S.sc},dead:function(){return S.dead},
+ draw:function(t,peer,dn){var c=env.ctx;
+  var g=c.createLinearGradient(0,0,0,500);g.addColorStop(0,'#fff4e6');g.addColorStop(1,'#d9b382');c.fillStyle=g;c.fillRect(0,0,W,500);
+  txt(c,'رقم '+Math.min(8,S.n+1)+'/8',W/2,128,13,'#4a2c0a');
+  txt(c,'اظبط الرقم: '+S.tg,W/2,168,22,'#4a2c0a');
+  c.fillStyle='#7b4a1e';rr(c,14,196,332,206,10);c.fill();c.fillStyle='#e8c99b';rr(c,22,204,316,190,6);c.fill();
+  var lab=['مئات','عشرات','آحاد'];
+  for(var r=0;r<3;r++){var y=RY[r];c.strokeStyle='#5c3a21';c.lineWidth=3;c.beginPath();c.moveTo(30,y);c.lineTo(330,y);c.stroke();
+   for(var i=0;i<10;i++){var x=bx(S.v[r],i);c.fillStyle=i<S.v[r]?'#e03131':'#1c7ed6';if(i>=5&&i!=9&&false)c.fillStyle='#212529';c.beginPath();c.ellipse(x,y,10,12,0,0,7);c.fill();c.fillStyle='rgba(255,255,255,.4)';c.beginPath();c.ellipse(x-3,y-4,3,4,0,0,7);c.fill()}
+   txt(c,lab[r],180,y-17,10,'#5c3a21')}
+  c.fillStyle='#2f9e44';rr(c,120,422,120,38,12);c.fill();txt(c,'تأكد',180,441,15,'#fff');
+  if(S.ms>0&&S.msg)txt(c,S.msg,W/2,104,15,'#4a2c0a');
+  hud(c,S.sc,peer,dn)}};return API}}));
+/* ===== Batch S91: fizzbuzz, kim, guessnum, binary ===== */
+
+/* --- فز بز (Fizz buzz: players count upward and say Fizz for multiples of 3, Buzz for multiples of 5 and Fizz Buzz for both; here tap the right answer for each number, 3 lives; real rules, https://en.wikipedia.org/wiki/Fizz_buzz) --- */
+reg(raceGame({id:'fizzbuzz',name:'فز بز',icon:'🔢',col:0,hint:'لعبة فز بز الحقيقية (Fizz buzz). العد بيمشي من واحد لفوق. لو الرقم بيقبل القسمة على 3 دوس فز، ولو على 5 دوس بز، ولو على 3 و5 مع بعض دوس فز بز، وغير كده دوس الرقم. كل اجابة صح نقطة، والغلط او تأخير الوقت بيخسرك فرصة من 3. الوقت لكل رقم بيقل',make:function(env){
+ var S={n:1,sc:0,t:0,tl:4,dead:false,msg:'',ms:0,lv:3};
+ function ans(n){return n%15==0?3:n%3==0?1:n%5==0?2:0}
+ function pick(k){if(S.dead)return;if(k==ans(S.n)){S.sc++;S.n++;S.tl=Math.max(1.4,4-S.sc*.06);S.t=0;env.snd('tap')}else{S.lv--;S.msg='غلط';S.ms=.9;env.snd('lose');S.t=0;S.n++;if(S.lv<=0)S.dead=true}}
+ var BT=[[30,300,'الرقم',0],[190,300,'فز',1],[30,370,'بز',2],[190,370,'فز بز',3]];
+ var API={ptr:function(x,y,ty){if(ty!='down'||S.dead)return;for(var i=0;i<4;i++){var b=BT[i];if(x>=b[0]&&x<=b[0]+140&&y>=b[1]&&y<=b[1]+56){pick(b[3]);return}}},
+ tick:function(dt){if(S.dead)return;S.ms-=dt;S.t+=dt;if(S.t>=S.tl){S.lv--;S.msg='الوقت خلص';S.ms=.9;env.snd('lose');S.t=0;S.n++;if(S.lv<=0)S.dead=true}},
+ auto:function(){if(S.dead)return;if(S.sc>=40&&S.lv>0&&S.sc%7==6){pick(0);return}pick(ans(S.n))},
+ score:function(){return S.sc},dead:function(){return S.dead},
+ draw:function(t,peer,dn){var c=env.ctx;
+  var g=c.createLinearGradient(0,0,0,500);g.addColorStop(0,'#d0bfff');g.addColorStop(1,'#7048e8');c.fillStyle=g;c.fillRect(0,0,W,500);
+  txt(c,'فرص '+S.lv,W/2,128,13,'#1e0a4a');
+  txt(c,''+S.n,W/2,215,64,'#fff');
+  c.fillStyle='rgba(0,0,0,.25)';rr(c,40,262,280,10,5);c.fill();c.fillStyle='#ffd43b';rr(c,40,262,280*Math.max(0,1-S.t/S.tl),10,5);c.fill();
+  var cols=['#4263eb','#e8590c','#2f9e44','#c2255c'];
+  BT.forEach(function(b,i){c.fillStyle=cols[i];rr(c,b[0],b[1],140,56,14);c.fill();txt(c,b[2],b[0]+70,b[1]+28,18,'#fff')});
+  if(S.ms>0&&S.msg)txt(c,S.msg,W/2,104,15,'#fff');
+  txt(c,'3 فز، 5 بز، 3 و5 فز بز',W/2,478,12,'#f3f0ff');
+  hud(c,S.sc,peer,dn)}};return API}}));
+
+/* --- ذاكرة كيم (Kim's game: players study a tray of objects, then one is secretly removed and they must name it; here memorize the tray, then pick the missing shape among 4 choices, 6 rounds; real rules, https://en.wikipedia.org/wiki/Kim%27s_Game) --- */
+reg(raceGame({id:'kim',name:'ذاكرة كيم',icon:'🧠',col:1,hint:'لعبة كيم الحقيقية (Kim\'s game). فيه صينية عليها أشكال ملونة وانت بتحفظها 5 ثواني، وبعدين واحد منها بيختفي. اختار الشكل اللي اختفى من 4 اختيارات تحت. صح 5 نقط. 6 جولات وعدد الأشكال بيزيد كل جولة',make:function(env){
+ var COL=['#e03131','#1c7ed6','#2f9e44','#f08c00','#9c36b5','#0ca678'];
+ var S={items:[],gone:0,ch:[],ok:0,ph:0,pt:0,n:0,sc:0,t:0,dead:false,msg:'',ms:0,pause:0};
+ function key(it){return it.s*10+it.c}
+ function rndIt(ex){var it;do{it={s:(env.rnd()*5)|0,c:(env.rnd()*6)|0}}while(ex.some(function(e){return key(e)==key(it)}));return it}
+ function nr(){var cnt=5+S.n,it=[];for(var i=0;i<cnt&&i<10;i++)it.push(rndIt(it));S.items=it;S.gone=(env.rnd()*it.length)|0;S.ph=0;S.pt=5;
+  var miss=it[S.gone],ch=[miss];while(ch.length<4)ch.push(rndIt(it.concat(ch)));
+  for(var j=ch.length-1;j>0;j--){var k=(env.rnd()*(j+1))|0,tmp=ch[j];ch[j]=ch[k];ch[k]=tmp}S.ch=ch;S.ok=ch.indexOf(miss)}
+ nr();
+ function shape(c,s,x,y,r,col){c.fillStyle=col;c.beginPath();
+  if(s==0)c.arc(x,y,r,0,7);else if(s==1)c.rect(x-r,y-r,2*r,2*r);else if(s==2){c.moveTo(x,y-r);c.lineTo(x+r,y+r);c.lineTo(x-r,y+r);c.closePath()}
+  else if(s==3){for(var i=0;i<10;i++){var a=-Math.PI/2+i*Math.PI/5,rr_=i%2?r*.45:r;c.lineTo(x+Math.cos(a)*rr_,y+Math.sin(a)*rr_)}c.closePath()}
+  else{c.moveTo(x,y-r);c.lineTo(x+r,y);c.lineTo(x,y+r);c.lineTo(x-r,y);c.closePath()}c.fill()}
+ function pos(i,n){var per=5,row=(i/per)|0,col=i%per,cnt=Math.min(per,n-row*per);return[180+(col-(cnt-1)/2)*58,215+row*60]}
+ function pick(k){if(S.ph!=1||S.dead||S.pause>0)return;if(k==S.ok){S.sc+=5;S.msg='صح +5';env.snd('coin')}else{S.msg='غلط';env.snd('lose')}S.ms=1;S.ph=2;S.pause=1.1;S.n++}
+ var API={ptr:function(x,y,ty){if(ty!='down'||S.dead)return;if(S.ph==0){S.pt=0;return}for(var i=0;i<4;i++){var bx=30+i*76;if(x>=bx&&x<=bx+64&&y>=395&&y<=459){pick(i);return}}},
+ tick:function(dt){if(S.dead)return;S.t+=dt;S.ms-=dt;if(S.t>=200){S.dead=true;return}
+  if(S.ph==0){S.pt-=dt;if(S.pt<=0)S.ph=1}
+  if(S.pause>0){S.pause-=dt;if(S.pause<=0){if(S.n>=6)S.dead=true;else nr()}}},
+ auto:function(){if(S.dead)return;if(S.ph==0){S.pt=0;return}pick(S.ok)},
+ score:function(){return S.sc},dead:function(){return S.dead},
+ draw:function(t,peer,dn){var c=env.ctx;
+  var g=c.createLinearGradient(0,0,0,500);g.addColorStop(0,'#e5dbff');g.addColorStop(1,'#845ef7');c.fillStyle=g;c.fillRect(0,0,W,500);
+  txt(c,'جولة '+Math.min(6,S.n+1)+'/6',W/2,128,13,'#1e0a4a');
+  c.fillStyle='#8a5a2b';rr(c,20,170,320,170,14);c.fill();c.fillStyle='#d9b382';rr(c,28,178,304,154,10);c.fill();
+  var n=S.items.length;S.items.forEach(function(it,i){if(S.ph>=1&&i==S.gone&&S.ph==1)return;var p=pos(i,n);shape(c,it.s,p[0],p[1],20,COL[it.c])});
+  if(S.ph==0)txt(c,'احفظ الاشكال '+Math.ceil(S.pt),W/2,360,14,'#1e0a4a');
+  else if(S.ph==1)txt(c,'ايه الشكل اللي اختفى؟',W/2,360,15,'#1e0a4a');
+  else{var p2=pos(S.gone,n);shape(c,S.items[S.gone].s,p2[0],p2[1],20,COL[S.items[S.gone].c])}
+  if(S.ph>=1)S.ch.forEach(function(it,i){var bx=30+i*76;c.fillStyle='#fff';rr(c,bx,395,64,64,12);c.fill();if(S.ph==2&&i==S.ok){c.strokeStyle='#2f9e44';c.lineWidth=4;rr(c,bx,395,64,64,12);c.stroke()}shape(c,it.s,bx+32,427,19,COL[it.c])});
+  if(S.ms>0&&S.msg)txt(c,S.msg,W/2,104,15,'#1e0a4a');
+  hud(c,S.sc,peer,dn)}};return API}}));
+
+/* --- خمن الرقم (Guess the number: a secret number is hidden and each guess is answered higher or lower; here slide to a number from 1 to 100 and guess, fewer guesses score more, 5 rounds; real rules, https://en.wikipedia.org/wiki/Guess_the_number) --- */
+reg(raceGame({id:'guessnum',name:'خمن الرقم',icon:'🎯',col:2,hint:'لعبة تخمين الرقم الحقيقية (Guess the number). فيه رقم مستخبي من 1 لـ100. حرك الشريط على رقم ودوس خمّن، واللعبة هتقولك اكبر ولا اصغر. كل جولة تحاول توصله بأقل محاولات. 12 نقطة ناقص عدد المحاولات (على الاقل نقطة). 5 جولات',make:function(env){
+ var S={sec:50,v:50,lo:1,hi:100,g:0,hist:[],n:0,sc:0,t:0,dead:false,msg:'',ms:0,pause:0,drag:false};
+ function nr(){S.sec=1+((env.rnd()*100)|0);S.lo=1;S.hi=100;S.g=0;S.hist=[];S.v=50}
+ nr();
+ function guess(){if(S.pause>0||S.dead)return;S.g++;var v=S.v;if(v==S.sec){var pt=Math.max(1,12-S.g);S.sc+=pt;S.msg='طلعت الرقم +'+pt;S.ms=1.2;S.n++;S.pause=1;env.snd('win');S.hist.push([v,0])}else if(v<S.sec){S.lo=Math.max(S.lo,v+1);S.hist.push([v,1]);env.snd('tap')}else{S.hi=Math.min(S.hi,v-1);S.hist.push([v,-1]);env.snd('tap')}if(S.g>=14&&S.pause<=0){S.msg='الرقم كان '+S.sec;S.ms=1.2;S.n++;S.pause=1}}
+ function setv(x){S.v=Math.max(1,Math.min(100,1+Math.round((x-30)/300*99)))}
+ var API={ptr:function(x,y,ty){if(S.dead||S.pause>0)return;
+  if(ty=='down'){if(y>300&&y<370){S.drag=true;setv(x)}else if(y>=410&&y<=460&&x>=100&&x<=260)guess();return}
+  if(ty=='move'&&S.drag)setv(x);if(ty=='up')S.drag=false},
+ tick:function(dt){if(S.dead)return;S.t+=dt;S.ms-=dt;if(S.t>=200){S.dead=true;return}
+  if(S.pause>0){S.pause-=dt;if(S.pause<=0){if(S.n>=5)S.dead=true;else nr()}}},
+ auto:function(){if(S.dead||S.pause>0)return;var m=((S.lo+S.hi)/2)|0;if(S.v!=m){S.v=m;return}guess()},
+ score:function(){return S.sc},dead:function(){return S.dead},
+ draw:function(t,peer,dn){var c=env.ctx;
+  var g=c.createLinearGradient(0,0,0,500);g.addColorStop(0,'#c5f6fa');g.addColorStop(1,'#15aabf');c.fillStyle=g;c.fillRect(0,0,W,500);
+  txt(c,'جولة '+Math.min(5,S.n+1)+'/5   محاولات '+S.g,W/2,128,13,'#053a44');
+  txt(c,''+S.v,W/2,215,64,'#fff');
+  var last=S.hist.length?S.hist[S.hist.length-1]:null;if(last&&last[1]!=0)txt(c,last[1]>0?'اكبر من '+last[0]:'اصغر من '+last[0],W/2,268,16,'#053a44');
+  c.fillStyle='rgba(0,0,0,.2)';rr(c,30,330,300,10,5);c.fill();c.fillStyle='#51cf66';var x1=30+(S.lo-1)/99*300,x2=30+(S.hi-1)/99*300;rr(c,x1,330,Math.max(4,x2-x1),10,5);c.fill();
+  var tx=30+(S.v-1)/99*300;c.fillStyle='#fff';c.beginPath();c.arc(tx,335,15,0,7);c.fill();c.strokeStyle='#0b7285';c.lineWidth=3;c.stroke();
+  txt(c,'1',30,362,11,'#053a44');txt(c,'100',330,362,11,'#053a44');
+  c.fillStyle='#e8590c';rr(c,100,410,160,50,14);c.fill();txt(c,'خمّن',180,435,18,'#fff');
+  if(S.ms>0&&S.msg)txt(c,S.msg,W/2,104,15,'#053a44');
+  hud(c,S.sc,peer,dn)}};return API}}));
+
+/* --- الثنائي (Binary numbers: each bit has a place value that doubles, 1 2 4 8 16 32, and a number is the sum of the lit bits; here flip the bits to match the shown decimal number, 8 numbers; real place values, https://en.wikipedia.org/wiki/Binary_number) --- */
+reg(raceGame({id:'binary',name:'الثنائي',icon:'💡',col:3,hint:'لعبة الارقام الثنائية الحقيقية (Binary). فيه 6 لمبات قيمتها 32 و16 و8 و4 و2 و1. اللمبة المنورة بتتجمع قيمتها. دوس على اللمبات عشان تطلع الرقم المطلوب بالظبط. لو خلصته في 8 ثواني 5 نقط، ولو اتأخرت 3 نقط. لو الوقت (15 ثانية) خلص مفيش نقط. 8 ارقام',make:function(env){
+ var S={b:[0,0,0,0,0,0],tg:1,n:0,sc:0,t:0,ct:0,dead:false,msg:'',ms:0,pause:0};
+ var WT=[32,16,8,4,2,1];
+ function val(){var v=0;for(var i=0;i<6;i++)if(S.b[i])v+=WT[i];return v}
+ function nr(){S.tg=1+((env.rnd()*62)|0);S.b=[0,0,0,0,0,0];S.ct=0}
+ nr();
+ function flip(i){if(S.pause>0||S.dead)return;S.b[i]^=1;env.snd('tap');if(val()==S.tg){var pt=S.ct<=8?5:3;S.sc+=pt;S.msg='مظبوط +'+pt;S.ms=1;env.snd('coin');S.n++;S.pause=.9}}
+ var API={ptr:function(x,y,ty){if(ty!='down'||S.dead)return;if(y<300||y>400)return;var i=Math.floor((x-18)/54);if(i>=0&&i<6&&x<=18+6*54)flip(i)},
+ tick:function(dt){if(S.dead)return;S.t+=dt;S.ms-=dt;if(S.t>=160){S.dead=true;return}
+  if(S.pause>0){S.pause-=dt;if(S.pause<=0){if(S.n>=8)S.dead=true;else nr()}return}
+  S.ct+=dt;if(S.ct>=15){S.msg='الوقت خلص';S.ms=1;S.n++;S.pause=.9;env.snd('lose')}},
+ auto:function(){if(S.dead||S.pause>0)return;for(var i=0;i<6;i++){var want=(S.tg&WT[i])?1:0;if(S.b[i]!=want){flip(i);return}}},
+ score:function(){return S.sc},dead:function(){return S.dead},
+ draw:function(t,peer,dn){var c=env.ctx;
+  var g=c.createLinearGradient(0,0,0,500);g.addColorStop(0,'#1a1b3a');g.addColorStop(1,'#3b2a6a');c.fillStyle=g;c.fillRect(0,0,W,500);
+  txt(c,'رقم '+Math.min(8,S.n+1)+'/8   الوقت '+Math.max(0,Math.ceil(15-S.ct)),W/2,128,13,'#e5dbff');
+  txt(c,'المطلوب: '+S.tg,W/2,190,26,'#ffd43b');txt(c,'مجموعك: '+val(),W/2,240,18,'#e5dbff');
+  for(var i=0;i<6;i++){var x=18+i*54+27,y=330;c.fillStyle=S.b[i]?'#ffd43b':'#495057';if(S.b[i]){c.shadowColor='#ffd43b';c.shadowBlur=16}c.beginPath();c.arc(x,y,22,0,7);c.fill();c.shadowBlur=0;txt(c,''+(S.b[i]?1:0),x,y,16,S.b[i]?'#5a3a00':'#adb5bd');txt(c,''+WT[i],x,y+44,15,'#e5dbff')}
+  if(S.ms>0&&S.msg)txt(c,S.msg,W/2,104,15,'#e5dbff');
+  txt(c,'دوس على اللمبة عشان تنورها او تطفيها',W/2,478,12,'#e5dbff');
+  hud(c,S.sc,peer,dn)}};return API}}));
+/* ===== Batch S92: roman, primes, braille, tally ===== */
+
+/* --- الرومانية (Roman numerals: letters I V X L stand for 1 5 10 50 and a smaller letter before a larger one is subtracted; here read the numeral and pick its value, 10 numerals; real rules, https://en.wikipedia.org/wiki/Roman_numerals) --- */
+reg(raceGame({id:'roman',name:'الرومانية',icon:'🏛️',col:0,hint:'لعبة الارقام الرومانية الحقيقية. الحروف I بواحد وV بخمسة وX بعشرة وL بخمسين. الحرف الاصغر قبل الاكبر بيتطرح زي IV يعني 4، وبعد الاكبر بيتجمع زي VI يعني 6. اقرا الرقم الروماني واختار قيمته من 4 اختيارات. صح 3 نقط، و10 ارقام، والارقام بتكبر',make:function(env){
+ var S={q:0,ch:[],ok:0,n:0,sc:0,t:0,ct:0,dead:false,msg:'',ms:0,pause:0};
+ function rom(n){var m=[[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']],s='';m.forEach(function(p){while(n>=p[0]){s+=p[1];n-=p[0]}});return s}
+ function nq(){var mx=Math.min(49,12+S.n*4);S.q=2+((env.rnd()*(mx-2))|0);var ch=[S.q],tries=0;while(ch.length<4&&tries++<50){var d=[1,-1,2,-2,10,-10,4,-4,6][(env.rnd()*9)|0],v=S.q+d;if(v>=1&&v<=50&&ch.indexOf(v)<0)ch.push(v)}
+  for(var j=ch.length-1;j>0;j--){var k=(env.rnd()*(j+1))|0,tmp=ch[j];ch[j]=ch[k];ch[k]=tmp}S.ch=ch;S.ok=ch.indexOf(S.q);S.ct=0}
+ nq();
+ function pick(k){if(S.pause>0||S.dead)return;if(k==S.ok){S.sc+=3;S.msg='صح +3';env.snd('coin')}else{S.msg='كانت '+S.q;env.snd('lose')}S.ms=1;S.n++;S.pause=.9}
+ var API={ptr:function(x,y,ty){if(ty!='down'||S.dead)return;for(var i=0;i<S.ch.length;i++){var bx=20+(i%2)*165,by=330+((i/2)|0)*70;if(x>=bx&&x<=bx+155&&y>=by&&y<=by+58){pick(i);return}}},
+ tick:function(dt){if(S.dead)return;S.t+=dt;S.ms-=dt;if(S.t>=160){S.dead=true;return}
+  if(S.pause>0){S.pause-=dt;if(S.pause<=0){if(S.n>=10)S.dead=true;else nq()}return}
+  S.ct+=dt;if(S.ct>=15){S.msg='كانت '+S.q;S.ms=1;S.n++;S.pause=.9;env.snd('lose')}},
+ auto:function(){if(S.dead||S.pause>0)return;pick(S.ok)},
+ score:function(){return S.sc},dead:function(){return S.dead},
+ draw:function(t,peer,dn){var c=env.ctx;
+  var g=c.createLinearGradient(0,0,0,500);g.addColorStop(0,'#f8f0e3');g.addColorStop(1,'#c9a26d');c.fillStyle=g;c.fillRect(0,0,W,500);
+  txt(c,'رقم '+Math.min(10,S.n+1)+'/10',W/2,128,13,'#3b2410');
+  c.fillStyle='#8a5a2b';rr(c,40,160,280,110,14);c.fill();c.fillStyle='#f1e4c8';rr(c,48,168,264,94,10);c.fill();
+  txt(c,rom(S.q),W/2,215,44,'#3b2410');
+  S.ch.forEach(function(v,i){var bx=20+(i%2)*165,by=330+((i/2)|0)*70;c.fillStyle=['#4263eb','#e8590c','#2f9e44','#c2255c'][i];rr(c,bx,by,155,58,14);c.fill();txt(c,''+v,bx+77,by+29,24,'#fff')});
+  txt(c,'I=1  V=5  X=10  L=50',W/2,300,13,'#3b2410');
+  if(S.ms>0&&S.msg)txt(c,S.msg,W/2,104,15,'#3b2410');
+  hud(c,S.sc,peer,dn)}};return API}}));
+
+/* --- عدد أولي (Prime numbers: a prime is greater than 1 and divisible only by 1 and itself; here tap prime or not prime for each number, 3 lives; real definition, https://en.wikipedia.org/wiki/Prime_number) --- */
+reg(raceGame({id:'primes',name:'عدد أولي',icon:'🔍',col:1,hint:'لعبة الاعداد الاولية الحقيقية. العدد الاولي اكبر من 1 ومبيقبلش القسمة غير على 1 وعلى نفسه، زي 2 و3 و5 و7 و11. اما 1 فمش اولي و9 مش اولي لانه بيقبل القسمة على 3. كل رقم يظهر دوس اولي او مش اولي. كل اجابة صح نقطة والغلط بيخسرك فرصة من 3',make:function(env){
+ var S={n:7,sc:0,t:0,tl:4,dead:false,msg:'',ms:0,lv:3,tt:0};
+ function isP(n){if(n<2)return false;for(var i=2;i*i<=n;i++)if(n%i==0)return false;return true}
+ function nn(){var mx=Math.min(97,20+S.sc*2),v;do{v=1+((env.rnd()*(mx-1))|0)}while(v==S.n);S.n=v;S.t=0;S.tl=Math.max(1.8,4-S.sc*.05)}
+ nn();
+ function pick(p){if(S.dead)return;if(p==isP(S.n)){S.sc++;env.snd('tap')}else{S.lv--;S.msg=isP(S.n)?S.n+' عدد اولي':S.n+' مش اولي';S.ms=1;env.snd('lose');if(S.lv<=0){S.dead=true;return}}nn()}
+ var API={ptr:function(x,y,ty){if(ty!='down'||S.dead)return;if(y>=330&&y<=400){if(x>=20&&x<=170)pick(true);else if(x>=190&&x<=340)pick(false)}},
+ tick:function(dt){if(S.dead)return;S.tt+=dt;if(S.tt>=90){S.dead=true;return}S.ms-=dt;S.t+=dt;if(S.t>=S.tl){S.lv--;S.msg='الوقت خلص';S.ms=1;env.snd('lose');if(S.lv<=0){S.dead=true;return}nn()}},
+ auto:function(){if(S.dead)return;pick(isP(S.n))},
+ score:function(){return S.sc},dead:function(){return S.dead},
+ draw:function(t,peer,dn){var c=env.ctx;
+  var g=c.createLinearGradient(0,0,0,500);g.addColorStop(0,'#d3f9d8');g.addColorStop(1,'#37b24d');c.fillStyle=g;c.fillRect(0,0,W,500);
+  txt(c,'فرص '+S.lv,W/2,128,13,'#0b3d1a');
+  txt(c,''+S.n,W/2,225,72,'#fff');
+  c.fillStyle='rgba(0,0,0,.2)';rr(c,40,275,280,10,5);c.fill();c.fillStyle='#ffd43b';rr(c,40,275,280*Math.max(0,1-S.t/S.tl),10,5);c.fill();
+  c.fillStyle='#1c7ed6';rr(c,20,330,150,70,16);c.fill();txt(c,'اولي',95,365,22,'#fff');
+  c.fillStyle='#e03131';rr(c,190,330,150,70,16);c.fill();txt(c,'مش اولي',265,365,22,'#fff');
+  if(S.ms>0&&S.msg)txt(c,S.msg,W/2,104,15,'#0b3d1a');
+  hud(c,S.sc,peer,dn)}};return API}}));
+
+/* --- برايل (Braille: each letter is a cell of up to six raised dots in two columns of three; here tap the dots to form the shown letter A to J, 8 letters; real braille patterns, https://en.wikipedia.org/wiki/Braille) --- */
+reg(raceGame({id:'braille',name:'برايل',icon:'⠿',col:2,hint:'لعبة خط برايل الحقيقي. كل حرف خلية فيها 6 نقط في عمودين، 3 في كل عمود. فيه حرف من A لـJ، وجدول تحت بيوريك شكل كل حرف. دوس على النقط عشان تنورها بنفس شكل الحرف، ولما يتطابق بيتحسب لوحده. حرف صح 4 نقط، و5 لو خلصته في 10 ثواني. 8 حروف',make:function(env){
+ var L='ABCDEFGHIJ',P={A:[1],B:[1,2],C:[1,4],D:[1,4,5],E:[1,5],F:[1,2,4],G:[1,2,4,5],H:[1,2,5],I:[2,4],J:[2,4,5]};
+ var S={ch:'A',d:[0,0,0,0,0,0,0],n:0,sc:0,t:0,ct:0,dead:false,msg:'',ms:0,pause:0};
+ function nq(){var k;do{k=L.charAt((env.rnd()*10)|0)}while(k==S.ch&&S.n>0);S.ch=k;S.d=[0,0,0,0,0,0,0];S.ct=0}
+ nq();
+ function match(){var p=P[S.ch];for(var i=1;i<=6;i++)if((p.indexOf(i)>=0?1:0)!=S.d[i])return false;return true}
+ function tog(i){if(S.pause>0||S.dead)return;S.d[i]^=1;env.snd('tap');if(match()){var pt=S.ct<=10?5:4;S.sc+=pt;S.msg='صح +'+pt;S.ms=1;env.snd('coin');S.n++;S.pause=.9}}
+ function dpos(i){var col=i>3?1:0,row=(i-1)%3;return[150+col*60,260+row*56]}
+ var API={ptr:function(x,y,ty){if(ty!='down'||S.dead)return;for(var i=1;i<=6;i++){var p=dpos(i);if(Math.hypot(x-p[0],y-p[1])<28){tog(i);return}}},
+ tick:function(dt){if(S.dead)return;S.t+=dt;S.ms-=dt;if(S.t>=160){S.dead=true;return}
+  if(S.pause>0){S.pause-=dt;if(S.pause<=0){if(S.n>=8)S.dead=true;else nq()}return}
+  S.ct+=dt;if(S.ct>=18){S.msg='الوقت خلص';S.ms=1;S.n++;S.pause=.9;env.snd('lose')}},
+ auto:function(){if(S.dead||S.pause>0)return;var p=P[S.ch];for(var i=1;i<=6;i++)if((p.indexOf(i)>=0?1:0)!=S.d[i]){tog(i);return}},
+ score:function(){return S.sc},dead:function(){return S.dead},
+ draw:function(t,peer,dn){var c=env.ctx;
+  var g=c.createLinearGradient(0,0,0,500);g.addColorStop(0,'#e7e7ef');g.addColorStop(1,'#5f6caf');c.fillStyle=g;c.fillRect(0,0,W,500);
+  txt(c,'حرف '+Math.min(8,S.n+1)+'/8',W/2,128,13,'#1a1f4a');
+  txt(c,S.ch,W/2-110,300,64,'#1a1f4a');
+  c.fillStyle='#f5f0e6';rr(c,110,222,140,190,16);c.fill();
+  for(var i=1;i<=6;i++){var p=dpos(i);c.fillStyle=S.d[i]?'#1a1f4a':'#d5cfc0';c.beginPath();c.arc(p[0]-30+30,p[1],20,0,7);c.fill()}
+  var k=0;L.split('').forEach(function(ch){var col=k%5,row=(k/5)|0,x=50+col*62,y=442+row*0;k++;var oy=row*0;var bx=x,by=430+row*30;txt(c,ch,bx,by,11,'#1a1f4a');
+   var pp=P[ch];for(var j=1;j<=6;j++){var dc=j>3?1:0,dr=(j-1)%3;c.fillStyle=pp.indexOf(j)>=0?'#1a1f4a':'rgba(26,31,74,.18)';c.beginPath();c.arc(bx+14+dc*8,by-6+dr*6,2.2,0,7);c.fill()}});
+  if(S.ms>0&&S.msg)txt(c,S.msg,W/2,104,15,'#1a1f4a');
+  hud(c,S.sc,peer,dn)}};return API}}));
+
+/* --- الديجيتال (Seven-segment display: digits are shown by lighting some of seven bars; here tap the bars to light the shown digit, 8 digits; real segment patterns, https://en.wikipedia.org/wiki/Seven-segment_display) --- */
+reg(raceGame({id:'sevenseg',name:'الديجيتال',icon:'🔟',col:3,hint:'لعبة شاشة الارقام الرقمية الحقيقية (Seven-segment). الرقم بيتكتب من 7 شرط: فوق وتحت والنص، واتنين على كل جنب. دوس على الشرط عشان تنورها بحيث تطلع نفس الرقم المطلوب بالظبط، ولما يتطابق بيتحسب لوحده. رقم صح 4 نقط، و5 لو خلصته في 10 ثواني. 8 ارقام',make:function(env){
+ var SG={0:'abcdef',1:'bc',2:'abged',3:'abgcd',4:'fgbc',5:'afgcd',6:'afgedc',7:'abc',8:'abcdefg',9:'abcdfg'};
+ var NM='abcdefg';
+ var S={d:0,on:{},n:0,sc:0,t:0,ct:0,dead:false,msg:'',ms:0,pause:0};
+ function nq(){var k;do{k=(env.rnd()*10)|0}while(k==S.d&&S.n>0);S.d=k;S.on={};S.ct=0}
+ nq();
+ function match(){for(var i=0;i<7;i++){var s=NM.charAt(i);if((SG[S.d].indexOf(s)>=0)!=!!S.on[s])return false}return true}
+ function tog(s){if(S.pause>0||S.dead)return;S.on[s]=!S.on[s];env.snd('tap');if(match()){var pt=S.ct<=10?5:4;S.sc+=pt;S.msg='صح +'+pt;S.ms=1;env.snd('coin');S.n++;S.pause=.9}}
+ var SEG={a:[150,250,60,16],g:[150,330,60,16],d:[150,410,60,16],f:[132,268,16,60],b:[212,268,16,60],e:[132,348,16,60],c:[212,348,16,60]};
+ var API={ptr:function(x,y,ty){if(ty!='down'||S.dead)return;for(var i=0;i<7;i++){var k=NM.charAt(i),r=SEG[k];if(x>=r[0]-14&&x<=r[0]+r[2]+14&&y>=r[1]-14&&y<=r[1]+r[3]+14){tog(k);return}}},
+ tick:function(dt){if(S.dead)return;S.t+=dt;S.ms-=dt;if(S.t>=160){S.dead=true;return}
+  if(S.pause>0){S.pause-=dt;if(S.pause<=0){if(S.n>=8)S.dead=true;else nq()}return}
+  S.ct+=dt;if(S.ct>=18){S.msg='الوقت خلص';S.ms=1;S.n++;S.pause=.9;env.snd('lose')}},
+ auto:function(){if(S.dead||S.pause>0)return;for(var i=0;i<7;i++){var s=NM.charAt(i);if((SG[S.d].indexOf(s)>=0)!=!!S.on[s]){tog(s);return}}},
+ score:function(){return S.sc},dead:function(){return S.dead},
+ draw:function(t,peer,dn){var c=env.ctx;
+  var g=c.createLinearGradient(0,0,0,500);g.addColorStop(0,'#2b2b2b');g.addColorStop(1,'#0b0b0b');c.fillStyle=g;c.fillRect(0,0,W,500);
+  txt(c,'رقم '+Math.min(8,S.n+1)+'/8',W/2,128,13,'#ffa8a8');
+  txt(c,'المطلوب: '+S.d,W/2,190,26,'#ffd43b');
+  c.fillStyle='#1c1c1c';rr(c,90,230,180,210,14);c.fill();
+  for(var i=0;i<7;i++){var k=NM.charAt(i),r=SEG[k],on=S.on[k];c.fillStyle=on?'#ff3b30':'#3a1a1a';if(on){c.shadowColor='#ff3b30';c.shadowBlur=14}rr(c,r[0],r[1],r[2],r[3],6);c.fill();c.shadowBlur=0}
+  if(S.ms>0&&S.msg)txt(c,S.msg,W/2,104,15,'#ffa8a8');
+  txt(c,'دوس على الشرط عشان تنورها',W/2,478,12,'#ffa8a8');
   hud(c,S.sc,peer,dn)}};return API}}));
 /* ===== space invaders (timed, race scoring) ===== */
 (function(){
