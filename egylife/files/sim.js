@@ -448,6 +448,7 @@ const CONFIG=()=>{const c=CONFIG0(),C=makeCity(CITY_SEED);
  c.items.push({id:'lionpen1',type:'lionpen',x:421,z:27,radius:2.6});
  c.items.push({id:'neigh1',type:'neighbour',x:140,z:6,radius:2,need:'bread',n:2,pay:14});
  c.items.push({id:'neigh2',type:'neighbour',x:200,z:6,radius:2,need:'tea',n:1,pay:9});
+ c.items.push({id:'neigh3',type:'neighbour',x:275,z:6,radius:2,need:'clothes',n:1,pay:55});
  c.items.push({id:'fstall1',type:'fstall',goods:'candy',x:366,z:33,radius:1.8,price:5});
  c.items.push({id:'fstall2',type:'fstall',goods:'toy',x:394,z:33,radius:1.8,price:15});
  c.items.push({id:'fstall3',type:'fstall',goods:'ring',x:380,z:33,radius:1.8,price:5});
