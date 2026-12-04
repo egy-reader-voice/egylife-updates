@@ -273,10 +273,10 @@ class World{
     if(k<0){if(L.every(s=>Math.hypot(p.x-s.x,p.z-s.z)>12)){b.at=-1;b.bd=-1;b.dw=0}return}
     if(k!==b.at){b.at=k;const out=b.on.filter(d=>d===k).length;if(out){b.on=b.on.filter(d=>d!==k);const pay=out*4;p.money+=pay;b.earned+=pay;this.events.push('bus_alight:'+k+':'+out+':'+pay)}}
     b.dw=Math.abs(veh.speed)<.5?(b.dw||0)+(this._dtl||1/60):0;if(inp&&inp.board&&b.dw>=.5&&b.bd!==k){b.bd=k;const room=6-b.on.length,cnt=Math.min(room,1+(b.n%3));if(cnt>0){const dest=(k+1+(b.n%2))%L.length;for(let i=0;i<cnt;i++)b.on.push(dest);this.events.push('bus_board:'+k+':'+cnt+':'+dest)}b.n++}}
-  _job(){const p=this.player;if(p.mode!=='drive')return;const veh=this.vehicles.find(v=>v.id===p.vehicle);if(!veh||veh.type==='tuk')return;
+  _job(){const p=this.player;if(p.mode!=='drive')return;const veh=this.vehicles.find(v=>v.id===p.vehicle);if(!veh)return;
     const cart=veh.type==='donkeycart';p.water=p.water||{i:0,stage:0,done:0};const Q=cart?this.cartJobs():this.jobs;if(!Q.length)return;const S=cart?p.water:p.job;
     const j=Q[S.i%Q.length],t=S.stage===0?j.pickup:j.drop;if(Math.hypot(p.x-t.x,p.z-t.z)>=6||Math.abs(veh.speed)>(cart?2:4))return;if(!cart&&S.stage===0&&p.carModel==='van'&&p.bus&&p.bus.on.length)return;
-    if(S.stage===0){S.stage=1;if(!cart&&p.carModel==='van')p.pax=1+(S.i%4);else p.pax=1;this.events.push((cart?'wpickup:':'pickup:')+S.i)}else{const pax=(!cart&&p.carModel==='van')?(p.pax||1):1;const pay=(!cart&&p.carModel==='van')?Math.round(j.pay*.75*pax):j.pay;p.pax=0;p.money+=pay;S.done++;S.i++;S.stage=0;this.events.push((cart?'wpaid:':'paid:')+pay)}}
+    if(S.stage===0){S.stage=1;if(!cart&&p.carModel==='van')p.pax=1+(S.i%4);else p.pax=1;this.events.push((cart?'wpickup:':'pickup:')+S.i)}else{const pax=(!cart&&p.carModel==='van')?(p.pax||1):1;const pay=(!cart&&veh.type==='tuk')?Math.round(j.pay*.6):(!cart&&p.carModel==='van')?Math.round(j.pay*.75*pax):j.pay;p.pax=0;p.money+=pay;S.done++;S.i++;S.stage=0;this.events.push((cart?'wpaid:':'paid:')+pay)}}
   cartJobs(){const L=this.player.cartLoad||'water';return (this.waterJobs||[]).filter(j=>(j.load||'water')===L)}
   setLoad(L){const p=this.player;p.water=p.water||{i:0,stage:0,done:0};if(p.water.stage!==0||!(this.waterJobs||[]).some(j=>(j.load||'water')===L))return false;if((p.cartLoad||'water')===L)return true;p.cartLoad=L;p.water.i=0;this.events.push('cartload:'+L);return true}
   nearest(list,reach){const p=this.player;let best=null,bd=1e9;for(const o of list){const d=Math.hypot(p.x-o.x,p.z-o.z);if(d<(o.radius||reach)&&d<bd){best=o;bd=d}}return best}
