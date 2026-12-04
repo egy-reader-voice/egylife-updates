@@ -10,13 +10,13 @@ html,body{margin:0;height:100%;background:#0b0a1f;color:#fff;font-family:SS,NE,s
 #app{height:100%;display:flex;flex-direction:column;background:linear-gradient(180deg,#1d2a6b 0%,#150f3d 45%,#0b0a1f 100%)}
 .top{display:none;align-items:center;justify-content:space-between;padding:10px 12px;min-height:58px;gap:6px}
 .top .btn{min-height:40px;padding:8px 10px;font-size:14px;border-radius:12px}
-.top h1{font-size:16px;margin:0;flex:1;min-width:0;text-align:center;font-weight:bold;line-height:1.35}
+.top h1{font-size:16px;margin:0;flex:1;min-width:0;text-align:center;font-weight:bold;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .btn{background:linear-gradient(180deg,#9a7fff,#6a4cf0);color:#fff;border:0;border-radius:14px;padding:11px 20px;min-height:48px;font-size:16px;font-weight:bold;box-shadow:0 4px 0 #3d28a8;font-family:inherit}
 .btn:active{transform:translateY(3px);box-shadow:0 1px 0 #3d28a8}
 .btn.alt{background:linear-gradient(180deg,#3a3380,#2a2462);box-shadow:0 4px 0 #17133f}
 .btn.go{background:linear-gradient(180deg,#34d399,#0f9f6e);box-shadow:0 4px 0 #076b4a}
 .chev{display:inline-block;width:8px;height:8px;border-top:3px solid #fff;border-right:3px solid #fff;transform:rotate(45deg);margin-inline-start:7px;margin-inline-end:2px}
-.sc{flex-shrink:0;background:rgba(255,216,107,.14);color:#ffd86b;border-radius:20px;padding:6px 12px;font-size:14px;font-weight:bold;min-width:64px;text-align:center}
+.sc{flex-shrink:1;background:rgba(255,216,107,.14);color:#ffd86b;border-radius:20px;padding:6px 12px;font-size:14px;font-weight:bold;min-width:64px;max-width:42%;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sc:empty{visibility:hidden}
 #menu{flex:1;overflow-y:auto;padding:12px 12px 24px;display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:start;touch-action:pan-y}
 .hero{grid-column:1/-1;text-align:center;padding:6px 0 0}
@@ -137,7 +137,7 @@ function doJoin(){if(!hasBT()){dlg('البلوتوث',"التطبيق بيشتغ
 function listDevs(){var l=$('dl');l.innerHTML='';Net.devs.forEach(function(d){var e=document.createElement('div');e.className='dv';e.textContent=d[1]+(d[2]?' ✓':'');e.onclick=function(){Net.pick=false;BT.connect(d[0]);dlg('بتوصّل…','بيتصل بـ '+d[1],[['إلغاء',function(){BT.close();closeDlg()},'alt']])};l.appendChild(e)});dlg('اختار موبايل صاحبك','✓ = مقترن قبل كده. لو مش ظاهر اقترن بيه من إعدادات البلوتوث وارجع. في أندرويد 11 وأقدم لازم الموقع (GPS) يبقى شغّال عشان البحث يشتغل.',[['إلغاء',function(){BT.close();closeDlg()},'alt'],['بحث تاني',function(){BT.scan()}]],1);}
 function doDisc(){if(window.BT)BT.close();Net.linked=false;drawMenu()}
 /* menu */
-var SECS=[['ألعاب لوحية','#ff8a5c',['connect4','gomoku','checkers','chess','reversi','mancala','morris','hex','backgammon','utt','bkt','atarigo','pentago','quoridor','konane','loa']],['حظ وسباق','#b197fc',['xo','ludo','snakes','dominoes','rps','memory','simon','nim','fox','uno','basra','fulus','chr','bmb']],['حرب وأكشن','#25c9c0',['battleship','dots','artillery','pong','hockey','tug','react','math','snake','twd','fsb','tnk','hsc','box','ping']],['سباق وبطولة','#ffa94d',['fly','dodge','catch','brick','balloon','bil','coi','twr','traf','fish','btk','jmp','sqs','dsm','tank','srf','bgd','rwl','spk','hdl','gsn','twb','mgn','brt','zgk','vol','ttr','mol','sim','sli','str','cnt','prc','rop','bal','ln3','rhy','ord','sqz','stk','srt','dir','odd','big','mth','mdt','ink','lnr','nxt','shm','pty','stp','cls','srn','mzr','prv','cnb','lgt','pat','frz','slp','mkt','fnd','shd','gmp','lmp','cld','ptn','bln','stc','cin','clr','bsk','ffl','rkd','lan','fcl','ice','clk','gls','dic','bks','bdg','mnt','pzz','rbw','spt','pie','pac','mrg','rope','bwl','snk','zum','glf','pin','duk','btf','knf','tmb','cns','rng','typ','squid','chkn','heli','jetp','keep','camel','moto','jetski','bump','ski','sled','boat','estg','egg','wbal','thumb','kora','taht','hogl','till','elst']],['حسابات','#51cf66',['mtbe','mtbt','mtbh','cupf','cupm','mns','inv','bask','grv','rkl','txi','slg','arc','drt','pnl','qiz','flg','brn']]];
+var SECS=[['ألعاب لوحية','#ff8a5c',['connect4','gomoku','checkers','chess','reversi','mancala','morris','hex','backgammon','utt','bkt','atarigo','pentago','quoridor','konane','loa']],['حظ وسباق','#b197fc',['xo','ludo','snakes','dominoes','rps','memory','simon','nim','fox','uno','basra','fulus','joker','war','gofish','bj','svn','scopa','sol','spd','trn','trx','hnd','knk','pkr','chr','bmb']],['حرب وأكشن','#25c9c0',['battleship','dots','artillery','pong','hockey','tug','react','math','snake','twd','fsb','tnk','hsc','box','ping']],['سباق وبطولة','#ffa94d',['fly','dodge','catch','brick','balloon','bil','coi','twr','traf','fish','btk','jmp','sqs','dsm','tank','srf','bgd','rwl','spk','hdl','gsn','twb','mgn','brt','zgk','vol','ttr','mol','sim','sli','str','cnt','prc','rop','bal','ln3','rhy','ord','sqz','stk','srt','dir','odd','big','mth','mdt','ink','lnr','nxt','shm','pty','stp','cls','srn','mzr','prv','cnb','lgt','pat','frz','slp','mkt','fnd','shd','gmp','lmp','cld','ptn','bln','stc','cin','clr','bsk','ffl','rkd','lan','fcl','ice','clk','gls','dic','bks','bdg','mnt','pzz','rbw','spt','pie','pac','mrg','rope','bwl','snk','zum','glf','pin','duk','btf','knf','tmb','cns','rng','typ','squid','chkn','heli','jetp','keep','camel','moto','jetski','bump','ski','sled','boat','estg','egg','wbal','thumb','kora','taht','hogl','till','elst']],['حسابات','#51cf66',['mtbe','mtbt','mtbh','cupf','cupm','mns','inv','bask','grv','rkl','txi','slg','arc','drt','pnl','qiz','flg','brn']]];
 function favs(){try{return JSON.parse(localStorage.getItem('btfav')||'[]')}catch(e){return[]}}
 function setFavs(a){try{localStorage.setItem('btfav',JSON.stringify(a))}catch(e){}}
 function isFav(id){return favs().indexOf(id)>=0}
@@ -151,7 +151,7 @@ function drawMenu(){if(cur)return;var m=$('menu'),h='<div class="hero"><h2>سا�
  if(window.BT&&typeof BT.updCheck=='function')h+='<div class="conn"><div class="st">'+(window.__updMsg||'ساحة البلوتوث - نسخة '+(BT.ver?BT.ver():'?'))+'</div><button class="btn" onclick="doUpd()">تحديث</button></div>';
  if($('swrap'))$('swrap').style.display='block';
  var q=normA(window.__Q||'');
- var ALIAS={dominoes:'ضومنه دومنه ضمنه دومينو',connect4:'اربعه فور كونكت',snakes:'سلم وتعبان تعبان سلم سلم وثعبان',checkers:'دامه داما',backgammon:'طاوله طاولة نرد',chess:'شطرنج حصان وزير',ludo:'ليدو',uno:'اونو',battleship:'حرب السفن مراكب سفن',pong:'بونج بينج',hockey:'هوكي هوكى',reversi:'ريفيرسي اوثيلو',mancala:'منكاله منقاله',gomoku:'جوموكو خمسه',memory:'ذاكره تركيز',simon:'سايمون الوان',rps:'حجره ورقه مقص حجر',tug:'شد الحبل',snake:'ثعبان سنيك',tetris:'تتريس',sudoku:'سودوكو',zum:'زوما',glf:'جولف',pin:'بينبول',duk:'صيد البط بطة بطه',hsc:'هيد سوكر كوره راس كورة رؤوس',box:'بوكس ملاكمه',btf:'زجاجه زجاجة قلب الزجاجه',knf:'سكاكين سكينه خشبه',tmb:'خشب حطب شجره',cns:'علب كانز',rng:'حلقات حلقه رمي الحلقات',typ:'كتابه كيبورد سرعه كتابه',basra:'بصره بصرة',chairs:'كرسي كراسي موسيقى',squid:'حبار احمر اخضر'};
+ var ALIAS={dominoes:'ضومنه دومنه ضمنه دومينو',connect4:'اربعه فور كونكت',snakes:'سلم وتعبان تعبان سلم سلم وثعبان',checkers:'دامه داما',backgammon:'طاوله طاولة نرد',chess:'شطرنج حصان وزير',ludo:'ليدو',uno:'اونو',battleship:'حرب السفن مراكب سفن',pong:'بونج بينج',hockey:'هوكي هوكى',reversi:'ريفيرسي اوثيلو',mancala:'منكاله منقاله',gomoku:'جوموكو خمسه',memory:'ذاكره تركيز',simon:'سايمون الوان',rps:'حجره ورقه مقص حجر',tug:'شد الحبل',snake:'ثعبان سنيك',tetris:'تتريس',sudoku:'سودوكو',zum:'زوما',glf:'جولف',pin:'بينبول',duk:'صيد البط بطة بطه',hsc:'هيد سوكر كوره راس كورة رؤوس',box:'بوكس ملاكمه',btf:'زجاجه زجاجة قلب الزجاجه',knf:'سكاكين سكينه خشبه',tmb:'خشب حطب شجره',cns:'علب كانز',rng:'حلقات حلقه رمي الحلقات',typ:'كتابه كيبورد سرعه كتابه',basra:'بصره بصرة',joker:'جوكر كريزي ايتس مجنون',war:'حرب ورق',gofish:'جو فيش جوفيش صيد',bj:'بلاك جاك بلاكجاك 21',svn:'سبعه ونص سبعة ونص نص',scopa:'سكوبا اسكوبا',sol:'سوليتير سليتير صبر كلوندايك باتيانس',spd:'سبيد سرعه سرعة',trn:'طرنيب ترنيب حكم',trx:'تريكس تريكس شيخ كبه كبة بنات ديناري لطوش',hnd:'هاند هند رومي',knk:'كونكان كون كان رومي',pkr:'بوكر تكساس هولدم',chairs:'كرسي كراسي موسيقى',squid:'حبار احمر اخضر'};
  if(q){var hits=GAMES.filter(function(g){return normA(g.name+' '+(ALIAS[g.id]||'')).indexOf(q)>=0});h+='<div class="sec" style="--c:#4dabf7">نتايج البحث ('+hits.length+')</div>';hits.forEach(function(g){h+=cardH(g.id,g)});if(!hits.length)h+='<div class="conn"><div class="st">مفيش لعبة بالاسم ده. جرّب كتابة مختلفة</div></div>';m.innerHTML=h;$('menu').style.display='grid';$('game').style.display='none';$('top').style.display='none';return}
  var fv=favs().filter(function(id){return GAMES.some(function(x){return x.id==id})});
  if(fv.length){h+='<div class="sec" style="--c:#ffd43b">المفضلة</div>';fv.forEach(function(id){var g=GAMES.filter(function(x){return x.id==id})[0];h+=cardH(id,g)})}
@@ -160,6 +160,7 @@ function drawMenu(){if(cur)return;var m=$('menu'),h='<div class="hero"><h2>سا�
 var RACEIDS=',rope,bwl,twd,zum,glf,pin,duk,qiz,flg,brn,slg,arc,drt,pnl,bask,grv,rkl,txi,inv,mns,bsk,rkd,hdl,srf,cupf,cupm,mtbe,mtbt,mtbh,fly,dodge,catch,brick,balloon,coi,twr,traf,fish,btk,jmp,sqs,tank,rwl,vol,ttr,mol,sli,rop,bal,ln3,rhy,stk,pat,mkt,pac,mrg,btf,knf,tmb,cns,rng,typ,squid,chkn,chr,heli,jetp,keep,camel,moto,jetski,bump,ski,sled,boat,estg,egg,wbal,thumb,kora,taht,hogl,till,elst,',RTIDS=',';
 function pickGame(id,cf0){var g=GAMES.filter(function(x){return x.id==id})[0];var cf=cf0!=null?cf0:window.__MCODE;if(g&&g.multi&&cf==null){dlg(g.name,'كام لاعب؟ (لو موبايل واحد: اللاعبين البشر بتختارهم بعدين، والباقي روبوت)',[['2 لاعبين',function(){pickGame(id,0)}],['3 لاعبين',function(){pickGame(id,4)}],['4 لاعبين',function(){pickGame(id,8)}]].concat(g.maxN?[['5 لاعبين',function(){pickGame(id,12)}],['6 لاعبين',function(){pickGame(id,13)}]]:[]).concat([['رجوع',closeDlg,'alt']]));return}
  function ms(s){if(!(g&&g.multi))return s;var c2=cf&15;if(Net.linked){var nn=2+(c2>>2);c2=(c2&12)|(Math.max(1,Math.min(nn,Net.nph||2))-1)}return((s>>4)<<4)|c2}
+ if(g&&g.soloOnly&&Net.linked){dlg(g.name,'لعبة فردية. افصل البلوتوث الأول لو عايز تلعبها.',[['حسناً',closeDlg]]);return}
  if(Net.linked&&g&&!g.multi&&(Net.nph||2)>2){dlg(g.name,'اللعبة دي للاتنين بس، وانتو '+Net.nph+' موبايلات متصلين. جرّب ليدو أو السلم والثعبان، أو افصلوا الزيادة.',[['حسناً',closeDlg]]);return}
  if(Net.linked){Net.pickT=Date.now();var s=ms((Math.random()*1e9)|0);btSend({t:'pick',g:id,s:s,spd:window.__SPD|0});launch(id,'bt',s,false)}
  else if(g.btOnly)dlg(g.name,'اللعبة دي محتاجة موبايلين متصلين بالبلوتوث (فيها حاجات سرية لكل لاعب).',[['حسناً',closeDlg]]);
@@ -167,8 +168,9 @@ function pickGame(id,cf0){var g=GAMES.filter(function(x){return x.id==id})[0];va
   var ob=[];if(g.multi){var nn=2+(cf>>2);ob.push(['لوحدي (ضد الروبوت)',function(){ph(1,true)},'go']);ob.push(['اتنين أو أكتر على نفس التلفون',function(){closeDlg();var bs=[];for(var h=2;h<=nn;h++)(function(h){bs.push([h+' لاعبين',function(){ph(h)}])})(h);dlg(g.name,'كام لاعب بشر على الموبايل ده؟',bs)}])}
   else if(id=='rps'||id=='battleship'||id=='react'){ob.push(['لوحدي (ضد الروبوت)',function(){ph(1,true)},'go'])}
   else if(RACEIDS.indexOf(','+id+',')>=0){ob.push(['لوحدي (سجّل أعلى نتيجة)',function(){ph(1,true)},'go']);ob.push(['اتنين على نفس التلفون (واحد ورا التاني)',function(){window.__TWO=1;ph(1,false);window.__TWO=0}])}
+    else if(g.soloOnly)ob.push(['العب لوحدك',function(){ph(1,true)},'go']);
     else{ob.push(['لوحدي (ضد الروبوت)',function(){ph(1,true)},'go']);ob.push(['اتنين على نفس التلفون',function(){ph(1,false)}])}
-  ob.push(['بلوتوث: استضافة',function(){closeDlg();doHost()}]);ob.push(['بلوتوث: انضمام',function(){closeDlg();doJoin()}]);ob.push(['رجوع',closeDlg,'alt']);dlg(g.name,'اختار طريقة اللعب',ob)}}
+  if(!g.soloOnly){ob.push(['بلوتوث: استضافة',function(){closeDlg();doHost()}]);ob.push(['بلوتوث: انضمام',function(){closeDlg();doJoin()}])}ob.push(['رجوع',closeDlg,'alt']);dlg(g.name,'اختار طريقة اللعب',ob)}}
 /* game lifecycle */
 function launch(id,mode,seed,remote,solo){var g=GAMES.filter(function(x){return x.id==id})[0];if(!g)return;if(cur)endGame(false);closeDlg();
  var cv=$('cv'),dpr=Math.min(window.devicePixelRatio||1,2.5);cv.width=W*dpr;cv.height=H*dpr;var c=cv.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);
@@ -202,7 +204,7 @@ function turnGame(d){return{id:d.id,name:d.name,icon:d.icon,col:d.col,btOnly:d.b
   S.ui=uiK;var pool=win.length?win:safe.length?safe:ms;return pool[(Math.random()*pool.length)|0]}
  function commit(m,p){d.apply(S,m,p,env);if(env.mode=='bt')env.send({m:m,p:p});fin()}
  I.ptr=function(x,y,ty){if(S.win>=0)return;var p=S.turn;if(bot(p))return;if(env.solo&&!d.multi&&p==1)return;if(env.mode=='bt'&&p!=env.me)return;if(ty!='down'&&!d.drag)return;var m=d.tap(S,x,y,p,env,ty);if(m!=null)commit(m,p);else if(d.ui)fin()};
- I.onMsg=function(o){if(d.catchup)d.catchup(S,env);d.apply(S,o.m,o.p,env);fin()};I.tick=function(dt){if(d.tick&&S.win<0)d.tick(S,env,dt,fin);if(env.solo&&!d.multi&&S.win<0&&S.turn==1){rbt+=dt*(window.__SPD||1);if(rbt>.55){rbt=0;var m=robotPick();if(m!=null)commit(m,1)}}else rbt=0};if(d.takeover)I.takeover=function(seat){d.takeover(S,seat);fin()};
+ I.onMsg=function(o){if(d.catchup)d.catchup(S,env);d.apply(S,o.m,o.p,env);fin()};I.tick=function(dt){if(d.tick&&S.win<0)d.tick(S,env,dt,fin);if(env.solo&&!d.multi&&!d.noWrapBot&&S.win<0&&S.turn==1){rbt+=dt*(window.__SPD||1);if(rbt>.55){rbt=0;var m=robotPick();if(m!=null)commit(m,1)}}else rbt=0};if(d.takeover)I.takeover=function(seat){d.takeover(S,seat);fin()};
  I.draw=function(t){__kit=__kitIds[d.id]?1:0;try{d.draw(S,env.ctx,env,t)}finally{__kit=0}};
  I.auto=function(){if(S.win>=0)return false;var p=S.turn;if(bot(p))return false;if(env.mode=='bt'&&p!=env.me)return false;var ms=d.moves(S);if(!ms.length)return false;commit(ms[(Math.random()*ms.length)|0],p);return true};
  I.hash=function(){return JSON.stringify(S,function(k,v){return k=='ui'?undefined:v})};I.over=function(){return S.win>=0};
@@ -2077,7 +2079,7 @@ function bsBack(ui,col){var k='back'+col;if(ui[k])return ui[k];var cv=document.c
  c.strokeStyle='rgba(255,255,255,.4)';c.lineWidth=1;rr(c,10.5,10.5,55,83,2);c.stroke();
  ui[k]=cv;return cv}
 /* realistic face card: corner indices + pip layout / court panel */
-function bsCard(c,cd,x,y,w,h,up){c.save();if(up){c.shadowColor='rgba(255,213,90,.95)';c.shadowBlur=16}
+function bsCard(c,cd,x,y,w,h,up){if(cd.r==14)cd={r:1,s:cd.s};c.save();if(up){c.shadowColor='rgba(255,213,90,.95)';c.shadowBlur=16}
  c.fillStyle='#fff';rr(c,x,y,w,h,6);c.fill();c.restore();
  c.save();c.strokeStyle=up?'#ffd65a':'rgba(0,0,0,.35)';c.lineWidth=up?2.5:1;c.beginPath();rr(c,x+.5,y+.5,w-1,h-1,6);c.stroke();c.restore();
  var red=cd.s==1||cd.s==3,col=red?'#c2255c':'#212529',RN=['A','2','3','4','5','6','7','8','9','10','J','Q','K'],nm=RN[cd.r-1];
@@ -3098,20 +3100,19 @@ reg(raceGame({id:'elst',name:'نط المطاط',icon:'🤸',col:2,hint:'الب�
   for(i=0;i<3;i++){c.fillStyle=i<S.trips?'#e03131':'rgba(255,255,255,.5)';c.beginPath();c.arc(20+i*24,26,8,0,7);c.fill()}
   txt(c,'نطات: '+S.jumps,10,52,14,'#c2255c','left');hud(c,S.jumps,peer,dn)}}}}));
 /* ===== الفلوس: Egyptian money game (per dotmsr.com article + his description) =====
-   Deck 52 split face-down: each gets 20 plain + 2J+2Q+2K. Alternate throws on the floor pile
-   without looking. Matching rank with the card below takes the whole pile and you throw again.
-   الكومي (7♦) sweeps everything always. Empty at your turn: buy back in with a picture card
-   (ولد=15، بنت=10، شايب=10 cards) taken from the pile (or the opponent if pile empty).
-   No cards and no pictures at your turn = you lose. */
-var FL_PRICE={J:15,Q:10,K:10};
-function flDeal(env){var plain=[],pics={J:[],Q:[],K:[]};
- for(var s=0;s<4;s++)for(var r=1;r<=13;r++){var cd={r:r,s:s};if(r==11)pics.J.push(cd);else if(r==12)pics.Q.push(cd);else if(r==13)pics.K.push(cd);else plain.push(cd)}
- var R=env.rnd;function sh(a){for(var i=a.length-1;i>0;i--){var j=(R()*(i+1))|0;var t=a[i];a[i]=a[j];a[j]=t}}
- sh(plain);['J','Q','K'].forEach(function(k){sh(pics[k])});
- var h0=plain.slice(0,20).concat(pics.J.slice(0,2),pics.Q.slice(0,2),pics.K.slice(0,2));
- var h1=plain.slice(20).concat(pics.J.slice(2),pics.Q.slice(2),pics.K.slice(2));
- sh(h0);sh(h1);return[h0,h1]}
-function flCount(S,p){var n={J:0,Q:0,K:0};S.hands[p].forEach(function(c){if(c.r==11)n.J++;else if(c.r==12)n.Q++;else if(c.r==13)n.K++});return n}
+   Deck 52 split face-down: each gets 20 plain cards in hand + 2 ولد + 2 بنت + 2 شايب
+   kept on the side as money. Alternate throws on the floor pile without looking.
+   Matching rank with the card below takes the whole pile and you throw again.
+   الكومي (7♦) sweeps everything always. Empty hand at your turn: buy back in by
+   spending a side picture (ولد=20، شايب=15، بنت=10 cards) taken from the pile
+   (or from the opponent if the pile runs short). No cards and no side pictures
+   at your turn = you lose. */
+var FL_PRICE={J:20,Q:10,K:15};
+function flDeal(env){var plain=[];
+ for(var s=0;s<4;s++)for(var r=1;r<=10;r++)plain.push({r:r,s:s});
+ var R=env.rnd;for(var i=plain.length-1;i>0;i--){var j=(R()*(i+1))|0;var t=plain[i];plain[i]=plain[j];plain[j]=t}
+ return[plain.slice(0,20),plain.slice(20)]}
+function flCount(S,p){return S.pics[p]}
 function flThrow(S,p,env){var card=S.hands[p].shift();S.pile.push(card);S.last={p:p,r:card.r};
  var prev=S.pile.length>1?S.pile[S.pile.length-2]:null;
  var komi=card.r==7&&card.s==3;
@@ -3122,9 +3123,8 @@ function flThrow(S,p,env){var card=S.hands[p].shift();S.pile.push(card);S.last={
  S.phase='play'}
 function flMustBuy(S,p){return S.hands[p].length==0}
 function flCanBuy(S,p){var n=flCount(S,p);return n.J>0||n.Q>0||n.K>0}
-function flBuy(S,p,pic,env){var r=pic=='J'?11:pic=='Q'?12:13;
- var ix=S.hands[p].findIndex(function(c){return c.r==r});if(ix<0)return;
- S.hands[p].splice(ix,1);S.spent[p].push(pic);
+function flBuy(S,p,pic,env){if(!S.pics[p][pic])return;
+ S.pics[p][pic]--;S.spent[p].push(pic);
  var price=FL_PRICE[pic],taken=[];
  for(var i=0;i<price&&S.pile.length;i++)taken.push(S.pile.pop());
  while(taken.length<price&&S.hands[1-p].length)taken.push(S.hands[1-p].pop());
@@ -3143,7 +3143,7 @@ reg(turnGame({id:'fulus',name:'الفلوس',icon:'💰',col:0,multi:true,
    if(flMustBuy(S,p)){S.win=1-p;after();return}}
   flThrow(S,p,env);flCheckEnd(S,env);after()},
  init:function(env){var hh=flDeal(env);
-  return{N:2,H:env.mode=='bt'?2:(env.solo?1:2),turn:0,win:-1,hands:hh,pile:[],spent:[[],[]],msg:'',phase:'play',ui:{}}},
+  return{N:2,H:env.mode=='bt'?2:(env.solo?1:2),turn:0,win:-1,hands:hh,pics:[{J:2,Q:2,K:2},{J:2,Q:2,K:2}],pile:[],spent:[[],[]],msg:'',phase:'play',ui:{}}},
  tap:function(S,x,y,p,env,ty){if(ty!='down')return null;
   var me=env.mode=='bt'?env.me:(env.solo?0:S.turn);if(S.turn!=me)return null;
   if(flMustBuy(S,me)){var n=flCount(S,me);
@@ -3166,7 +3166,7 @@ reg(turnGame({id:'fulus',name:'الفلوس',icon:'💰',col:0,multi:true,
   var g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#1b5e20');g.addColorStop(1,'#06230b');c.fillStyle=g;c.fillRect(0,0,W,H);
   c.fillStyle='rgba(0,0,0,.3)';c.beginPath();c.ellipse(180,290,150,130,0,0,7);c.fill();
   var me=env.mode=='bt'?env.me:0,op=1-me;
-  txt(c,bsNameFl(S,env,op)+': '+S.hands[op].length+' ورقة',180,96,15,'#fff');
+  var pn=flCount(S,op);txt(c,bsNameFl(S,env,op)+': '+S.hands[op].length+' ورقة · صوره '+(pn.J+pn.Q+pn.K),180,96,15,'#fff');
   var nop=Math.min(6,S.hands[op].length);for(var i=0;i<nop;i++){c.fillStyle='#2f9e44';rr(c,120+i*24,110,20,30,4);c.fill();c.strokeStyle='rgba(255,255,255,.3)';c.lineWidth=1;c.stroke()}
   txt(c,'الفلوس على الأرض: '+S.pile.length,180,180,16,'#ffe066');
   var nv=Math.min(3,S.pile.length);
@@ -3174,7 +3174,7 @@ reg(turnGame({id:'fulus',name:'الفلوس',icon:'💰',col:0,multi:true,
   if(S.pile.length>3)txt(c,'+'+(S.pile.length-3),300,232,13,'#fff','left');
   if(S.msg)txt(c,S.msg,180,300,13,'#ffe066');
   var n=flCount(S,me);
-  txt(c,'صورك (فلوسك):',180,330,12,'#a5d6a7');
+  txt(c,'صورك على الجنب (فلوسك):',180,330,12,'#a5d6a7');
   var bx=[30,136,242],nm=['ولد','بنت','شايب'],ky=['J','Q','K'];
   for(i=0;i<3;i++){var on=n[ky[i]]>0;
    gloss(c,bx[i],342,88,56,10,on?'#ffd43b':'#90a4ae',on?'#e8590c':'#546e7a');
@@ -3263,6 +3263,1945 @@ reg(turnGame({id:'memory',name:'ورق الذاكرة',icon:'🃏',col:4,
   var u=S.ui,sh=u.shot;if(sh){var k=Math.max(0,Math.min(sh.path.length-1,Math.floor((t-sh.t)/16)));c.fillStyle='#fff';c.beginPath();c.arc(sh.path[k][0],sh.path[k][1],4,0,7);c.fill();for(var j=Math.max(0,k-12);j<k;j+=2){c.fillStyle='rgba(255,255,255,.3)';c.beginPath();c.arc(sh.path[j][0],sh.path[j][1],2.5,0,7);c.fill()}}
   if(u.drag){var q=tank(S,S.turn);c.strokeStyle='#ffe066';c.lineWidth=3;c.setLineDash([6,5]);c.beginPath();var a=u.a*Math.PI/180;c.moveTo(q[0],q[1]-10);c.lineTo(q[0]+Math.cos(a)*u.pw*1.1*(S.turn?-1:1),q[1]-10-Math.sin(a)*u.pw*1.1);c.stroke();c.setLineDash([]);txt(c,'زاوية '+u.a+'°  قوة '+u.pw,W/2,28,16,'#fff')}
   txt(c,env.mode=='bt'?(env.me?'دبابتك: الأزرق (يمين)':'دبابتك: الأحمر (شمال)'):'أحمر ضد أزرق',W/2,H-18,14,'#ffd9a0')}}))})();
+/* ===== جوكر: Crazy Eights family with 2 jokers wild =====
+   54-card deck (52 + 2 jokers). Deal 7 each for 2 players, 5 each for 3-4.
+   Starter card face-up. Match rank or suit of the pile top, or play a joker
+   (wild: you declare the next suit). No playable card: draw from the stock
+   until you get one; empty stock reshuffles the pile (except its top card).
+   First to empty the hand wins the round and scores the cards left in the
+   other hands (joker 50, J/Q/K 10, A 1, rest face value). Match target:
+   100 points for 2 players, 150 for 3-4. */
+function jkDeck(R){var d=[];for(var s=0;s<4;s++)for(var r=1;r<=13;r++)d.push({r:r,s:s});d.push({r:0,s:-1});d.push({r:0,s:-1});
+ for(var i=d.length-1;i>0;i--){var j=(R()*(i+1))|0;var t=d[i];d[i]=d[j];d[j]=t}return d}
+function jkIsBot(S,env,p){return p>=S.H||!!(S.bots&&S.bots[p])}
+function jkName(S,env,p){if(jkIsBot(S,env,p))return 'روبوت '+(p+1);if(env.mode=='bt')return p==env.me?'انت':'لاعب '+(p+1);return env.solo?(p==0?'انت':'روبوت '+(p+1)):'لاعب '+(p+1)}
+function jkTop(S){return S.disc[S.disc.length-1]}
+function jkOk(c,S){if(c.r==0)return true;var t=jkTop(S);return c.s==S.suit||c.r==t.r}
+function jkLegal(S,p){var L=[];S.hands[p].forEach(function(c,i){if(jkOk(c,S))L.push(i)});return L}
+function jkVal(c){return c.r==0?50:c.r==1?1:c.r>10?10:c.r}
+function jkBestSuit(S,p){var cnt=[0,0,0,0];S.hands[p].forEach(function(c){if(c.s>=0)cnt[c.s]++});var b=0;for(var s=1;s<4;s++)if(cnt[s]>cnt[b])b=s;return b}
+function jkDealRound(S,env){S.deck=jkDeck(env.rnd);S.disc=[];S.hands=[];var i,k;
+ for(i=0;i<S.N;i++)S.hands.push([]);
+ var nEach=S.N==2?7:5;
+ for(k=0;k<nEach;k++)for(i=0;i<S.N;i++)S.hands[i].push(S.deck.pop());
+ var top;do{top=S.deck.pop();if(top.r==0)S.deck.unshift(top)}while(top.r==0);
+ S.disc.push(top);S.suit=top.s;S.drew=false}
+function jkDraw(S,p,env){var drew=0,guard=0;
+ while(guard++<60){if(jkLegal(S,p).length)break;
+  if(!S.deck.length){if(S.disc.length>1){var top=S.disc.pop();S.deck=S.disc;S.disc=[top];
+    for(var i=S.deck.length-1;i>0;i--){var j=(env.rnd()*(i+1))|0;var t=S.deck[i];S.deck[i]=S.deck[j];S.deck[j]=t}}
+   else break}
+  if(!S.deck.length)break;
+  S.hands[p].push(S.deck.pop());drew++}
+ return drew}
+function jkApply(S,m,p,env){
+ if(m.k==-1){var drew=jkDraw(S,p,env);S.drew=true;env.snd('pop');
+  if(!jkLegal(S,p).length){S.msg=jkName(S,env,p)+' سحب '+drew+' ورقة ومفيش حاجة تنفع، عدّى';S.turn=(S.turn+1)%S.N;S.drew=false}
+  else S.msg=jkName(S,env,p)+' سحب '+drew+' ورقة';
+  return}
+ if(m.k==-2){S.turn=(S.turn+1)%S.N;S.drew=false;S.msg='';return}
+ var c=S.hands[p][m.k];if(!c||!jkOk(c,S))return;
+ S.hands[p].splice(m.k,1);S.disc.push(c);
+ if(c.r==0){S.suit=(m.suit!=null&&m.suit>=0&&m.suit<4)?m.suit:jkBestSuit(S,p);S.msg=jkName(S,env,p)+' رمى الجوكر'}
+ else{S.suit=c.s;S.msg=''}
+ env.snd('throw');
+ if(!S.hands[p].length){
+  var pts=0;for(var q=0;q<S.N;q++)if(q!=p)S.hands[q].forEach(function(c2){pts+=jkVal(c2)});
+  S.scores[p]+=pts;S.msg=jkName(S,env,p)+' خلّص ورقه! +'+pts;env.snd('win');
+  var tgt=S.N==2?100:150,best=-1,bw=-1;for(q=0;q<S.N;q++)if(S.scores[q]>best){best=S.scores[q];bw=q}
+  if(best>=tgt){S.win=bw;return}
+  S.round++;jkDealRound(S,env);S.turn=p;return}
+ S.turn=(S.turn+1)%S.N;S.drew=false}
+function jkMoves(S){var p=S.turn,L=jkLegal(S,p),ms=[];
+ L.forEach(function(i){var c=S.hands[p][i];if(c.r==0)ms.push({k:i,suit:jkBestSuit(S,p)});else ms.push({k:i})});
+ if(!L.length)ms.push({k:-1});
+ return ms}
+function jkBotPick(S,ms){var best=null,bs=-1;
+ ms.forEach(function(m){var sc=1;if(m.k>=0){var c=S.hands[S.turn][m.k];sc=c.r==0?5:10+jkVal(c);if(S.hands[S.turn].length==2)sc+=60}
+  if(sc>bs){bs=sc;best=m}});return best||ms[0]}
+function jkStar(c,x,y,r,col){c.fillStyle=col;c.beginPath();for(var i=0;i<10;i++){var a=-Math.PI/2+i*Math.PI/5,rr2=i%2?r*.45:r;var px=x+Math.cos(a)*rr2,py=y+Math.sin(a)*rr2;if(i)c.lineTo(px,py);else c.moveTo(px,py)}c.closePath();c.fill()}
+function jkCard(c,cd,x,y,w,h,up){if(cd.r!=0){bsCard(c,cd,x,y,w,h,up);return}
+ c.save();if(up){c.shadowColor='rgba(255,213,90,.95)';c.shadowBlur=16}
+ c.fillStyle='#fff';rr(c,x,y,w,h,6);c.fill();c.restore();
+ c.save();c.strokeStyle=up?'#ffd65a':'#c2255c';c.lineWidth=up?2.5:1.6;c.beginPath();rr(c,x+.5,y+.5,w-1,h-1,6);c.stroke();c.restore();
+ jkStar(c,x+w/2,y+h*.48,w*.34,'#c2255c');
+ jkStar(c,x+w/2,y+h*.48,w*.2,'#212529');
+ jkStar(c,x+w*.17,y+h*.1,w*.09,'#c2255c');jkStar(c,x+w*.83,y+h*.9,w*.09,'#212529')}
+reg(turnGame({id:'joker',name:'جوكر',icon:'🎭',col:0,multi:true,
+ isBot:jkIsBot,takeover:function(S,k){if(k>=0&&k<S.H)S.bots[k]=true},
+ catchup:function(S,env){var g=0;while(S.win<0&&jkIsBot(S,env,S.turn)&&g++<400){var ms=jkMoves(S);if(!ms.length)break;jkApply(S,jkBotPick(S,ms),S.turn,env)}},
+ tick:function(S,env,dt,after){if(S.win>=0)return;
+  if(!jkIsBot(S,env,S.turn)){S.ui.bt=0;return}
+  S.ui.bt=(S.ui.bt||0)+dt*(window.__SPD||1);if(S.ui.bt<(window.__BOTDELAY!=null?window.__BOTDELAY:.55))return;S.ui.bt=0;
+  var ms=jkMoves(S);if(!ms.length)return;
+  jkApply(S,jkBotPick(S,ms),S.turn,env);after()},
+ init:function(env){var cd=env.seed&15,N=2+(cd>>2);if(N>4)N=2;var H=Math.max(1,Math.min(N,1+(cd&3)));
+  if(env.mode=='bt'){N=Math.max(2,Math.min(4,Net.nph||2));H=N}
+  var S={N:N,H:H,bots:[],turn:0,win:-1,scores:[],round:1,msg:'',deck:[],disc:[],hands:[],suit:0,drew:false,ui:{}};
+  for(var i=0;i<N;i++)S.scores.push(0);
+  jkDealRound(S,env);return S},
+ tap:function(S,x,y,p,env,ty){if(ty!='down')return null;
+  var me=env.mode=='bt'?env.me:(env.solo?0:S.turn);if(S.turn!=me)return null;
+  var ui=S.ui,mine=S.hands[me],n=mine.length;
+  if(ui.pickJ!=null&&ui.pickJ>=0){for(var s=0;s<4;s++){if(inb(x,y,37+s*75,318,60,60)){var i2=ui.pickJ;ui.pickJ=-1;env.snd('tap');return{k:i2,suit:s}}}
+   ui.pickJ=-1;return null}
+  var sp=n>1?Math.min(46,(W-20-52)/(n-1)):0,x0=(W-(n>1?(n-1)*sp+52:52))/2;
+  for(var i=n-1;i>=0;i--){var cx=x0+i*sp;
+   if(inb(x,y,cx,392,52,94)){var L=jkLegal(S,me);if(L.indexOf(i)<0)return null;
+    var c=mine[i];
+    if(c.r==0){ui.pickJ=i;env.snd('tap');return null}
+    env.snd('tap');return{k:i}}}
+  if(inb(x,y,50,238,74,100)){if(jkLegal(S,me).length){S.msg='عندك كارت صالح، لازم تلعبه';return null}
+   return{k:-1}}
+  return null},
+ apply:function(S,m,p,env){jkApply(S,m,p,env)},
+ moves:function(S){return jkMoves(S)},
+ status:function(S){var SN=['♠','♥','♣','♦'];return 'النوع: '+SN[S.suit]+' · الكومة: '+S.deck.length+' · جولة '+S.round},
+ turnText:function(S,env){return env.mode=='bt'&&S.turn==env.me?'دورك':'دور '+jkName(S,env,S.turn)},
+ score:function(S){return S.scores.map(function(s2){return ''+s2}).join(' : ')},
+ winText:function(S,env,w){return (env.mode=='bt'?w==env.me:w==0)?'كسبت الجوكر! 🎉 ('+S.scores[w]+' نقطة)':jkName(S,env,w)+' كسب الجوكر ('+S.scores[w]+' نقطة)'},
+ draw:function(S,c,env,t){var ui=S.ui;
+  var g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#1b5e20');g.addColorStop(1,'#06230b');c.fillStyle=g;c.fillRect(0,0,W,H);
+  c.fillStyle='rgba(0,0,0,.28)';c.beginPath();c.ellipse(180,290,150,120,0,0,7);c.fill();
+  var me=env.mode=='bt'?env.me:(env.solo?0:S.turn),myTurn=S.turn==me;
+  var opp=[];for(var i=0;i<S.N;i++)if(i!=me)opp.push(i);
+  opp.forEach(function(p,k){var n=opp.length,cw=n==1?150:(n==2?110:96),gap=8,tot=n*cw+(n-1)*gap,x0=(W-tot)/2+k*(cw+gap),act=S.turn==p&&S.win<0;
+   c.fillStyle=act?'rgba(255,214,90,.18)':'rgba(255,255,255,.07)';rr(c,x0,96,cw,58,14);c.fill();if(act){c.strokeStyle='#ffd65a';c.lineWidth=2.5;rr(c,x0,96,cw,58,14);c.stroke()}
+   txt(c,jkName(S,env,p)+' ('+S.scores[p]+')',x0+cw/2,114,13,'#fff');txt(c,S.hands[p].length+' ورقة',x0+cw/2,134,12,'rgba(255,255,255,.8)');
+   var n2=Math.min(5,S.hands[p].length);for(var j=0;j<n2;j++){c.fillStyle='#2f9e44';rr(c,x0+cw/2-n2*11+j*22,142,18,10,3);c.fill();c.strokeStyle='rgba(255,255,255,.3)';c.lineWidth=1;c.stroke()}});
+  txt(c,'الهدف: '+(S.N==2?100:150),330,70,12,'rgba(255,255,255,.75)');
+  txt(c,'جولة '+S.round,40,70,13,'rgba(255,255,255,.75)');
+  /* stock */
+  if(S.deck.length){bsBackImg(c,ui,S.cfg?S.cfg.back:1,50,238,70,96);
+   c.strokeStyle=myTurn&&!jkLegal(S,me).length?'#ffd65a':'rgba(255,255,255,.4)';c.lineWidth=myTurn&&!jkLegal(S,me).length?3:1.5;rr(c,50,238,70,96,9);c.stroke();
+   txt(c,''+S.deck.length,85,352,14,'#fff')}
+  else{txt(c,'الكومة خلصت',85,286,11,'rgba(255,255,255,.6)')}
+  /* discard top */
+  jkCard(c,jkTop(S),150,238,70,96,false);
+  if(S.disc.length>1)txt(c,''+S.disc.length,185,352,14,'rgba(255,255,255,.8)');
+  /* declared suit lamp */
+  var red=S.suit==1||S.suit==3;
+  c.fillStyle='rgba(255,255,255,.12)';c.beginPath();c.arc(272,286,26,0,7);c.fill();
+  bsSuit(c,S.suit,272,286,20,red?'#ff8787':'#e7f0fa');
+  txt(c,'النوع',272,326,11,'rgba(255,255,255,.75)');
+  if(S.msg)txt(c,S.msg,180,196,13,'#ffe066');
+  if(S.win<0)txt(c,myTurn?(jkLegal(S,me).length?'العب كارت مطابق أو جوكر':'مفيش كارت صالح: دوس على الكومة تسحب'):'استنى '+jkName(S,env,S.turn),180,376,13,'rgba(255,255,255,.85)');
+  /* suit pick overlay */
+  if(ui.pickJ!=null&&ui.pickJ>=0){
+   c.fillStyle='rgba(0,0,0,.45)';rr(c,20,300,320,96,14);c.fill();
+   txt(c,'الجوكر بيقلب النوع: اختار',180,312,13,'#ffe066');
+   for(var s=0;s<4;s++){var sx=37+s*75;
+    gloss(c,sx,318,60,60,12,s%2?'#ffe3ec':'#e7f0fa',s%2?'#ffc9dd':'#c9dff5');
+    bsSuit(c,s,sx+30,348,18,(s==1||s==3)?'#c2255c':'#212529')}}
+  /* my hand */
+  var mine=S.hands[me],n2=mine.length,sp=n2>1?Math.min(46,(W-20-52)/(n2-1)):0,x0=(W-(n2>1?(n2-1)*sp+52:52))/2;
+  var lg=myTurn?jkLegal(S,me):[];
+  for(var k2=0;k2<n2;k2++){var cx=x0+k2*sp,up=myTurn&&lg.indexOf(k2)>=0;
+   jkCard(c,mine[k2],cx,up?392:410,52,74,up)}
+  env.score('أنت '+S.scores[me]+(S.N>2||env.mode=='bt'?'/'+(S.N==2?100:150):''))}}));
+/* ===== حرب + جو فيش: 52-card classics (Bicycle/Pagat rules) ===== */
+function wDeck52(R){var d=[];for(var s=0;s<4;s++)for(var r=1;r<=13;r++)d.push({r:r,s:s});
+ for(var i=d.length-1;i>0;i--){var j=(R()*(i+1))|0;var t=d[i];d[i]=d[j];d[j]=t}return d}
+function wName2(S,env,p){if(p>=S.H)return 'الروبوت';if(env.mode=='bt')return p==env.me?'أنت':'صاحبك';return p==0?'أنت':'الروبوت'}
+/* ---- حرب (War): 26 each, flip top card, higher rank (A high) takes both;
+   tie = war: 3 face-down + 1 face-up, higher takes the pot; run out = lose.
+   600-battle safety cap: most cards wins. ---- */
+function wrBattle(S,env){
+ var d0=S.decks[0],d1=S.decks[1];
+ if(S.phase=='war'){
+  for(var p=0;p<2;p++){var dn=Math.min(3,S.decks[p].length-1);
+   if(dn<0)dn=0;
+   for(var i=0;i<dn;i++){S.pot.push(S.decks[p].shift());S.down[p]++}}
+  S.downMsg=true}
+ if(!d0.length||!d1.length){S.win=!d0.length&&d0.length==d1.length?2:(d0.length?0:1);return}
+ var c0=S.decks[0].shift(),c1=S.decks[1].shift();
+ if(c0==null||c1==null){S.win=c0==null&&c1==null?2:(c0==null?1:0);return}
+ S.up=[c0,c1];S.pot.push(c0,c1);
+ if(c0.r==c1.r){S.phase='war';S.msg='حرب!';env.snd('hit');return}
+ var w=c0.r>c1.r?0:1;
+ S.decks[w]=S.decks[w].concat(S.pot);S.pot=[];S.up=null;S.down=[0,0];S.phase='ready';
+ S.msg=wName2(S,env,w)+' أخد الجولة';env.snd(w==0?'pop':'hit');
+ if(!S.decks[1-w].length)S.win=w;
+ S.battles++;if(S.battles>=600)S.win=S.decks[0].length==S.decks[1].length?2:(S.decks[0].length>S.decks[1].length?0:1)}
+reg(turnGame({id:'war',name:'حرب',icon:'⚔️',col:0,multi:true,
+ isBot:function(S,env,p){return p>=S.H},
+ catchup:function(S,env){var g=0;while(S.win<0&&S.turn>=S.H&&g++<1200){wrBattle(S,env);S.turn=(S.turn+1)%2}},
+ tick:function(S,env,dt,after){if(S.win>=0)return;
+  if(S.turn<S.H){S.ui.bt=0;return}
+  S.ui.bt=(S.ui.bt||0)+dt*(window.__SPD||1);if(S.ui.bt<(window.__BOTDELAY!=null?window.__BOTDELAY:.6))return;S.ui.bt=0;
+  wrBattle(S,env);S.turn=(S.turn+1)%2;after()},
+ init:function(env){var d=wDeck52(env.rnd);
+  return{N:2,H:env.mode=='bt'?2:(env.solo?1:2),turn:0,win:-1,decks:[d.slice(0,26),d.slice(26)],pot:[],up:null,down:[0,0],phase:'ready',battles:0,msg:'',ui:{}}},
+ tap:function(S,x,y,p,env,ty){if(ty!='down')return null;
+  var me=env.mode=='bt'?env.me:(env.solo?0:S.turn);if(S.turn!=me)return null;
+  if(inb(x,y,90,300,180,70))return{k:1};
+  return null},
+ apply:function(S,m,p,env){wrBattle(S,env);S.turn=(S.turn+1)%2},
+ moves:function(S){return[{k:1}]},
+ status:function(S){return 'الجولات: '+S.battles},
+ turnText:function(S,env){return env.mode=='bt'&&S.turn==env.me?'دورك تقلب':'دور '+wName2(S,env,S.turn)},
+ winText:function(S,env,w){if(w==2)return 'تعادل!';return (env.mode=='bt'?w==env.me:w==0)?'كسبت الحرب! 🎉':wName2(S,env,w)+' كسب الحرب'},
+ draw:function(S,c,env,t){
+  var g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#5f3dc4');g.addColorStop(1,'#1a0b3d');c.fillStyle=g;c.fillRect(0,0,W,H);
+  c.fillStyle='rgba(0,0,0,.28)';c.beginPath();c.ellipse(180,250,150,115,0,0,7);c.fill();
+  var me=env.mode=='bt'?env.me:0,op=1-me;
+  txt(c,wName2(S,env,op)+': '+S.decks[op].length+' ورقة',180,84,15,'#fff');
+  if(S.decks[op].length)bsBackImg(c,S.ui,1,145,100,70,96);
+  if(S.down[1]>0){c.fillStyle='rgba(255,255,255,.25)';txt(c,'مخبي '+S.down[1],230,148,12,'#ffd43b','left')}
+  if(S.up){bsCard(c,S.up[1],200,210,62,86,false);bsCard(c,S.up[0],98,210,62,86,false)}
+  if(S.pot.length)txt(c,'الغنيمة: '+S.pot.length,180,196,13,'#ffe066');
+  if(S.msg)txt(c,S.msg,180,322,15,'#ffe066');
+  var myTurn=(env.mode=='bt'?env.me:(env.solo?0:S.turn))==S.turn;
+  gloss(c,90,300,180,70,16,myTurn?'#51cf66':'#90a4ae',myTurn?'#2b8a3e':'#546e7a');
+  txt(c,'اقلب',180,326,22,'#fff');txt(c,'حروب: '+S.battles,180,352,12,'rgba(255,255,255,.85)');
+  txt(c,wName2(S,env,me)+': '+S.decks[me].length+' ورقة',180,396,15,'#fff');
+  if(S.decks[me].length)bsBackImg(c,S.ui,0,145,412,70,96);
+  if(S.down[0]>0){c.fillStyle='rgba(255,255,255,.25)';txt(c,'مخبي '+S.down[0],230,460,12,'#ffd43b','left')}
+  env.score('أنت '+S.decks[me].length+' : '+S.decks[op].length)}}));
+/* ---- جو فيش (Go Fish): 7 each (2P). Ask for a rank you hold; if the other
+   has it you take all of it and ask again, else go fish: draw; drawn = asked
+   rank and you go again. Four of a rank = a book laid down. Most books of the
+   13 wins. ---- */
+function gfBookChk(S,p,env){var cnt={};S.hands[p].forEach(function(c){cnt[c.r]=(cnt[c.r]||0)+1});
+ for(var r in cnt)if(cnt[r]==4){S.hands[p]=S.hands[p].filter(function(c){return c.r!=+r});S.books[p]++;S.msg='سلسلة كاملة! '+gfRN(+r);env.snd('win')}}
+function gfRN(r){return ['A','2','3','4','5','6','7','8','9','10','J','Q','K'][r-1]}
+function gfAsk(S,p,r,env){
+ var q=1-p,got=S.hands[q].filter(function(c){return c.r==r});
+ if(got.length){S.hands[q]=S.hands[q].filter(function(c){return c.r!=r});
+  S.hands[p]=S.hands[p].concat(got);
+  S.msg=wName2(S,env,q)+' عنده '+got.length+' × '+gfRN(r)+'، خدها '+wName2(S,env,p)+' ويلعب تاني';env.snd('pop');
+  gfBookChk(S,p,env)}
+ else if(S.deck.length){var d=S.deck.pop();S.hands[p].push(d);
+  if(d.r==r){S.msg='صاد من الكومة نفس اللي طلبه ('+gfRN(r)+')! يلعب تاني';env.snd('win');gfBookChk(S,p,env)}
+  else{S.msg='جو فيش! مفيش '+gfRN(r)+'، اسحب';S.turn=q;env.snd('hit')}}
+ else{S.msg='مفيش '+gfRN(r)+' والكومة خلصت';S.turn=q}
+ if(S.hands[p].length==0&&S.deck.length)S.hands[p].push(S.deck.pop());
+ if(S.hands[q].length==0&&S.deck.length)S.hands[q].push(S.deck.pop());
+ if(S.books[0]+S.books[1]>=13||(!S.deck.length&&!S.hands[0].length&&!S.hands[1].length)){
+  S.win=S.books[0]==S.books[1]?2:(S.books[0]>S.books[1]?0:1)}}
+function gfMoves(S){var p=S.turn,seen={},ms=[];
+ S.hands[p].forEach(function(c){if(!seen[c.r]){seen[c.r]=1;ms.push({k:'ask',r:c.r})}});
+ if(!ms.length&&S.deck.length)ms.push({k:'draw1'});
+ return ms}
+reg(turnGame({id:'gofish',name:'جو فيش',icon:'🎣',col:0,multi:true,
+ isBot:function(S,env,p){return p>=S.H},
+ catchup:function(S,env){var g=0;while(S.win<0&&S.turn>=S.H&&g++<600){var ms=gfMoves(S);if(!ms.length)break;
+  var m=ms[0];if(m.k=='ask'){var cnt={};S.hands[S.turn].forEach(function(c){cnt[c.r]=(cnt[c.r]||0)+1});var b=ms[0],bn=0;ms.forEach(function(m2){if(cnt[m2.r]>bn){bn=cnt[m2.r];b=m2}});m=b}
+  if(m.k=='draw1'){S.hands[S.turn].push(S.deck.pop());S.turn=1-S.turn}else gfAsk(S,S.turn,m.r,env)}},
+ tick:function(S,env,dt,after){if(S.win>=0)return;
+  if(S.turn<S.H){S.ui.bt=0;return}
+  S.ui.bt=(S.ui.bt||0)+dt*(window.__SPD||1);if(S.ui.bt<(window.__BOTDELAY!=null?window.__BOTDELAY:.6))return;S.ui.bt=0;
+  var ms=gfMoves(S);if(!ms.length)return;
+  var m=ms[0];if(m.k=='ask'){var cnt={};S.hands[S.turn].forEach(function(c){cnt[c.r]=(cnt[c.r]||0)+1});var bn=0;ms.forEach(function(m2){if(cnt[m2.r]>bn){bn=cnt[m2.r];m=m2}})}
+  if(m.k=='draw1'){S.hands[S.turn].push(S.deck.pop());S.turn=1-S.turn}else gfAsk(S,S.turn,m.r,env);
+  after()},
+ init:function(env){var d=wDeck52(env.rnd);
+  var S={N:2,H:env.mode=='bt'?2:(env.solo?1:2),turn:0,win:-1,deck:d,hands:[[],[]],books:[0,0],msg:'',ui:{}};
+  for(var k=0;k<7;k++)for(var p=0;p<2;p++)S.hands[p].push(S.deck.pop());
+  gfBookChk(S,0,env);gfBookChk(S,1,env);S.msg='';return S},
+ tap:function(S,x,y,p,env,ty){if(ty!='down')return null;
+  var me=env.mode=='bt'?env.me:(env.solo?0:S.turn);if(S.turn!=me)return null;
+  var mine=S.hands[me],n=mine.length;
+  var sp=n>1?Math.min(46,(W-20-52)/(n-1)):0,x0=(W-(n>1?(n-1)*sp+52:52))/2;
+  for(var i=n-1;i>=0;i--){var cx=x0+i*sp;
+   if(inb(x,y,cx,390,52,94)){env.snd('tap');return{k:'ask',r:mine[i].r}}}
+  return null},
+ apply:function(S,m,p,env){if(m.k=='draw1'){S.hands[p].push(S.deck.pop());S.turn=1-S.turn}else gfAsk(S,p,m.r,env)},
+ moves:function(S){return gfMoves(S)},
+ status:function(S){return 'الكومة: '+S.deck.length+' · السلاسل: '+S.books[0]+':'+S.books[1]},
+ turnText:function(S,env){return env.mode=='bt'&&S.turn==env.me?'دورك تطلب':'دور '+wName2(S,env,S.turn)},
+ winText:function(S,env,w){if(w==2)return 'تعادل! '+S.books[0]+' : '+S.books[1];
+  return (env.mode=='bt'?w==env.me:w==0)?'كسبت جو فيش! 🎉 ('+S.books[0]+' : '+S.books[1]+')':wName2(S,env,w)+' كسب ('+S.books[0]+' : '+S.books[1]+')'},
+ draw:function(S,c,env,t){
+  var g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0b7285');g.addColorStop(1,'#032630');c.fillStyle=g;c.fillRect(0,0,W,H);
+  c.fillStyle='rgba(0,0,0,.28)';c.beginPath();c.ellipse(180,260,150,115,0,0,7);c.fill();
+  var me=env.mode=='bt'?env.me:0,op=1-me,myTurn=(env.mode=='bt'?env.me:(env.solo?0:S.turn))==S.turn;
+  txt(c,wName2(S,env,op)+': '+S.hands[op].length+' ورقة · سلاسل '+S.books[op],180,96,14,'#fff');
+  var nop=Math.min(6,S.hands[op].length);for(var i=0;i<nop;i++){c.fillStyle='#0c8599';rr(c,120+i*24,110,20,30,4);c.fill();c.strokeStyle='rgba(255,255,255,.3)';c.lineWidth=1;c.stroke()}
+  if(S.deck.length){bsBackImg(c,S.ui,1,145,196,70,96);txt(c,''+S.deck.length,180,308,14,'#fff')}
+  else txt(c,'الكومة خلصت',180,244,13,'rgba(255,255,255,.7)');
+  if(S.msg)txt(c,S.msg,180,352,13,'#ffe066');
+  if(S.win<0)txt(c,myTurn?'دوس على كارت من ورقك عشان تطلب النوع ده':'استنى '+wName2(S,env,S.turn),180,376,12,'rgba(255,255,255,.85)');
+  var mine=S.hands[me],n=mine.length,sp=n>1?Math.min(46,(W-20-52)/(n-1)):0,x0=(W-(n>1?(n-1)*sp+52:52))/2;
+  for(var k2=0;k2<n;k2++){bsCard(c,mine[k2],x0+k2*sp,myTurn?390:406,52,74,myTurn)}
+  txt(c,'سلاسلك: '+S.books[me],180,492,12,'#ffd43b');
+  env.score('أنت '+S.books[me]+' : '+S.books[op])}}));
+/* ===== بلاك جاك + سبعة ونص: banking card games vs the dealer robot =====
+   Blackjack: standard casino rules (single deck reshuffled each round):
+   A=1/11, faces 10, blackjack pays 3:2, dealer hits to 17, hit/stand/double.
+   سبعة ونص: Arabic family rules (USC Folklore, Sebah ou Nus): 40 cards
+   (no 8/9/10), A=1, 2-7 face value, J/Q/K = 1/2, بنت القلوب wild (best of
+   0.5 or 1-7), closest to 7.5 without burning wins, ties push, 7.5 in two
+   cards pays double. Dealer robot draws while any asleep player beats him.
+   Both: balance 100, chips 5/10/25/50, win at 200, bankrupt (<5) loses,
+   round 15 cap: richest wins. */
+var BJ_CHIPS=[5,10,25,50],BJ_TGT=200,BJ_ROUNDS=15;
+function bjVal(h){var s=0,a=0;h.forEach(function(c){if(c.r==1){s+=11;a++}else s+=c.r>10?10:c.r});
+ while(s>21&&a){s-=10;a--}return s}
+function smVal(h){var base=0,wild=0;h.forEach(function(c){if(c.r==12&&c.s==1)wild++;else base+=c.r<=7?c.r:.5});
+ if(!wild)return base;
+ var best=-1;for(var v=0;v<8;v++){var t=base+(v==0?.5:v);if(t<=7.5&&t>best)best=t}
+ if(best<0){best=base+.5;for(v=1;v<8;v++)if(base+v<best)best=base+v}
+ return best}
+function bjNewRound(S,env){S.deck=S.mk(env.rnd);
+ S.hands=[];S.dh=[];S.done=[];S.nat=[];S.dbl=[];
+ for(var p=0;p<S.N;p++){S.hands.push(S.isbj?[S.deck.pop(),S.deck.pop()]:[S.deck.pop()]);S.done.push(false);S.nat.push(false);S.dbl.push(false)}
+ if(!S.isbj&&S.dealer>=0){S.hands[S.dealer]=[];S.done[S.dealer]=true}
+ S.dh=(!S.isbj&&S.dealer>=0)?[]:[S.deck.pop(),S.deck.pop()];S.showD=false;S.burn=[];
+ for(p=0;p<S.N;p++){S.burn.push(false);if(S.isbj)S.nat[p]=bjVal(S.hands[p])==21}
+ S.phase='play';S.turn=0;
+ while(S.turn<S.N&&(S.done[S.turn]||S.nat[S.turn]||S.turn==S.dealer))S.turn++;
+ if(S.turn>=S.N)bjSettle(S,env)}
+function bjEndCheck(S){for(var p=0;p<S.N;p++)if(S.bal[p]>=BJ_TGT||S.bal[p]<BJ_CHIPS[0])return true;
+ return S.round>BJ_ROUNDS}
+function bjSettle(S,env){
+ S.showD=true;
+ if(S.isbj){var dv=bjVal(S.dh),dnat=dv==21&&S.dh.length==2;
+  while(dv<17){S.dh.push(S.deck.pop());dv=bjVal(S.dh)}}
+ else{dv=smVal(S.dh);dnat=S.dh.length==2&&dv==7.5;
+  if(S.dealer<0)for(var g=0;g<20;g++){var need=false;
+   for(var p2=0;p2<S.N;p2++)if(p2!=S.dealer&&!S.burn[p2]&&S.hands[p2].length&&smVal(S.hands[p2])>dv)need=true;
+   if(!need||dv>=7.5)break;S.dh.push(S.deck.pop());dv=smVal(S.dh)}}
+ var dbust=S.isbj?dv>21:dv>7.5;
+ var parts=[],D=!S.isbj&&S.dealer>=0;
+ for(var p=0;p<S.N;p++){if(D&&p==S.dealer)continue;var b=S.bet[p],nm=p<S.H?(env.mode=='bt'?(p==env.me?'أنت':'لاعب '+(p+1)):(p==0?'أنت':'لاعب '+(p+1))):'روبوت '+(p+1);
+  if(S.nat[p]){if(dnat){S.bal[p]+=b;parts.push(nm+' تعادل')}else if(S.isbj){S.bal[p]+=Math.round(b*2.5);parts.push(nm+' بلاك جاك! +'+Math.round(b*1.5))}else{var pay3=D?Math.min(2*b,S.bal[S.dealer]):2*b;S.bal[p]+=b+pay3;if(D)S.bal[S.dealer]-=pay3;parts.push(nm+' سبعة ونص من أول كارتين! +'+pay3)}}
+  else if(S.burn[p]){if(D)S.bal[S.dealer]+=b;parts.push(nm+' حرق -'+b)}
+  else if(dnat){if(D)S.bal[S.dealer]+=b;parts.push(nm+' خسر -'+b)}
+  else if(dbust){var pay4=D?Math.min(b,S.bal[S.dealer]):b;S.bal[p]+=b+pay4;if(D)S.bal[S.dealer]-=pay4;parts.push(nm+' كسب +'+pay4)}
+  else{var v=S.isbj?bjVal(S.hands[p]):smVal(S.hands[p]);
+   if(v>dv){var pay5=D?Math.min(b,S.bal[S.dealer]):b;S.bal[p]+=b+pay5;if(D)S.bal[S.dealer]-=pay5;parts.push(nm+' كسب +'+pay5)}
+   else if(v==dv){S.bal[p]+=b;parts.push(nm+' تعادل')}
+   else{if(D)S.bal[S.dealer]+=b;parts.push(nm+' خسر -'+b)}}}
+ S.msg=parts.join(' · ');S.dmsg='';
+ S.round++;
+ if(bjEndCheck(S)){var best=-1,bw=0;for(p=0;p<S.N;p++)if(S.bal[p]>best){best=S.bal[p];bw=p}
+  S.win=bw;return}
+ if(!S.isbj&&S.nextDealer>=0){S.dealer=S.nextDealer;S.nextDealer=-1;
+  var dn=S.dealer<S.H?(env.mode=='bt'?(S.dealer==env.me?'أنت':'لاعب '+(S.dealer+1)):(S.dealer==0?'أنت':'لاعب '+(S.dealer+1))):'روبوت '+(S.dealer+1);
+  S.dmsg='الديلر الجاي: '+dn}
+ S.bet=[];for(p=0;p<S.N;p++)S.bet.push(0);
+ S.phase='bet';S.turn=0;while(S.turn<S.N&&S.turn==S.dealer)S.turn++}
+function bjMoves(S){var p=S.turn;if(p>=S.N)return[];
+ if(S.phase=='bet'){var ms=[];BJ_CHIPS.forEach(function(v){if(v<=S.bal[p])ms.push({k:'bet',v:v})});return ms.length?ms:[{k:'bet',v:0}]}
+ if(S.phase=='dplay'){var dm=[{k:'dhit'}];if(S.dh.length)dm.push({k:'dstand'});return dm}
+ if(S.phase!='play'||S.done[p]||S.nat[p])return[];
+ var ms=[{k:'hit'},{k:'stand'}];
+ if(S.isbj&&S.hands[p].length==2&&S.bal[p]>=S.bet[p])ms.push({k:'dbl'});
+ return ms}
+function bjApply(S,m,p,env){
+ if(S.phase=='bet'){S.bet[p]=Math.min(m.v,S.bal[p]);S.bal[p]-=S.bet[p];
+  S.turn++;while(S.turn<S.N&&S.turn==S.dealer)S.turn++;
+  if(S.turn<S.N)return;
+  bjNewRound(S,env);return}
+ if(S.phase=='dplay'){if(m.k=='dhit'){if(S.deck.length)S.dh.push(S.deck.pop());else{bjSettle(S,env);return}}
+  if(m.k=='dstand'||smVal(S.dh)>=7.5)bjSettle(S,env);return}
+ if(S.done[p]||S.nat[p])return;
+ if(m.k=='hit'){S.hands[p].push(S.deck.pop());
+  var bust=S.isbj?bjVal(S.hands[p])>21:smVal(S.hands[p])>7.5;
+  if(bust){S.done[p]=true;S.burn[p]=true}
+  else if(!S.isbj&&S.hands[p].length==2&&smVal(S.hands[p])==7.5){S.nat[p]=true;S.done[p]=true;if(S.nextDealer<0)S.nextDealer=p}}
+ else if(m.k=='dbl'&&S.isbj){S.bal[p]-=S.bet[p];S.bet[p]*=2;S.dbl[p]=true;S.hands[p].push(S.deck.pop());
+  var bust2=S.isbj?bjVal(S.hands[p])>21:smVal(S.hands[p])>7.5;if(bust2)S.burn[p]=true;S.done[p]=true}
+ else if(m.k=='stand'){S.done[p]=true}
+ while(S.turn<S.N&&(S.done[S.turn]||S.nat[S.turn]||S.turn==S.dealer))S.turn++;
+ if(S.turn>=S.N){if(!S.isbj&&S.dealer>=0){S.phase='dplay';S.turn=S.dealer;S.showD=true;if(S.deck.length)S.dh.push(S.deck.pop())}else bjSettle(S,env)}}
+function bjBotPick(S,ms){var p=S.turn;
+ if(S.phase=='bet'){var v=S.bal[p]>=25?25:S.bal[p];var pick=ms[0];ms.forEach(function(m){if(Math.abs(m.v-v)<Math.abs(pick.v-v))pick=m});return pick}
+ if(S.phase=='dplay'){var dv2=smVal(S.dh),need2=dv2<7.5;
+  for(var q=0;q<S.N;q++)if(q!=S.dealer&&!S.burn[q]&&S.hands[q].length&&smVal(S.hands[q])>dv2){need2=true;break}
+  if(dv2>=7.5)need2=false;
+  for(var i2=0;i2<ms.length;i2++)if(need2&&ms[i2].k=='dhit')return ms[i2];
+  for(i2=0;i2<ms.length;i2++)if(ms[i2].k=='dstand')return ms[i2];return ms[0]}
+ var v=S.isbj?bjVal(S.hands[p]):smVal(S.hands[p]);
+ for(var i=0;i<ms.length;i++){if(S.isbj&&ms[i].k=='dbl'&&S.hands[p].length==2&&(v==10||v==11))return ms[i]}
+ if(S.isbj){for(i=0;i<ms.length;i++)if(v<16&&ms[i].k=='hit')return ms[i];for(i=0;i<ms.length;i++)if(ms[i].k=='stand')return ms[i]}
+ else{for(i=0;i<ms.length;i++)if(v<5&&ms[i].k=='hit')return ms[i];for(i=0;i<ms.length;i++)if(ms[i].k=='stand')return ms[i]}
+ return ms[0]}
+function bankGame(d){return turnGame({id:d.id,name:d.name,icon:d.icon,col:0,multi:true,
+ isBot:function(S,env,p){return p>=S.H},
+ takeover:function(S,k){if(k>=0&&k<S.H)S.bots[k]=true},
+ catchup:function(S,env){var g=0;while(S.win<0&&S.turn>=S.H&&S.turn<S.N&&g++<800){var ms=bjMoves(S);if(!ms.length)break;bjApply(S,bjBotPick(S,ms),S.turn,env)}},
+ tick:function(S,env,dt,after){if(S.win>=0)return;
+  var p=S.turn;if(p>=S.N||p<S.H){S.ui.bt=0;return}
+  S.ui.bt=(S.ui.bt||0)+dt*(window.__SPD||1);if(S.ui.bt<(window.__BOTDELAY!=null?window.__BOTDELAY:.6))return;S.ui.bt=0;
+  var ms=bjMoves(S);if(!ms.length)return;bjApply(S,bjBotPick(S,ms),p,env);after()},
+ init:function(env){var cd=env.seed&15,N=2+(cd>>2);if(N>4)N=2;var H=Math.max(1,Math.min(N,1+(cd&3)));
+  if(env.mode=='bt'){N=Math.max(2,Math.min(4,Net.nph||2));H=N}
+  if(env.solo){N=Math.max(N,2);H=1}
+  var S={isbj:d.isbj,mk:d.mk,N:N,H:H,bots:[],turn:0,win:-1,bal:[],bet:[],hands:[],dh:[],deck:[],phase:'bet',round:1,msg:'',done:[],nat:[],dbl:[],burn:[],showD:false,dealer:-1,nextDealer:-1,ui:{}};
+  for(var i=0;i<N;i++){S.bal.push(100);S.bet.push(0);S.burn.push(false);S.hands.push([])}
+  return S},
+ tap:function(S,x,y,p,env,ty){if(ty!='down')return null;
+  var me=env.mode=='bt'?env.me:(env.solo?0:S.turn);if(me!=S.turn||me>=S.H)return null;
+  if(S.phase=='bet'){for(var i=0;i<4;i++)if(inb(x,y,18+i*84,400,76,64)&&BJ_CHIPS[i]<=S.bal[me]){env.snd('tap');return{k:'bet',v:BJ_CHIPS[i]}}
+   return null}
+  if(S.phase=='dplay'){if(me!=S.dealer)return null;
+   if(inb(x,y,20,418,100,64)){env.snd('tap');return{k:'dhit'}}
+   if(S.dh.length&&inb(x,y,130,418,100,64)){env.snd('tap');return{k:'dstand'}}
+   return null}
+  if(S.phase!='play'||S.done[me]||S.nat[me])return null;
+  if(inb(x,y,20,418,100,64)){env.snd('tap');return{k:'hit'}}
+  if(inb(x,y,130,418,100,64)){env.snd('tap');return{k:'stand'}}
+  if(S.isbj&&inb(x,y,240,418,100,64)&&S.hands[me].length==2&&S.bal[me]>=S.bet[me]){env.snd('tap');return{k:'dbl'}}
+  return null},
+ apply:function(S,m,p,env){bjApply(S,m,p,env)},
+ moves:function(S){return bjMoves(S)},
+ status:function(S){return 'جولة '+S.round+(S.phase=='bet'?' · راهن':(S.phase=='dplay'?' · دور الديلر':''))},
+ turnText:function(S,env){return env.mode=='bt'&&S.turn==env.me?'دورك':'دور '+(S.turn<S.H?(env.mode=='bt'?'لاعب '+(S.turn+1):(S.turn==0?'أنت':'لاعب '+(S.turn+1))):'روبوت '+(S.turn+1))},
+ winText:function(S,env,w){var me=env.mode=='bt'?env.me:0;
+  return w==me?'كسبت! 🎉 رصيدك '+S.bal[w]:(w<S.H?'لاعب '+(w+1):'روبوت '+(w+1))+' كسب برصيد '+S.bal[w]},
+ draw:function(S,c,env,t){d.draw(S,c,env,t)}})}
+function bankDraw(S,c,env,t,title,colA,colB,valFn,half){
+ var g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,colA);g.addColorStop(1,colB);c.fillStyle=g;c.fillRect(0,0,W,H);
+ c.fillStyle='rgba(0,0,0,.3)';c.beginPath();c.ellipse(180,250,152,118,0,0,7);c.fill();
+ var me=env.mode=='bt'?env.me:0;
+ txt(c,title+' — الرصيد: '+S.bal[me]+' · الهدف '+BJ_TGT,180,14,12,'#ffe066');
+ /* dealer */
+ var dnm=!S.isbj&&S.dealer>=0?(S.dealer<S.H?(env.mode=='bt'?(S.dealer==env.me?'أنت':'لاعب '+(S.dealer+1)):(S.dealer==0?'أنت':'لاعب '+(S.dealer+1))):'روبوت '+(S.dealer+1))+' (ديلر)':'الديلر';
+ txt(c,dnm,90,50,14,'#fff');
+ var dv=S.showD?valFn(S.dh):null;
+ S.dh.forEach(function(cd,i){if(i==1&&!S.showD)bsBackImg(c,S.ui,1,55+i*56,66,52,74);else bsCard(c,cd,55+i*56,66,52,74,false)});
+ if(dv!=null)txt(c,half&&dv%1?(''+Math.floor(dv)+'½'):''+dv,180,100,16,'#ffe066','left');
+ /* players row */
+ var cw=Math.min(150,(W-20-(S.N-1)*8)/S.N);
+ for(var p=0;p<S.N;p++){var x0=10+p*(cw+8),act=S.phase!='bet'&&S.turn==p&&S.win<0,betPh=S.phase=='bet'&&S.turn==p;
+  c.fillStyle=act||betPh?'rgba(255,214,90,.18)':'rgba(255,255,255,.07)';rr(c,x0,150,cw,84,12);c.fill();
+  if(act||betPh){c.strokeStyle='#ffd65a';c.lineWidth=2;rr(c,x0,150,cw,84,12);c.stroke()}
+  var nm=p<S.H?(env.mode=='bt'?(p==env.me?'أنت':'لاعب '+(p+1)):(p==0?'أنت':'لاعب '+(p+1))):'روبوت '+(p+1);
+  txt(c,nm+(!S.isbj&&p==S.dealer?' (ديلر)':''),x0+cw/2,164,11,'#fff');txt(c,'رصيد '+S.bal[p]+(S.bet[p]?' · رهان '+S.bet[p]:''),x0+cw/2,180,10,'rgba(255,255,255,.85)');
+  var hv=S.hands[p].length?valFn(S.hands[p]):null;
+  if(hv!=null)txt(c,S.burn[p]?'حرق!':(half&&hv%1?''+Math.floor(hv)+'½':''+hv),x0+cw/2,198,13,S.burn[p]?'#ff8787':'#ffe066');
+  var nv=Math.min(4,S.hands[p].length);
+  for(var j=0;j<nv;j++)bsCard(c,S.hands[p][j],x0+6+j*(cw-12)/4,206,(cw-12)/4-2,26,false)}
+ if(S.msg)txt(c,S.msg,180,262,11,'#ffe066');
+ if(S.dmsg)txt(c,S.dmsg,180,282,11,'#ffd43b');
+ /* buttons */
+ if(S.win<0&&((env.mode=='bt'&&S.turn==env.me)||(env.mode!='bt'&&(env.solo?S.turn==0:S.turn<S.H)))){
+  if(S.phase=='bet'){txt(c,'اختار رهانك',180,384,13,'#fff');
+   for(var i=0;i<4;i++){var on=BJ_CHIPS[i]<=S.bal[S.turn];
+    gloss(c,18+i*84,400,76,64,14,on?'#ffd43b':'#90a4ae',on?'#e8590c':'#546e7a');
+    txt(c,''+BJ_CHIPS[i],18+i*84+38,432,17,'#fff')}}
+  else if(S.phase=='dplay'){gloss(c,20,418,100,64,14,'#51cf66','#2b8a3e');txt(c,'كارت',70,450,17,'#fff');
+   gloss(c,130,418,100,64,14,S.dh.length?'#ffa94d':'#90a4ae',S.dh.length?'#d9480f':'#546e7a');txt(c,'كفى',180,450,17,'#fff')}
+  else if(S.phase=='play'&&!S.done[S.turn]&&!S.nat[S.turn]){
+   gloss(c,20,418,100,64,14,'#51cf66','#2b8a3e');txt(c,S.isbj?'اسحب':'كارت',70,450,17,'#fff');
+   gloss(c,130,418,100,64,14,'#ffa94d','#d9480f');txt(c,S.isbj?'كفى':'نايم',180,450,17,'#fff');
+   if(S.isbj){var can=S.hands[S.turn].length==2&&S.bal[S.turn]>=S.bet[S.turn];
+    gloss(c,240,418,100,64,14,can?'#b197fc':'#90a4ae',can?'#5f3dc4':'#546e7a');txt(c,'دبل',290,450,17,'#fff')}
+   else{var can2=smVal(S.hands[S.turn]);
+    gloss(c,240,418,100,64,14,'rgba(255,255,255,.15)','rgba(255,255,255,.25)');txt(c,'المجموع',290,436,12,'#fff');txt(c,can2%1?''+Math.floor(can2)+'½':''+can2,290,462,18,'#ffe066')}}}
+ else if(S.win<0)txt(c,S.phase=='bet'?'استنى الرهانات…':'استنى…',180,432,13,'rgba(255,255,255,.8)');
+ env.score('أنت '+S.bal[me])}
+reg(bankGame({id:'bj',name:'بلاك جاك',icon:'💵',isbj:true,mk:function(R){return wDeck52(R)},
+ draw:function(S,c,env,t){bankDraw(S,c,env,t,'بلاك جاك','#1b5e20','#06230b',bjVal,false)}}));
+reg(bankGame({id:'svn',name:'سبعة ونص',icon:'🪙',isbj:false,mk:function(R){var d=[];
+ for(var s=0;s<4;s++)for(var r=1;r<=13;r++){if(r>=8&&r<=10)continue;d.push({r:r,s:s})}
+ for(var i=d.length-1;i>0;i--){var j=(R()*(i+1))|0;var t=d[i];d[i]=d[j];d[j]=t}return d},
+ draw:function(S,c,env,t){bankDraw(S,c,env,t,'سبعة ونص','#7f4f24','#2b1a08',smVal,true)}}));
+/* ===== سكوبا (Scopa): Italian capture game (Pagat rules) =====
+   40-card deck (no 8/9/10). 3 cards each, 4 face-up on the table. Play a card:
+   capture one card of equal rank or several cards whose ranks sum to it;
+   a capture is mandatory when one exists, otherwise the card goes to the table.
+   Clearing the whole table = scopa (sweep), 1 point each. Last capturer takes
+   the leftover table cards at the end. Round points: most cards (1), most
+   diamonds (1), 7 of diamonds (1), primiera (1) + 1 per scopa. Target 11. */
+function scDeck(R){var d=[];for(var s=0;s<4;s++)for(var r=1;r<=13;r++){if(r>=8&&r<=10)continue;d.push({r:r,s:s})}
+ for(var i=d.length-1;i>0;i--){var j=(R()*(i+1))|0;var t=d[i];d[i]=d[j];d[j]=t}return d}
+function scName(S,env,p){if(p>=S.H)return 'الروبوت';if(env.mode=='bt')return p==env.me?'أنت':'صاحبك';return p==0?'أنت':'الروبوت'}
+function scCaps(S,p){/* all capture options for card rank r: subsets of table summing to r (single equal rank = special case) */
+ return null}
+function scSubs(table,r){var res=[];var n=table.length;
+ function rec(i,sum,acc){if(sum==r){res.push(acc.slice());return}
+  if(i>=n||sum>r)return;
+  acc.push(i);rec(i+1,sum+table[i].r,acc);acc.pop();rec(i+1,sum,acc)}
+ rec(0,0,[]);
+ /* single equal-rank card must be taken alone if it exists */
+ var single=res.filter(function(ix){return ix.length==1&&table[ix[0]].r==r});
+ if(single.length)return single;
+ return res}
+function scScore(S,env){
+ var pts=[0,0],brk=[];
+ for(var p=0;p<2;p++)pts[p]+=S.scopa[p];
+ /* most cards */
+ if(S.caps[0].length!=S.caps[1].length){pts[S.caps[0].length>S.caps[1].length?0:1]++}
+ /* most diamonds */
+ var dm=[0,0];for(p=0;p<2;p++)S.caps[p].forEach(function(c){if(c.s==3)dm[p]++});
+ if(dm[0]!=dm[1])pts[dm[0]>dm[1]?0:1]++;
+ /* settebello 7♦ */
+ for(p=0;p<2;p++)if(S.caps[p].some(function(c){return c.r==7&&c.s==3}))pts[p]++;
+ /* primiera: best card per suit, values 7=21,6=18,A=16,5=15,4=14,3=13,2=12,court=10 */
+ var PV={1:16,2:12,3:13,4:14,5:15,6:18,7:21,11:10,12:10,13:10};
+ var prim=[0,0];
+ for(p=0;p<2;p++){var best=[0,0,0,0];S.caps[p].forEach(function(c){if(PV[c.r]>best[c.s])best[c.s]=PV[c.r]});
+  var cnt=0;best.forEach(function(b){if(b)cnt++});prim[p]=cnt==4?best[0]+best[1]+best[2]+best[3]:0}
+ if(prim[0]!=prim[1])pts[prim[0]>prim[1]?0:1]++;
+ S.tot[0]+=pts[0];S.tot[1]+=pts[1];
+ S.msg='الجولة خلصت: '+scName(S,env,0)+' +'+pts[0]+' ('+S.tot[0]+') · '+scName(S,env,1)+' +'+pts[1]+' ('+S.tot[1]+')';
+ if(S.tot[0]>=11||S.tot[1]>=11){S.win=S.tot[0]==S.tot[1]?2:(S.tot[0]>S.tot[1]?0:1);return}
+ S.round++;scDealRound(S,env)}
+function scDealRound(S,env){S.deck=scDeck(env.rnd);S.table=[];S.hands=[[],[]];S.caps=[[],[]];S.scopa=[0,0];S.lastCap=-1;
+ for(var i=0;i<4;i++)S.table.push(S.deck.pop());
+ for(var k=0;k<3;k++)for(var p=0;p<2;p++)S.hands[p].push(S.deck.pop());
+ /* initial table all-same-rank or 3+ same: redeal (house rule) */
+ var cnt={};S.table.forEach(function(c){cnt[c.r]=(cnt[c.r]||0)+1});
+ for(var r in cnt)if(cnt[r]>=3){S.deck=null;return scDealRound(S,env)}
+ S.turn=S.round%2; /* dealer alternates; non-dealer starts */
+ S.dealt=false}
+function scPlay(S,p,i,take,env){
+ var card=S.hands[p].splice(i,1)[0];
+ if(take&&take.length){
+  take.sort(function(a,b){return b-a}).forEach(function(ti){S.caps[p].push(S.table.splice(ti,1)[0])});
+  S.caps[p].push(card);S.lastCap=p;
+  if(!S.table.length){S.scopa[p]++;S.msg='سكوبا! '+scName(S,env,p)+' كنس الترابيزة';env.snd('win')}
+  else{S.msg=scName(S,env,p)+' أخد '+take.length+' بـ'+gfRN(card.r);env.snd('pop')}}
+ else{S.table.push(card);S.msg=''}
+ /* next turn; redeal hands when both empty */
+ var q=1-p;
+ if(!S.hands[0].length&&!S.hands[1].length){
+  if(S.deck.length>=6){for(var k=0;k<3;k++)for(var p2=0;p2<2;p2++)S.hands[p2].push(S.deck.pop());S.turn=q;return}
+  /* round end: leftover table to last capturer */
+  if(S.lastCap>=0){S.caps[S.lastCap]=S.caps[S.lastCap].concat(S.table);S.table=[]}
+  scScore(S,env);return}
+ S.turn=q}
+function scMoves(S){var p=S.turn,ms=[];
+ S.hands[p].forEach(function(c,i){var opts=scSubs(S.table,c.r);
+  if(!opts.length)ms.push({k:'play',i:i,take:null});
+  else opts.forEach(function(tk){ms.push({k:'play',i:i,take:tk})})});
+ return ms}
+reg(turnGame({id:'scopa',name:'سكوبا',icon:'🧹',col:0,multi:true,
+ isBot:function(S,env,p){return p>=S.H},
+ catchup:function(S,env){var g=0;while(S.win<0&&S.turn>=S.H&&g++<400){var ms=scMoves(S);if(!ms.length)break;scPlay(S,S.turn,ms[0].i,ms[0].take,env)}},
+ tick:function(S,env,dt,after){if(S.win>=0)return;
+  if(S.turn<S.H){S.ui.bt=0;return}
+  S.ui.bt=(S.ui.bt||0)+dt*(window.__SPD||1);if(S.ui.bt<(window.__BOTDELAY!=null?window.__BOTDELAY:.6))return;S.ui.bt=0;
+  var ms=scMoves(S);if(!ms.length)return;
+  /* bot: prefer scopa sweep, then most cards, then 7♦ capture, else first */
+  var best=ms[0],bs=-1;
+  ms.forEach(function(m){var sc=m.i;
+   if(m.take){var t2=S.table.slice();var idx=m.take.slice().sort(function(a,b){return b-a});var left=t2.slice();
+    idx.forEach(function(ti){left.splice(ti,1)});
+    sc=100+m.take.length*10;
+    if(!left.length)sc+=1000;
+    m.take.forEach(function(ti){var c=S.table[ti];if(c.r==7&&c.s==3)sc+=80;else if(c.r==7)sc+=20;else if(c.s==3)sc+=5})}
+   if(sc>bs){bs=sc;best=m}});
+  scPlay(S,S.turn,best.i,best.take,env);after()},
+ init:function(env){var S={N:2,H:env.mode=='bt'?2:(env.solo?1:2),turn:0,win:-1,tot:[0,0],round:0,msg:'',deck:[],table:[],hands:[[],[]],caps:[[],[]],scopa:[0,0],lastCap:-1,sel:-1,selT:[],ui:{}};
+  scDealRound(S,env);return S},
+ tap:function(S,x,y,p,env,ty){if(ty!='down')return null;
+  var me=env.mode=='bt'?env.me:(env.solo?0:S.turn);if(S.turn!=me)return null;
+  var mine=S.hands[me],n=mine.length;
+  for(var i=0;i<n;i++){var cx=76+i*72;
+   if(inb(x,y,cx,386,64,100)){
+    if(S.sel==i){var opts=scSubs(S.table,mine[i].r);
+     if(S.selT.length&&opts.some(function(tk){return tk.length==S.selT.length&&tk.every(function(t2){return S.selT.indexOf(t2)>=0})}))return{k:'play',i:i,take:S.selT.slice()};
+     if(!opts.length)return{k:'play',i:i,take:null};
+     if(opts.length==1&&opts[0].length==1)return{k:'play',i:i,take:opts[0]};
+     S.sel=-1;S.selT=[];return null}
+    S.sel=i;S.selT=[];env.snd('tap');return null}}
+  if(S.sel>=0){var tn2=S.table.length,tsp2=tn2>1?Math.min(64,(300-58)/(tn2-1)):0;
+   for(i=0;i<tn2;i++){var tc=44+i*tsp2;
+   if(inb(x,y,tc,166,58,90)){var at=S.selT.indexOf(i);if(at>=0)S.selT.splice(at,1);else S.selT.push(i);env.snd('tap');return null}}}
+  return null},
+ apply:function(S,m,p,env){scPlay(S,p,m.i,m.take,env);S.sel=-1;S.selT=[]},
+ moves:function(S){return scMoves(S)},
+ status:function(S){return 'الكومة: '+S.deck.length+' · الأرض: '+S.table.length+' · جولة '+(S.round+1)},
+ turnText:function(S,env){return env.mode=='bt'&&S.turn==env.me?'دورك':'دور '+scName(S,env,S.turn)},
+ score:function(S){return S.tot[0]+' : '+S.tot[1]},
+ winText:function(S,env,w){if(w==2)return 'تعادل! '+S.tot[0]+' : '+S.tot[1];
+  return (env.mode=='bt'?w==env.me:w==0)?'كسبت السكوبا! 🎉 ('+S.tot[0]+' : '+S.tot[1]+')':scName(S,env,w)+' كسب ('+S.tot[0]+' : '+S.tot[1]+')'},
+ draw:function(S,c,env,t){
+  var g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#a61e4d');g.addColorStop(1,'#3d0715');c.fillStyle=g;c.fillRect(0,0,W,H);
+  c.fillStyle='rgba(0,0,0,.28)';c.beginPath();c.ellipse(180,240,152,115,0,0,7);c.fill();
+  var me=env.mode=='bt'?env.me:0,op=1-me,myTurn=(env.mode=='bt'?env.me:(env.solo?0:S.turn))==S.turn;
+  txt(c,scName(S,env,op)+': '+S.hands[op].length+' ورقة · أخد '+S.caps[op].length+' · سكوبا '+S.scopa[op],180,96,12,'#fff');
+  var nop=Math.min(3,S.hands[op].length);for(var i=0;i<nop;i++)bsBackImg(c,S.ui,1,140+i*40,108,36,52);
+  /* table */
+  txt(c,'الأرض:',40,166,12,'#ffd8a8','left');
+  var tn=S.table.length,tsp=tn>1?Math.min(64,(300-58)/(tn-1)):0;
+  S.table.forEach(function(cd,i2){var up2=S.selT.indexOf(i2)>=0;bsCard(c,cd,44+i2*tsp,up2?166:176,58,80,up2)});
+  if(S.deck.length){bsBackImg(c,S.ui,0,4,176,34,50);txt(c,''+S.deck.length,21,266,12,'#fff')}
+  if(S.msg)txt(c,S.msg,180,290,12,'#ffe066');
+  if(S.win<0)txt(c,myTurn?(S.sel>=0?'دوس على ورق الأرض اللي مجموعه = كارتك، أو دوس كارتك تاني':'دوس كارت من إيدك'):'استنى '+scName(S,env,S.turn),180,316,11,'rgba(255,255,255,.85)');
+  /* totals */
+  txt(c,'النقاط: أنت '+S.tot[me]+' · '+scName(S,env,op)+' '+S.tot[op]+' · الهدف 11',180,344,12,'#ffd8a8');
+  /* my hand */
+  var mine=S.hands[me],n=mine.length;
+  for(var k2=0;k2<n;k2++){var cx=76+k2*72,up=myTurn&&S.sel==k2;
+   bsCard(c,mine[k2],cx,up?386:398,64,88,up)}
+  txt(c,'أنت: أخدت '+S.caps[me].length+' · سكوبا '+S.scopa[me],180,364,11,'#fff');
+  env.score('أنت '+S.tot[me]+' : '+S.tot[op])}}));
+/* ===== سوليتير (كلوندايك) — لعبة فردية =====
+   القواعد المنشورة (Bicycle / Pagat Klondike): ٧ أعمدة، العمود i فيه i+1 كارت
+   وآخره مكشوف. سحب ٣ كروت من الكومة، وإعادة تدوير غير محدودة. الأعمدة تُبنى
+   تنازليًا بالتبادل أحمر/أسود، والعمود الفاضي ياخد ملك بس. الأرضيات ٤ من
+   الأص للملك على نفس الشكل. كشف كارت مقلوب +5، كومة→عمود +5، →أرضية +10.
+   pagat.com/patience/klondike.html · bicyclecards.com/how-to-play/solitaire */
+reg({id:'sol',name:'سوليتير',icon:'♠',col:1,soloOnly:true,create:function(env){
+ var R=env.rnd;
+ var S={stock:[],waste:[],found:[[],[],[],[]],tab:[[],[],[],[],[],[],[]],sel:null,score:0,moves:0,seen:0,over:false,win:-1,lt:null,msg:'',recent:[],lastProg:0};
+ var deck=[];for(var s=0;s<4;s++)for(var r=1;r<=13;r++)deck.push({r:r,s:s,up:false});
+ for(var i=deck.length-1;i>0;i--){var j=(R()*(i+1))|0,t=deck[i];deck[i]=deck[j];deck[j]=t}
+ var p=0;for(var row=0;row<7;row++)for(var col=row;col<7;col++){var cd=deck[p++];cd.up=(col==row);S.tab[col].push(cd)}
+ while(p<52)S.stock.push(deck[p++]);
+ function red(cd){return cd.s==1||cd.s==3}
+ function topF(f){var a=S.found[f];return a.length?a[a.length-1]:null}
+ function canFound(cd,f){var t=topF(f);return t?t.s==cd.s&&cd.r==t.r+1:cd.r==1}
+ function canTab(cd,ci){var a=S.tab[ci];if(!a.length)return cd.r==13;var t=a[a.length-1];return t.up&&red(t)!=red(cd)&&cd.r==t.r-1}
+ function safeFound(cd){if(cd.r<=2)return true;var oc=red(cd)?[0,2]:[1,3];
+  for(var q=0;q<2;q++){var t=topF(oc[q]);if(!t||t.r<cd.r-1)return false}return true}
+ function flip(ci){var a=S.tab[ci];if(a.length&&!a[a.length-1].up){a[a.length-1].up=true;S.score+=5;S.lastProg=S.moves}}
+ function takeSel(){var st;
+  if(S.sel.f=='w'){if(!S.waste.length)return null;st=[S.waste[S.waste.length-1]]}
+  else{var a=S.tab[S.sel.c];st=a.slice(S.sel.k)}return st}
+ function applyFound(){var st=takeSel();if(!st||st.length>1)return false;
+  for(var f=0;f<4;f++)if(canFound(st[0],f)){
+   if(S.sel.f=='w')S.waste.pop();else S.tab[S.sel.c].length=S.sel.k;
+   S.lastMv=null;S.found[f].push(st[0]);S.score+=10;S.moves++;S.sel=null;S.seen=0;S.lastProg=S.moves;
+   flipAll();chkWin();return true}
+  return false}
+ function flipAll(){for(var ci=0;ci<7;ci++)flip(ci)}
+ function applyTab(ci){var st=takeSel();if(!st)return false;
+  if(S.sel.f=='t'&&S.sel.c==ci){S.sel=null;return false}
+  if(!canTab(st[0],ci))return false;
+  if(S.sel.f=='w'){S.waste.pop();S.score+=5;S.lastProg=S.moves+1}else S.tab[S.sel.c].length=S.sel.k;
+  for(var q=0;q<st.length;q++)S.tab[ci].push(st[q]);
+  S.moves++;S.sel=null;S.seen=0;flipAll();chkWin();return true}
+ function draw3(){if(S.over)return;S.lastMv=null;S.recent=[];
+  if(S.stock.length){var n=Math.min(3,S.stock.length);
+   for(var q=0;q<n;q++){var cd=S.stock.pop();cd.up=true;S.waste.push(cd)}
+   S.seen+=n;S.moves++}
+  else if(S.waste.length){while(S.waste.length){var c2=S.waste.pop();c2.up=false;S.stock.push(c2)}S.moves++}
+  S.sel=null;chkStuck()}
+ function chkWin(){var n=0;for(var f=0;f<4;f++)n+=S.found[f].length;
+  if(n==52){S.over=true;S.win=0;env.over('كسبت! رتّبت كل الورق 🎉 نقاطك '+S.score+' في '+S.moves+' حركة',true)}}
+ function chkStuck(){var tot=S.stock.length+S.waste.length;
+  if((tot==0||S.seen>=tot+3)&&!anyPlace()){S.over=true;S.win=-1;env.over('مفيش حركات متاحة. نقاطك '+S.score,false)}}
+ function anyPlace(){var cd=S.waste.length?S.waste[S.waste.length-1]:null;
+  if(cd){for(var f=0;f<4;f++)if(canFound(cd,f))return true;
+   for(var ci=0;ci<7;ci++)if(canTab(cd,ci))return true}
+  for(ci=0;ci<7;ci++){var a=S.tab[ci];if(!a.length)continue;var t=a[a.length-1];
+   for(f=0;f<4;f++)if(canFound(t,f))return true;
+   for(var k=0;k<a.length;k++)if(a[k].up)for(var cj=0;cj<7;cj++){if(cj!=ci&&canTab(a[k],cj))return true}}
+  return false}
+ /* geometry */
+ var CW=46,CH=64,FX0=154,FY=10,SX=6,WX=58,TY=86;
+ function tabX(ci){return 6+ci*49}
+ function offs(ci){var a=S.tab[ci],d=0,u=0;a.forEach(function(cd){if(cd.up)u++;else d++});
+  var offU=u>1?Math.min(20,(H-8-TY-CH-d*7)/(u-1)):0;return{d:7,u:Math.max(6,offU)}}
+ function cardY(ci,k){var a=S.tab[ci],o=offs(ci),y=TY;
+  for(var q=0;q<k;q++)y+=a[q].up?o.u:o.d;return y}
+ function hitTab(x,y){for(var ci=0;ci<7;ci++){var x0=tabX(ci);if(x<x0||x>=x0+CW)continue;
+  var a=S.tab[ci];if(!a.length){if(y>=TY&&y<TY+CH)return{ci:ci,k:-1};continue}
+  for(var k=a.length-1;k>=0;k--){var y0=cardY(ci,k),h=(k==a.length-1)?CH:(a[k].up?offs(ci).u:offs(ci).d);
+   if(y>=y0&&y<y0+h)return{ci:ci,k:k}}
+  return{ci:ci,k:a.length-1}}
+  return null}
+ var I={S:S,ptr:function(x,y,ty){if(ty!='down'||S.over)return;
+  var now=Date.now(),dbl=false;
+  if(S.lt&&now-S.lt.t<420&&Math.abs(x-S.lt.x)<30&&Math.abs(y-S.lt.y)<40)dbl=true;
+  S.lt={x:x,y:y,t:now};
+  /* stock */
+  if(x>=SX&&x<SX+CW&&y>=FY&&y<FY+CH){env.snd('tap');draw3();return}
+  /* waste */
+  if(x>=WX&&x<WX+CW+28&&y>=FY&&y<FY+CH){if(S.waste.length){S.sel=S.sel&&S.sel.f=='w'?null:{f:'w'};env.snd('tap');
+   if(dbl){S.sel={f:'w'};if(applyFound())env.snd('tap')} }return}
+  /* foundations */
+  for(var f=0;f<4;f++){var fx=FX0+f*52;if(x>=fx&&x<fx+CW&&y>=FY&&y<FY+CH){
+   if(S.sel){if(applyFound())env.snd('tap');else S.sel=null}else{S.sel={f:'w'};if(!applyFound())S.sel=null;else env.snd('tap')}
+   return}}
+  /* tableau */
+  var h=hitTab(x,y);if(!h)return;
+  if(S.sel&&applyTab(h.ci)){env.snd('tap');return}
+  var a=S.tab[h.ci];
+  if(h.k>=0&&a[h.k].up){S.sel={f:'t',c:h.ci,k:h.k};env.snd('tap');
+   if(dbl&&h.k==a.length-1){if(applyFound())env.snd('tap')}}
+  else S.sel=null},
+ tick:function(){},hash:function(){return S.moves+':'+S.score},over:function(){return S.over},
+ auto:function(){if(S.over)return false;
+  var i,f,ci,a,t;
+  /* waste → foundation (safe only) */
+  if(S.waste.length){var cd=S.waste[S.waste.length-1];if(safeFound(cd))for(f=0;f<4;f++)if(canFound(cd,f)){S.sel={f:'w'};applyFound();return true}}
+  /* tableau top → foundation (safe only) */
+  for(ci=0;ci<7;ci++){a=S.tab[ci];if(!a.length)continue;t=a[a.length-1];
+   if(!safeFound(t))continue;
+   for(f=0;f<4;f++)if(canFound(t,f)){S.sel={f:'t',c:ci,k:a.length-1};applyFound();return true}}
+  /* waste → tableau */
+  if(S.waste.length){cd=S.waste[S.waste.length-1];for(ci=0;ci<7;ci++)if(canTab(cd,ci)){S.sel={f:'w'};applyTab(ci);return true}}
+  /* tableau stack → tableau (prefer revealing face-down) */
+  var best=null,bestGain=-1,anyMv=null;
+  for(ci=0;ci<7;ci++){a=S.tab[ci];
+   for(var k=0;k<a.length;k++){if(!a[k].up)continue;
+    for(var cj=0;cj<7;cj++){if(cj==ci||!canTab(a[k],cj))continue;
+     if(S.lastMv&&S.lastMv.from==cj&&S.lastMv.to==ci)continue;
+     if(a[k].r==13&&k==0)continue;
+     var gain=k*2+(k>0&&!a[k-1].up?10:0);
+     if(!anyMv)anyMv={ci:ci,k:k,cj:cj};
+     if(S.recent.indexOf(ci+':'+k+'>'+cj)>=0)continue;
+     if(gain>bestGain){bestGain=gain;best={ci:ci,k:k,cj:cj}}}}}
+  if(!best&&anyMv&&S.moves-S.lastProg>80){
+   if(S.waste.length){var cd2=S.waste[S.waste.length-1];for(f=0;f<4;f++)if(canFound(cd2,f)){S.sel={f:'w'};applyFound();return true}}
+   for(ci=0;ci<7;ci++){a=S.tab[ci];if(!a.length)continue;t=a[a.length-1];
+    for(f=0;f<4;f++)if(canFound(t,f)){S.sel={f:'t',c:ci,k:a.length-1};applyFound();return true}}
+   S.over=true;S.win=-1;env.over('مفيش تقدم ممكن. نقاطك '+S.score,false);return false}
+  if(!best)best=anyMv;
+  if(best){S.lastMv={from:best.ci,to:best.cj};S.recent.push(best.ci+':'+best.k+'>'+best.cj);if(S.recent.length>60)S.recent.shift();
+   S.sel={f:'t',c:best.ci,k:best.k};applyTab(best.cj);return true}
+  /* draw or recycle */
+  if(S.stock.length||S.waste.length){var tot=S.stock.length+S.waste.length;
+   if(S.seen<tot+3){draw3();return true}
+   if(S.waste.length){var cd3=S.waste[S.waste.length-1];for(f=0;f<4;f++)if(canFound(cd3,f)){S.sel={f:'w'};applyFound();return true}}
+   for(ci=0;ci<7;ci++){a=S.tab[ci];if(!a.length)continue;t=a[a.length-1];
+    for(f=0;f<4;f++)if(canFound(t,f)){S.sel={f:'t',c:ci,k:a.length-1};applyFound();return true}}
+   if(S.moves-S.lastProg>60){S.over=true;S.win=-1;env.over('مفيش تقدم ممكن. نقاطك '+S.score,false);return false}}
+  chkStuck();return false},
+ draw:function(t){var c=env.ctx;
+  var g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#2b8a3e');g.addColorStop(1,'#0b3d1a');c.fillStyle=g;c.fillRect(0,0,W,H);
+  c.fillStyle='rgba(0,0,0,.18)';c.beginPath();c.ellipse(180,290,175,200,0,0,7);c.fill();
+  /* stock */
+  c.strokeStyle='rgba(255,255,255,.4)';c.lineWidth=2;rr(c,SX,FY,CW,CH,6);c.stroke();
+  if(S.stock.length)bsBackImg(c,S.ui||(S.ui={}),0,SX,FY,CW,CH);
+  else{c.save();c.strokeStyle='rgba(255,255,255,.75)';c.lineWidth=3;c.beginPath();c.arc(SX+CW/2,FY+CH/2,14,.6,5.4);c.stroke();
+   c.fillStyle='rgba(255,255,255,.75)';c.beginPath();c.moveTo(SX+CW/2+13,FY+CH/2-11);c.lineTo(SX+CW/2+19,FY+CH/2-2);c.lineTo(SX+CW/2+7,FY+CH/2-2);c.fill();c.restore()}
+  /* waste fan */
+  var wn=S.waste.length,st0=Math.max(0,wn-3);
+  for(var q=st0;q<wn;q++)bsCard(c,S.waste[q],WX+(q-st0)*14,FY,CW,CH,S.sel&&S.sel.f=='w'&&q==wn-1);
+  /* foundations */
+  for(var f=0;f<4;f++){var fx=FX0+f*52;
+   c.strokeStyle='rgba(255,255,255,.4)';c.lineWidth=2;rr(c,fx,FY,CW,CH,6);c.stroke();
+   var tf=topF(f);
+   if(tf)bsCard(c,tf,fx,FY,CW,CH,false);
+   else bsSuit(c,f,fx+CW/2-8,FY+CH/2-8,16,'rgba(255,255,255,.25)')}
+  /* tableau */
+  for(var ci=0;ci<7;ci++){var x0=tabX(ci),a=S.tab[ci];
+   if(!a.length){c.strokeStyle='rgba(255,255,255,.3)';c.lineWidth=2;rr(c,x0,TY,CW,CH,6);c.stroke();continue}
+   var o=offs(ci),y=TY;
+   for(var k=0;k<a.length;k++){var cd=a[k],sel=S.sel&&S.sel.f=='t'&&S.sel.c==ci&&k>=S.sel.k;
+    if(cd.up)bsCard(c,cd,x0,y,CW,CH,sel);
+    else bsBackImg(c,S.ui||(S.ui={}),1,x0,y,CW,CH);
+    y+=cd.up?o.u:o.d}}
+  if(S.msg)txt(c,S.msg,180,H-8,12,'#ffe066');
+  env.score('نقاط '+S.score)}};
+ env.info('سوليتير: اضغط الكومة تسحب ٣ كروت. رتّب تنازلي أحمر/أسود بالتبادل، الفاضي ياخد ملك، والأرضيات فوق من الأص للملك. دبل-كليك يطلّع الكارت للأرضية');
+ return I}});
+/* ===== سبيد (Speed) — فردي ضد الروبوت، لعب لحظي متزامن =====
+   قواعد Pagat/Bicycle: كل لاعب 20 كارت (5 في الإيد + 15 سحب). نص الطاولة
+   كومتين مكشوفتين وكومتي احتياط (5+5) مقلوبين. انزل أي كارت من إيدك على
+   كومة لو رتبته أكبر أو أصغر بواحد من قمّتها (الأص يلف: K-A-2). الاتنين
+   بيلعبوا في نفس الوقت من غير أدوار. لما محدش يقدر يلعب: قليبة من كل
+   احتياطي؛ لو الاحتياطي خلص: قليبة من كومة سحب كل لاعب؛ لو كله خلص:
+   تدوير قاع الكومة للقمة (3 مرات متتالية من غير لعب = الأقل ورقًا يكسب).
+   الفايز: أول واحد يخلّص إيده وكومة سحبه. pagat.com/patience/speed.html
+   النسخة دي فردي ضد الروبوت — نسخة البلوتوث المتزامنة في الطابور. */
+reg({id:'spd',name:'سبيد',icon:'⚡',col:2,soloOnly:true,create:function(env){
+ var R=env.rnd;
+ var deck=[];for(var s=0;s<4;s++)for(var r=1;r<=13;r++)deck.push({r:r,s:s});
+ for(var i=deck.length-1;i>0;i--){var j=(R()*(i+1))|0,t=deck[i];deck[i]=deck[j];deck[j]=t}
+ var S={ph:[],pd:[],rh:[],rd:[],piles:[[],[]],res:[[],[]],sel:-1,rot:0,st:0,rb:1.2,over:false,win:-1,msg:'',fxT:0};
+ for(i=0;i<5;i++)S.ph.push(deck.pop());
+ for(i=0;i<15;i++)S.pd.push(deck.pop());
+ for(i=0;i<5;i++)S.rh.push(deck.pop());
+ for(i=0;i<15;i++)S.rd.push(deck.pop());
+ S.piles[0].push(deck.pop());S.piles[1].push(deck.pop());
+ for(i=0;i<5;i++){S.res[0].push(deck.pop());S.res[1].push(deck.pop())}
+ function top(p){var a=S.piles[p];return a[a.length-1]}
+ function legal(cd,p){var t=top(p);var d=cd.r-t.r;if(d<0)d=-d;return d==1||d==12}
+ function refill(who){var h=who?S.rh:S.ph,d=who?S.rd:S.pd;
+  while(h.length<5&&d.length)h.push(d.pop())}
+ function remain(who){return (who?S.rh:S.ph).length+(who?S.rd:S.pd).length}
+ function fin(w){if(S.over)return;S.over=true;S.win=w;
+  env.over(w==0?'كسبت! خلّصت ورقك 🎉':'الروبوت خلّص ورقه الأول',w==0)}
+ function play(who,hi,p){var h=who?S.rh:S.ph;
+  if(hi<0||hi>=h.length||!legal(h[hi],p))return false;
+  var cd=h.splice(hi,1)[0];S.piles[p].push(cd);S.rot=0;S.fxT=.25;env.snd('tap');
+  refill(who);
+  if(!remain(who))fin(who);return true}
+ function anyLegal(h){for(var i=0;i<h.length;i++)for(var p=0;p<2;p++)if(legal(h[i],p))return true;return false}
+ function doFlip(){
+  if(S.res[0].length&&S.res[1].length){S.piles[0].push(S.res[0].pop());S.piles[1].push(S.res[1].pop());env.snd('flip');return}
+  var flipped=false;
+  if(S.pd.length){S.piles[0].push(S.pd.pop());flipped=true}
+  if(S.rd.length){S.piles[1].push(S.rd.pop());flipped=true}
+  if(!S.pd.length&&S.rd.length){S.piles[0].push(S.rd.pop())}
+  if(!S.rd.length&&S.pd.length){S.piles[1].push(S.pd.pop())}
+  if(flipped){env.snd('flip');return}
+  S.rot++;
+  if(S.rot>=3){var rp=remain(0),rr=remain(1);
+   if(rp==rr){S.over=true;env.over('تعادل! محدش قادر يلعب',false)}else fin(rp<rr?0:1);return}
+  S.piles.forEach(function(a){if(a.length>1)a.unshift(a.pop())});env.snd('flip')}
+ var CW=56,CH=78;
+ function handX(i){return 30+i*60}
+ var I={S:S,ptr:function(x,y,ty){if(ty!='down'||S.over)return;
+  /* pile tap with selection */
+  for(var p=0;p<2;p++){var px=p==0?130:196;
+   if(x>=px&&x<px+CW&&y>=180&&y<180+CH){if(S.sel>=0){play(0,S.sel,p);S.sel=-1}return}}
+  /* hand tap */
+  for(var i=0;i<S.ph.length;i++){var hx=handX(i);
+   if(x>=hx&&x<hx+CW&&y>=330&&y<330+CH){
+    var cd=S.ph[i],l0=legal(cd,0),l1=legal(cd,1);
+    if(l0&&l1){S.sel=S.sel==i?-1:i;env.snd('tap')}
+    else if(l0)play(0,i,0);
+    else if(l1)play(0,i,1);
+    else{S.fxT=.3;env.snd('no')}
+    return}}},
+ tick:function(dt){if(S.over)return;var sp=window.__SPD||1;
+  if(S.fxT>0)S.fxT-=dt;
+  S.rb-=dt*sp;
+  if(S.rb<=0){S.rb=.7+R()*.5;
+   for(var i=0;i<S.rh.length;i++){var p=-1;if(legal(S.rh[i],0)&&legal(S.rh[i],1))p=(R()*2)|0;
+    else if(legal(S.rh[i],0))p=0;else if(legal(S.rh[i],1))p=1;
+    if(p>=0){play(1,i,p);break}}}
+  if(!S.over&&!anyLegal(S.ph)&&!anyLegal(S.rh)){S.st+=dt*sp;if(S.st>.7){S.st=0;doFlip()}}else S.st=0},
+ auto:function(){if(S.over)return false;
+  for(var i=0;i<S.ph.length;i++){if(legal(S.ph[i],0)){play(0,i,0);return true}if(legal(S.ph[i],1)){play(0,i,1);return true}}
+  return true},
+ hash:function(){return remain(0)+':'+remain(1)+':'+S.over},over:function(){return S.over},
+ draw:function(t){var c=env.ctx;
+  var g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#862e9c');g.addColorStop(1,'#2b0a33');c.fillStyle=g;c.fillRect(0,0,W,H);
+  c.fillStyle='rgba(0,0,0,.22)';c.beginPath();c.ellipse(180,230,168,120,0,0,7);c.fill();
+  S.ui=S.ui||{};
+  /* robot row */
+  bsBackImg(c,S.ui,0,30,16,40,56);txt(c,''+S.rd.length,50,80,11,'#fff');
+  for(var i=0;i<S.rh.length;i++)bsBackImg(c,S.ui,1,110+i*46,16,40,56);
+  txt(c,'الروبوت: '+remain(1),180,84,11,'#ffe066');
+  /* center piles + reserves */
+  if(S.res[0].length){bsBackImg(c,S.ui,0,52,180,CW,CH);txt(c,''+S.res[0].length,80,266,11,'#fff')}
+  if(S.res[1].length){bsBackImg(c,S.ui,0,274,180,CW,CH);txt(c,''+S.res[1].length,302,266,11,'#fff')}
+  for(var p=0;p<2;p++){var px=p==0?130:196;
+   c.strokeStyle='rgba(255,255,255,.4)';c.lineWidth=2;rr(c,px,180,CW,CH,7);c.stroke();
+   bsCard(c,top(p),px,180,CW,CH,false);
+   if(S.sel>=0&&legal(S.ph[S.sel],p)){c.strokeStyle='#ffd65a';c.lineWidth=3;rr(c,px-3,177,CW+6,CH+6,9);c.stroke()}}
+  if(S.fxT>0&&S.sel<0&&S.ph.length){}
+  txt(c,'دوس على كارت من إيدك ينزل لو فيه مكان — A و K جنب بعض',180,300,11,'rgba(255,255,255,.85)');
+  /* player hand */
+  for(i=0;i<S.ph.length;i++)bsCard(c,S.ph[i],handX(i),330,CW,CH,S.sel==i);
+  bsBackImg(c,S.ui,0,160,424,40,56);txt(c,''+S.pd.length,180,488,11,'#fff');
+  txt(c,'إيدك: '+remain(0),330,452,11,'#ffe066','right');
+  env.score('أنت '+remain(0)+' · '+remain(1))}};
+ env.info('سبيد: انزل كارت أكبر أو أصغر بواحد من قمة أي كومة (الأص جنب الملك والاتنين). مفيش أدوار — الروبوت بيلعب معاك في نفس الوقت. اللي يخلّص ورقه الأول يكسب');
+ return I}});
+/* ===== طرنيب (النسخة المصرية) — ٤ لاعبين، فريقين، مزايدة + حكم =====
+   قواعد Pagat (pagat.com/auctionwhist/tarneeb.html): ٥٢ كارت، ١٣ لكل لاعب،
+   شراكات ثابتة (المتقابلين). المزايدة المصرية: كل رهان = عدد حيل + شكل الحكم،
+   الأشكال مرتبة: بدون حكم > ♠ > ♥ > ♦ > ♣؛ الزيادة إما عدد أكبر أو نفس العدد
+   بشكل أعلى. الباس مش بيمنعك من المزايدة بعدين. المزايدة بتقفل بعد دورة كاملة
+   باس. لو الأربعة عدّوا من أول مرة: تتعاد التوزيعة. صاحب أعلى رهان يلعب الأول.
+   لازم تتبع الشكل لو تقدر. الحيلة لأعلى حكم أو أعلى كارت من شكل القائد.
+   النقط: نجح الرهان (أقل من 13) = عدد حيل الفريق؛ فشل = -الرهان والفريق التاني
+   ياخد حيله؛ كبوت (13 من 13 برهان أقل) = 16؛ رهان 13 ونجاح = 26، فشل = -16
+   والتانيين دبل حيلهم. اللعبة لـ 31 نقطة. */
+function tnTeam(p){return p&1}
+function tnSuitName(s){return s==4?'بدون':['♣','♦','♥','♠'][s]}
+function tnEst(h){var pts=0,sl=[0,0,0,0],hn=[0,0,0,0];
+ h.forEach(function(cd){sl[cd.s]++;if(cd.r==14){pts+=1;hn[cd.s]+=1}else if(cd.r==13){if(sl[cd.s]>=2){pts+=1;hn[cd.s]+=1}}else if(cd.r==12){if(sl[cd.s]>=3)pts+=.5}else if(cd.r==11){if(sl[cd.s]>=4)pts+=.25}});
+ var bs=0,bl=0;for(var s=0;s<4;s++)if(sl[s]>bl||(sl[s]==bl&&hn[s]>hn[bs])){bs=s;bl=sl[s]}
+ if(bl>=5)pts+=(bl-4)*.75;
+ var suit=bl>=4?bs:4;
+ var n=0;if(pts>=11)n=13;else if(pts>=9.5)n=12;else if(pts>=8)n=11;else if(pts>=6.5)n=10;else if(pts>=5)n=9;else if(pts>=4)n=8;else if(pts>=3)n=7;
+ return{n:n,suit:suit,pts:pts}}
+function tnBidVal(n,suit){var sr=suit==4?4:(3-suit);return (n-7)*5+sr}
+function tnBidOf(v){return{n:7+((v/5)|0),suit:(v%5)==4?4:(3-(v%5))}}
+function tnDeal(R){var deck=[];for(var s=0;s<4;s++)for(var r=2;r<=14;r++)deck.push({r:r,s:s});
+ for(var i=deck.length-1;i>0;i--){var j=(R()*(i+1))|0,t=deck[i];deck[i]=deck[j];deck[j]=t}
+ var hands=[[],[],[],[]];
+ for(i=0;i<52;i++)hands[i%4].push(deck[i]);
+ hands.forEach(function(h){h.sort(function(a,b){return a.s-b.s||b.r-a.r})});
+ return hands}
+function tnNewHand(S,env){S.hands=tnDeal(env.rnd);S.phase='bid';S.topBid=-1;S.bidder=-1;S.passes=0;
+ S.trump=-1;S.trick=[];S.tricks=[0,0];S.turn=(S.dealer+1)%4;S.msg=''}
+function tnScore(S,env){var bd=tnBidOf(S.topBid),bt=tnTeam(S.bidder),t=S.tricks[bt],o=S.tricks[1-bt],msg;
+ if(bd.n==13){if(t==13){S.tot[bt]+=26;msg='كبوت! +26'}else{S.tot[bt]-=16;S.tot[1-bt]+=2*o;msg='كسرت رهان الـ13: -16'}}
+ else if(t>=bd.n){var w=t==13?16:t;S.tot[bt]+=w;msg='الرهان نجح: +'+w+(t==13?' (كبوت)':'')}
+ else{S.tot[bt]-=bd.n;S.tot[1-bt]+=o;msg='الرهان اتكسر: -'+bd.n}
+ S.msg=msg+' · إحنا '+S.tot[0]+' · هما '+S.tot[1];
+ if(S.tot[0]>=31||S.tot[1]>=31){S.win=S.tot[0]>=31?0:1;return}
+ S.dealer=(S.dealer+1)%4;S.handN++;tnNewHand(S,env)}
+function tnBotBid(S){var e=tnEst(S.hands[S.turn]);
+ if(!e.n)return{k:'pass'};
+ var v=tnBidVal(e.n,e.suit);
+ return v>S.topBid?{k:'bid',b:v}:{k:'pass'}}
+function tnTrickWin(S){var led=S.trick[0].cd.s,best=0;
+ for(var i=1;i<S.trick.length;i++){var c=S.trick[i].cd,b=S.trick[best].cd;
+  if(S.trump<4){if(c.s==S.trump&&b.s!=S.trump){best=i;continue}if(b.s==S.trump&&c.s!=S.trump)continue}
+  if(c.s==b.s&&c.r>b.r)best=i}
+ return S.trick[best].p}
+function tnBotPlay(S){var h=S.hands[S.turn],ms=tnLegal(S);
+ if(!S.trick.length){var ls=[0,0,0,0];h.forEach(function(cd){ls[cd.s]++});
+  var best=ms[0],bs=-1;ms.forEach(function(m){var cd=h[m.i];if(ls[cd.s]>bs||(ls[cd.s]==bs&&cd.r<h[best.i].r))best=m;if(ls[cd.s]>bs)bs=ls[cd.s]});
+  return best}
+ var win=tnTrickWin(S);
+ var partnerWin=tnTeam(win)==tnTeam(S.turn);
+ var bc=null;S.trick.forEach(function(e){if(e.p==win)bc=e.cd});
+ var bmv=null;
+ ms.forEach(function(m){var cd=h[m.i];
+  var beats=false;
+  if(S.trump<4&&cd.s==S.trump&&bc.s!=S.trump)beats=true;
+  else if(cd.s==bc.s&&cd.r>bc.r)beats=true;
+  if(partnerWin){if(!bmv||cd.r<h[bmv.i].r)bmv=m}
+  else if(beats){if(!bmv||cd.r<h[bmv.i].r)bmv=m}});
+ if(bmv)return bmv;
+ ms.forEach(function(m){if(!bmv||h[m.i].r<h[bmv.i].r)bmv=m});
+ return bmv}
+function tnLegal(S){var h=S.hands[S.turn],ms=[];
+ if(S.trick.length){var led=S.trick[0].cd.s,has=false;
+  h.forEach(function(cd){if(cd.s==led)has=true});
+  h.forEach(function(cd,i){if(!has||cd.s==led)ms.push({k:'play',i:i})});
+  return ms}
+ h.forEach(function(cd,i){ms.push({k:'play',i:i})});return ms}
+function tnApply(S,m,p,env){
+ if(S.phase=='bid'){
+  if(m.k=='pass'){S.passes++;
+   if(S.bidder<0&&S.passes>=4){S.msg='الكل عدّى — إعادة توزيع';tnNewHand(S,env);return}
+   if(S.bidder>=0&&S.passes>=3){var bd=tnBidOf(S.topBid);S.trump=bd.suit;S.phase='play';S.turn=S.bidder;return}}
+  else{S.topBid=m.b;S.bidder=p;S.passes=0}
+  S.turn=(S.turn+1)%4;return}
+ if(S.trick.length==4)S.trick=[];
+ var cd=S.hands[p].splice(m.i,1)[0];S.trick.push({p:p,cd:cd});
+ if(S.trick.length==4){var w=tnTrickWin(S);S.tricks[tnTeam(w)]++;S.turn=w;
+  if(!S.hands[w].length)tnScore(S,env)}
+ else S.turn=(S.turn+1)%4}
+reg((function(){var g=turnGame({id:'trn',name:'طرنيب',icon:'👑',col:0,
+ isBot:function(S,env,p){return p>=S.H},noWrapBot:true,
+ init:function(env){var S={N:4,H:1,turn:0,win:-1,dealer:3,handN:1,tot:[0,0],hands:[],phase:'bid',topBid:-1,bidder:-1,passes:0,trump:-1,trick:[],tricks:[0,0],msg:'',ui:{}};
+  tnNewHand(S,env);return S},
+ moves:function(S){if(S.win>=0)return[];
+  if(S.phase=='bid'){var ms=[{k:'pass'}];for(var b=S.topBid+1;b<35;b++)ms.push({k:'bid',b:b});return ms}
+  return tnLegal(S)},
+ apply:function(S,m,p,env){tnApply(S,m,p,env)},
+ tick:function(S,env,dt,after){var p=S.turn;if(S.win>=0||p<S.H)return;
+  S.ui.bt=(S.ui.bt||0)+dt*(window.__SPD||1);if(S.ui.bt<(window.__BOTDELAY!=null?window.__BOTDELAY:.8))return;S.ui.bt=0;
+  var m=S.phase=='bid'?tnBotBid(S):tnBotPlay(S);tnApply(S,m,p,env);after()},
+ status:function(S){var bd=S.topBid>=0?tnBidOf(S.topBid):null;
+  return 'يد '+S.handN+' · إحنا '+S.tot[0]+' · هما '+S.tot[1]+(bd?' · الرهان '+bd.n+' '+tnSuitName(bd.suit):'')},
+ turnText:function(S,env){if(S.phase=='bid')return S.turn==0?'دورك في المزايدة':'روبوت '+(S.turn+1)+' بيزايد';
+  return S.turn==0?'دورك':'دور روبوت '+(S.turn+1)},
+ winText:function(S,env,w){return w==0?'إحنا كسبنا! 🎉 '+S.tot[0]+' : '+S.tot[1]:'هما كسبوا '+S.tot[1]+' : '+S.tot[0]},
+ score:function(S){return 'إحنا '+S.tot[0]+' · '+S.tot[1]},
+ tap:function(S,x,y,p,env,ty){if(ty!='down'||p!=0)return null;
+  if(S.phase=='bid'){
+   if(inb(x,y,6,464,52,30)){env.snd('tap');return{k:'pass'}}
+   for(var i=0;i<7;i++)if(inb(x,y,4+i*50,426,44,32)){S.ui.bidN=7+i;env.snd('tap');return null}
+   for(i=0;i<5;i++)if(inb(x,y,64+i*58,464,52,30)){
+    if(S.ui.bidN==null)return null;
+    var suit=i==4?4:i,v=tnBidVal(S.ui.bidN,suit);
+    if(v<=S.topBid)return null;
+    S.ui.bidN=null;env.snd('tap');return{k:'bid',b:v}}
+   return null}
+  var n=S.hands[0].length,sp=Math.min(26,(350-40)/Math.max(1,n-1));
+  for(i=n-1;i>=0;i--){var hx=5+i*sp;
+   if(x>=hx&&x<hx+40&&y>=430&&y<486){
+    var ms=tnLegal(S),ok=false;ms.forEach(function(m){if(m.i==i)ok=true});
+    if(!ok){env.snd('no');return null}
+    env.snd('tap');return{k:'play',i:i}}}
+  return null},
+ draw:function(S,c,env,t){tnDraw(S,c,env,t)}});g.soloOnly=true;return g})());
+function tnDraw(S,c,env,t){
+ var g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#1b5e20');g.addColorStop(1,'#06230b');c.fillStyle=g;c.fillRect(0,0,W,H);
+ c.fillStyle='rgba(0,0,0,.3)';c.beginPath();c.ellipse(180,235,150,120,0,0,7);c.fill();
+ S.ui=S.ui||{};
+ /* partner (top) */
+ txt(c,'شريكك: '+S.hands[2].length,180,12,11,'#fff');
+ for(var i=0;i<Math.min(6,S.hands[2].length);i++)bsBackImg(c,S.ui,1,140+i*16,20,26,36);
+ /* opponents */
+ txt(c,'روبوت 2: '+S.hands[1].length,52,96,11,'#fff');
+ for(i=0;i<3;i++)bsBackImg(c,S.ui,0,10,112+i*20,26,36);
+ txt(c,'روبوت 4: '+S.hands[3].length,350,96,11,'#fff','right');
+ for(i=0;i<3;i++)bsBackImg(c,S.ui,0,324,112+i*20,26,36);
+ /* trump & bid */
+ if(S.phase=='play'){var bd=tnBidOf(S.topBid);
+  txt(c,'الطرنيب: '+tnSuitName(S.trump)+' · الرهان '+bd.n+' لـ '+(S.bidder==0?'أنت':(S.bidder==2?'شريكك':'روبوت '+(S.bidder+1))),180,66,12,'#ffe066')}
+ /* trick */
+ var pos={0:[157,268],1:[60,203],2:[157,138],3:[254,203]};
+ S.trick.forEach(function(tc){var pp=pos[tc.p];bsCard(c,tc.cd,pp[0],pp[1],46,64,false)});
+ if(S.phase=='bid'){
+  var top=S.topBid>=0?tnBidOf(S.topBid):null;
+  txt(c,'إحنا '+S.tot[0]+' · هما '+S.tot[1],180,346,12,'#ffe066');
+  txt(c,top?'أعلى رهان: '+top.n+' '+tnSuitName(top.suit)+' ('+(S.bidder==0?'أنت':(S.bidder==2?'شريكك':'روبوت '+(S.bidder+1)))+')':'افتح المزايدة (أقل رهان 7)',180,364,12,'#fff');
+  if(S.msg)txt(c,S.msg,180,378,11,'#fff');
+  var n=S.hands[0].length,sp=Math.min(27,(350-26)/Math.max(1,n-1));
+  for(i=0;i<n;i++)bsCard(c,S.hands[0][i],5+i*sp,388,26,36,false);
+  if(S.turn==0&&S.win<0){
+   for(i=0;i<7;i++){var on=S.topBid<tnBidVal(7+i,0);
+    gloss(c,4+i*50,426,44,32,10,S.ui.bidN==7+i?'#ffd43b':'#90a4ae',S.ui.bidN==7+i?'#e8590c':'#546e7a');
+    txt(c,''+(7+i),4+i*50+22,448,15,'#fff')}
+   gloss(c,6,464,52,30,10,'#ff8787','#c92a2a');txt(c,'باس',32,484,13,'#fff');
+   var suits=['♣','♦','♥','♠','بدون'];
+   for(i=0;i<5;i++){var v2=S.ui.bidN!=null?tnBidVal(S.ui.bidN,i==4?4:i):-1;var ok=S.ui.bidN!=null&&v2>S.topBid;
+    gloss(c,64+i*58,464,52,30,10,ok?'#51cf66':'#90a4ae',ok?'#2b8a3e':'#546e7a');
+    txt(c,suits[i],64+i*58+26,484,i==4?11:17,'#fff')}}
+  else txt(c,'استنى المزايدة…',180,452,13,'rgba(255,255,255,.8)');
+  return}
+ /* play phase */
+ txt(c,'إحنا '+S.tot[0]+' (اليد '+S.tricks[0]+') · هما '+S.tot[1]+' ('+S.tricks[1]+')',180,352,12,'#ffe066');
+ if(S.msg)txt(c,S.msg,180,372,11,'#fff');
+ n=S.hands[0].length;sp=Math.min(26,(350-40)/Math.max(1,n-1));
+ var legal={};if(S.turn==0&&S.win<0)tnLegal(S).forEach(function(m){legal[m.i]=1});
+ for(i=0;i<n;i++){var dim=S.turn==0&&S.win<0&&!legal[i];
+  bsCard(c,S.hands[0][i],5+i*sp,430,40,56,S.turn==0&&legal[i]);
+  if(dim){c.fillStyle='rgba(0,0,0,.45)';rr(c,5+i*sp,430,40,56,6);c.fill()}}
+ if(S.turn!=0&&S.win<0)txt(c,'استنى دورك…',180,414,12,'rgba(255,255,255,.8)');
+ env.score('إحنا '+S.tot[0]+' · '+S.tot[1])}
+/* ===== تريكس (Trex) — ٤ لاعبين، ٤ ممالك × ٥ عقود =====
+   قواعد Pagat (pagat.com/compendium/trex.html): ٥٢ كارت، ١٣ لكل لاعب، لعب
+   عكس عقارب الساعة. صاحب 7♥ في أول توزيعة يملك أول مملكة: يوزع ٥ مرات
+   ويختار عقد مختلف كل مرة، وبعدها المملكة تنتقل ليمينه وهكذا (٢٠ توزيعة).
+   العقود: شيخ الكبة (K♥ بـ -75، وممنوع تبدأ قلوب إلا لو معاك قلوب بس)،
+   ديناري (كل ديناري -10)، بنات (كل بنت -25)، لطوش (كل حيلة -15)،
+   تريكس (تنزيل على الوالات صعودًا للأص ونزولًا للاتنين: +200/150/100/50).
+   الدبل: حامل K♥ أو البنت يقدر يكشفها قبل أول حيلة: اللي ياخدها -150/-50
+   وحاملها +75/+25 (لو حاملها كسب بيها حيلة غيره: هو -150 والقائد +75،
+   لو هو اللي قاد بيها: -75). تبسيطات مذكورة في التقرير: دبل البنات
+   للاعب الواحد الكل-أو-لاشيء، ورمي التوزيعة في تريكس تلقائي. */
+var TXC=['شيخ الكبة','ديناري','بنات','لطوش','تريكس'];
+function txDeal(R){return tnDeal(R)}
+function txEnterDeal(S,env){S.hands=txDeal(env.rnd);S.phase='pick';S.contract=-1;
+ S.trick=[];S.tricks=[0,0,0,0];S.pen=[0,0,0,0];S.turn=S.king;S.lay=null;
+ S.dblK={h:-1,d:false};S.dblQ=[];S.fin=[];S.msg=''}
+function txStartContract(S,env,c){S.contract=c;
+ if(c==4){var q=txTrixThrow(S);if(q>=0){S.msg=(q==0?'أنت':'روبوت '+(q+1))+' طلب رمي التوزيعة — إعادة';S.hands=txDeal(env.rnd)}
+  S.lay=[{lo:12,hi:10},{lo:12,hi:10},{lo:12,hi:10},{lo:12,hi:10}];S.phase='trix';S.turn=S.king;return}
+ /* doubling phase if anyone holds penalty cards */
+ var holders=[];
+ if(c==0){for(var p=0;p<4;p++)S.hands[p].forEach(function(cd){if(cd.r==13&&cd.s==1)S.dblK.h=p});
+  if(S.dblK.h>=0)holders.push(S.dblK.h)}
+ if(c==2){for(p=0;p<4;p++)(function(p){var qs=[];S.hands[p].forEach(function(cd){if(cd.r==12)qs.push(cd.s)});
+  if(qs.length){S.dblQ.push({p:p,suits:qs,d:false});holders.push(p)}})(p)}
+ if(holders.length){S.phase='dbl';S.dblOrd=holders;S.dblI=0;S.turn=holders[0]}
+ else{S.phase='play';S.turn=S.king}}
+function txTrixThrow(S){for(var p=0;p<4;p++){var tw=[0,0,0,0],th=[0,0,0,0];
+  S.hands[p].forEach(function(cd){if(cd.r==2)tw[cd.s]=1;if(cd.r==3)th[cd.s]=1});
+  var n2=tw[0]+tw[1]+tw[2]+tw[3];
+  if(n2==4)return p;
+  if(n2==3){var miss=tw.indexOf(0);if(th[miss])return p}}
+ return -1}
+function txSettle(S,env){for(var p=0;p<4;p++)S.tot[p]+=S.pen[p];
+ S.played[S.contract]=true;S.deal++;
+ var names=['أنت','روبوت 2','روبوت 3','روبوت 4'];
+ var parts=[];for(p=0;p<4;p++)if(S.pen[p])parts.push(names[p]+' '+(S.pen[p]>0?'+':'')+S.pen[p]);
+ S.msg=TXC[S.contract]+': '+(parts.length?parts.join(' · '):'محدش اتخصم');
+ if(S.deal>5){S.kingdoms++;if(S.kingdoms>=4){var bw=0;for(p=1;p<4;p++)if(S.tot[p]>S.tot[bw])bw=p;S.win=bw;return}
+  S.king=(S.king+1)%4;S.deal=1;S.played=[false,false,false,false,false]}
+ txEnterDeal(S,env)}
+function txBotPick(S){var best=-1,bv=-1e9;
+ for(var c=0;c<5;c++){if(S.played[c])continue;
+  var h=S.hands[S.king],v=Math.random()*.4;
+  if(c==0){var kh=false,hearts=0;h.forEach(function(cd){if(cd.s==1){hearts++;if(cd.r==13)kh=true}});v=kh?-6+hearts*1.6:-.5}
+  if(c==1){var d=0;h.forEach(function(cd){if(cd.s==3)d++});v=-.7*d}
+  if(c==2){var q=0;h.forEach(function(cd){if(cd.r==12)q++});v=-2.2*q}
+  if(c==3){var hi=0;h.forEach(function(cd){if(cd.r>=13)hi++});v=-.8*hi}
+  if(c==4)v=.6;
+  if(v>bv){bv=v;best=c}}
+ return best}
+function txLegalTrick(S){var h=S.hands[S.turn],ms=[];
+ if(!S.trick.length){var nonH=h.filter(function(cd){return cd.s!=1});
+  h.forEach(function(cd,i){if(S.contract==0&&nonH.length&&cd.s==1)return;ms.push({k:'play',i:i})});
+  return ms}
+ var led=S.trick[0].cd.s,has=false;
+ h.forEach(function(cd){if(cd.s==led)has=true});
+ h.forEach(function(cd,i){if(!has||cd.s==led)ms.push({k:'play',i:i})});return ms}
+function txTrickWin(S){var led=S.trick[0].cd.s,best=0;
+ for(var i=1;i<S.trick.length;i++){var c=S.trick[i].cd,b=S.trick[best].cd;
+  if(c.s==led&&(b.s!=led||c.r>b.r))best=i}
+ return S.trick[best].p}
+function txBotTrick(S){var h=S.hands[S.turn],ms=txLegalTrick(S);
+ function isPen(cd){return (S.contract==0&&cd.r==13&&cd.s==1)||(S.contract==1&&cd.s==3)||(S.contract==2&&cd.r==12)}
+ if(!S.trick.length){var bm=ms[0];ms.forEach(function(m){if(h[m.i].r<h[bm.i].r)bm=m});return bm}
+ var led=S.trick[0].cd.s,ledHas=S.hands[S.turn].some(function(cd){return cd.s==led});
+ if(!ledHas){var dm=null;ms.forEach(function(m){if(isPen(h[m.i])&&(!dm||h[m.i].r>h[dm.i].r))dm=m});
+  if(!dm)ms.forEach(function(m){if(!dm||h[m.i].r>h[dm.i].r)dm=m});return dm}
+ var bi=0;for(var i=1;i<S.trick.length;i++)if(S.trick[i].cd.s==led&&S.trick[i].cd.r>S.trick[bi].cd.r)bi=i;
+ var bestR=S.trick[bi].cd.r,penIn=false;
+ S.trick.forEach(function(e){if(isPen(e.cd))penIn=true});
+ if(S.contract==3)penIn=true;
+ var under=null,over=null;
+ ms.forEach(function(m){var r=h[m.i].r;
+  if(r<bestR){if(!under||r>h[under.i].r)under=m}
+  else if(!over||r<h[over.i].r)over=m});
+ if(penIn)return under||over||ms[0];
+ return under||over||ms[ms.length-1]}
+function txTrixLegal(S){var h=S.hands[S.turn],ms=[];
+ h.forEach(function(cd,i){var L=S.lay[cd.s];
+  if(cd.r==11&&L.lo>11)ms.push({k:'tx',i:i});
+  else if(L.lo<=11&&((cd.r==L.hi+1&&cd.r<=14)||(cd.r==L.lo-1&&cd.r>=2)))ms.push({k:'tx',i:i})});
+ return ms}
+function txApply(S,m,p,env){
+ if(S.phase=='pick'){if(m.k=='pick')txStartContract(S,env,m.c);return}
+ if(S.phase=='dbl'){
+  if(S.contract==0)S.dblK.d=!!m.v;
+  else{var qp=S.dblOrd[S.dblI];S.dblQ.forEach(function(q){if(q.p==qp)q.d=!!m.v})}
+  S.dblI++;
+  if(S.dblI>=S.dblOrd.length){S.phase='play';S.turn=S.king}
+  else S.turn=S.dblOrd[S.dblI];
+  return}
+ if(S.phase=='trix'){
+  if(m.k=='passt'){S.turn=txNextAlive(S,(S.turn+1)%4);return}
+  var cd=S.hands[p].splice(m.i,1)[0],L=S.lay[cd.s];
+  if(cd.r==11&&L.lo>11){L.lo=11;L.hi=11}
+  else if(cd.r==L.hi+1)L.hi=cd.r;
+  else L.lo=cd.r;
+  if(!S.hands[p].length){S.fin.push(p);var b=[200,150,100,50][S.fin.length-1];S.pen[p]+=b;
+   S.msg=(p==0?'أنت':'روبوت '+(p+1))+' خلّص '+(['أول','تاني','تالت','رابع'][S.fin.length-1])+' +'+b;
+   if(S.fin.length>=3){var last=-1;for(var q=0;q<4;q++)if(S.fin.indexOf(q)<0)last=q;
+    S.pen[last]+=50;S.fin.push(last);txSettle(S,env);return}}
+  S.turn=txNextAlive(S,(S.turn+1)%4);return}
+ /* trick contracts */
+ if(S.trick.length==4)S.trick=[];
+ cd=S.hands[p].splice(m.i,1)[0];
+ var ledBy=S.trick.length?S.trick[0].p:p;
+ S.trick.push({p:p,cd:cd,led:ledBy});
+ if(S.trick.length==4){var w=txTrickWin(S);S.tricks[w]++;
+  var cards=S.trick.map(function(e){return e.cd});
+  if(S.contract==0){cards.forEach(function(cd2,ix){if(cd2.r==13&&cd2.s==1){
+   var lead=S.trick[0].p;
+   if(S.dblK.d){if(w==S.dblK.h){if(lead==w)S.pen[w]-=75;else{S.pen[w]-=150;S.pen[lead]+=75}}
+    else{S.pen[w]-=150;S.pen[S.dblK.h]+=75}}
+   else S.pen[w]-=75}})}
+  if(S.contract==1)cards.forEach(function(cd2){if(cd2.s==3)S.pen[w]-=10});
+  if(S.contract==2)cards.forEach(function(cd2){if(cd2.r==12){
+   var holder=-1;S.dblQ.forEach(function(q){if(q.d&&q.suits.indexOf(cd2.s)>=0)holder=q.p});
+   if(holder>=0){if(w==holder)S.pen[w]-=25;else{S.pen[w]-=50;S.pen[holder]+=25}}
+   else S.pen[w]-=25}});
+  if(S.contract==3)S.pen[w]-=15;
+  S.turn=w;
+  if(!S.hands[w].length)txSettle(S,env)}
+ else S.turn=(S.turn+1)%4}
+function txNextAlive(S,i){var g=0;while(S.fin.indexOf(i)>=0&&g++<8)i=(i+1)%4;return i}
+reg((function(){var g=turnGame({id:'trx',name:'تريكس',icon:'🎯',col:0,
+ isBot:function(S,env,p){return p>=S.H},noWrapBot:true,
+ init:function(env){var S={N:4,H:1,turn:0,win:-1,king:0,kingdoms:0,deal:1,played:[false,false,false,false,false],contract:-1,phase:'pick',hands:[],trick:[],tricks:[0,0,0,0],pen:[0,0,0,0],tot:[0,0,0,0],lay:null,fin:[],dblK:{h:-1,d:false},dblQ:[],dblOrd:[],dblI:0,msg:'',ui:{}};
+  S.hands=txDeal(env.rnd);
+  for(var p=0;p<4;p++)S.hands[p].forEach(function(cd){if(cd.r==7&&cd.s==1)S.king=p});
+  S.turn=S.king;return S},
+ moves:function(S){if(S.win>=0)return[];
+  if(S.phase=='pick'){if(S.turn!=S.king)return[];var ms=[];for(var c=0;c<5;c++)if(!S.played[c])ms.push({k:'pick',c:c});return ms}
+  if(S.phase=='dbl')return[{k:'dbl',v:0},{k:'dbl',v:1}];
+  if(S.phase=='trix'){var ms=txTrixLegal(S);if(!ms.length)ms=[{k:'passt'}];return ms}
+  return txLegalTrick(S)},
+ apply:function(S,m,p,env){txApply(S,m,p,env)},
+ tick:function(S,env,dt,after){var p=S.turn;if(S.win>=0||p<S.H)return;
+  S.ui.bt=(S.ui.bt||0)+dt*(window.__SPD||1);if(S.ui.bt<(window.__BOTDELAY!=null?window.__BOTDELAY:.8))return;S.ui.bt=0;
+  var m=null;
+  if(S.phase=='pick')m={k:'pick',c:txBotPick(S)};
+  else if(S.phase=='dbl'){var v=0;
+   if(S.contract==0){var hearts=0;S.hands[p].forEach(function(cd){if(cd.s==1)hearts++});v=hearts<=3?1:0}
+   else{var ok=true;S.hands[p].forEach(function(cd){if(cd.r==12){var l=0;S.hands[p].forEach(function(c2){if(c2.s==cd.s)l++});if(l>2)ok=false}});v=ok?1:0}
+   m={k:'dbl',v:v}}
+  else if(S.phase=='trix'){var ms=txTrixLegal(S);m=ms.length?ms[0]:{k:'passt'}}
+  else m=txBotTrick(S);
+  txApply(S,m,p,env);after()},
+ status:function(S){return 'مملكة '+(S.kingdoms+1)+'/4 · عقد '+(S.contract>=0?TXC[S.contract]:'؟')+' · أنت '+S.tot[0]},
+ turnText:function(S,env){if(S.phase=='pick')return S.king==0?'اختار العقد':'روبوت '+(S.king+1)+' بيختار العقد';
+  if(S.phase=='dbl')return S.turn==0?'دبل؟':'دبل روبوت '+(S.turn+1);
+  return S.turn==0?'دورك':'دور روبوت '+(S.turn+1)},
+ winText:function(S,env,w){return w==0?'أنت الأول! 🎉 نقاطك '+S.tot[0]:'كسب روبوت '+(w+1)+' ('+S.tot[w]+') · نقاطك '+S.tot[0]},
+ score:function(S){return 'أنت '+S.tot[0]},
+ tap:function(S,x,y,p,env,ty){if(ty!='down'||p!=0)return null;
+  if(S.phase=='pick'){if(S.king!=0)return null;
+   for(var c=0;c<5;c++)if(inb(x,y,60,150+c*56,240,48)){if(S.played[c])return null;env.snd('tap');return{k:'pick',c:c}}
+   return null}
+  if(S.phase=='dbl'){if(inb(x,y,50,300,120,54)){env.snd('tap');return{k:'dbl',v:1}}
+   if(inb(x,y,190,300,120,54)){env.snd('tap');return{k:'dbl',v:0}}return null}
+  if(S.phase=='trix'){
+   if(inb(x,y,270,380,80,40)&&!txTrixLegal(S).length){env.snd('tap');return{k:'passt'}}
+   var n=S.hands[0].length,sp=Math.min(26,(350-40)/Math.max(1,n-1));
+   for(var i=n-1;i>=0;i--){var hx=5+i*sp;
+    if(x>=hx&&x<hx+40&&y>=430&&y<486){
+     var ms=txTrixLegal(S),ok=false;ms.forEach(function(m){if(m.i==i)ok=true});
+     if(!ok){env.snd('no');return null}
+     env.snd('tap');return{k:'tx',i:i}}}
+   return null}
+  n=S.hands[0].length;sp=Math.min(26,(350-40)/Math.max(1,n-1));
+  for(i=n-1;i>=0;i--){hx=5+i*sp;
+   if(x>=hx&&x<hx+40&&y>=430&&y<486){
+    ms=txLegalTrick(S);ok=false;ms.forEach(function(m){if(m.i==i)ok=true});
+    if(!ok){env.snd('no');return null}
+    env.snd('tap');return{k:'play',i:i}}}
+  return null},
+ draw:function(S,c,env,t){txDraw(S,c,env,t)}});g.soloOnly=true;return g})());
+function txDraw(S,c,env,t){
+ var g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#5f3dc4');g.addColorStop(1,'#1a0b2e');c.fillStyle=g;c.fillRect(0,0,W,H);
+ c.fillStyle='rgba(0,0,0,.3)';c.beginPath();c.ellipse(180,235,150,120,0,0,7);c.fill();
+ S.ui=S.ui||{};
+ txt(c,'روبوت 3: '+S.hands[2].length,180,12,11,'#fff');
+ for(var i=0;i<Math.min(6,S.hands[2].length);i++)bsBackImg(c,S.ui,1,140+i*16,20,26,36);
+ txt(c,'روبوت 2: '+S.hands[1].length,52,96,11,'#fff');
+ for(i=0;i<3;i++)bsBackImg(c,S.ui,0,10,112+i*20,26,36);
+ txt(c,'روبوت 4: '+S.hands[3].length,350,96,11,'#fff','right');
+ for(i=0;i<3;i++)bsBackImg(c,S.ui,0,324,112+i*20,26,36);
+ var nm=['أنت','روبوت 2','روبوت 3','روبوت 4'];
+ txt(c,'المملكة: '+nm[S.king]+' · عقد '+(S.deal)+'/5',180,66,12,'#ffe066');
+ if(S.contract>=0)txt(c,TXC[S.contract]+(S.dblK.d?' · K♥ مدبل':''),180,84,13,'#ffd43b');
+ if(S.phase=='pick'){
+  if(S.king==0){txt(c,'اختار العقد:',180,128,14,'#fff');
+   for(var c2=0;c2<5;c2++){var on=!S.played[c2];
+    gloss(c,60,150+c2*56,240,48,14,on?'#ffd43b':'#90a4ae',on?'#e8590c':'#546e7a');
+    txt(c,TXC[c2]+(on?'':' (اتلعب)'),180,182+c2*56,15,'#fff')}}
+  else txt(c,'استنى '+nm[S.king]+' يختار العقد…',180,250,15,'#fff');
+  txt(c,'نتايج: أنت '+S.tot[0]+' · ر2 '+S.tot[1]+' · ر3 '+S.tot[2]+' · ر4 '+S.tot[3],180,452,12,'#ffe066');
+  return}
+ if(S.phase=='dbl'){
+  txt(c,'نتايج اليد لحد دلوقتي محسومة بعدين',180,120,11,'rgba(255,255,255,.7)');
+  if(S.turn==0){var penNm=S.contract==0?'K♥':'بناتك';
+   txt(c,'عندك '+penNm+' — تعمل دبل؟',180,240,17,'#fff');
+   txt(c,'الدبل: اللي ياخدها -'+(S.contract==0?150:50)+' وانت +'+ (S.contract==0?75:25)+' · لو انت اللي خدتها بتتخصم دبل',180,268,11,'rgba(255,255,255,.85)');
+   gloss(c,50,300,120,54,14,'#ffd43b','#e8590c');txt(c,'دبل',110,336,17,'#fff');
+   gloss(c,190,300,120,54,14,'#90a4ae','#546e7a');txt(c,'عدّي',250,336,17,'#fff')}
+  else txt(c,nm[S.turn]+' بيفكر في الدبل…',180,250,14,'#fff');
+  return}
+ if(S.phase=='trix'){
+  for(var s=0;s<4;s++){var L=S.lay[s];
+   txt(c,tnSuitName(s),20,120+s*62,16,'#fff');
+   if(L.lo<=11){var n=L.hi-L.lo+1;
+    for(i=0;i<n;i++)bsCard(c,{r:L.lo+i,s:s},40+i*21,100+s*62,24,34,false)}
+   else txt(c,'مستني الولد',120,120+s*62,11,'rgba(255,255,255,.5)')}
+  txt(c,'نتايج: أنت '+S.tot[0]+' · ر2 '+S.tot[1]+' · ر3 '+S.tot[2]+' · ر4 '+S.tot[3],180,362,11,'#ffe066');
+  if(S.msg)txt(c,S.msg,180,382,11,'#fff');
+  if(S.turn==0&&S.win<0&&!txTrixLegal(S).length){gloss(c,270,380,80,40,12,'#ff8787','#c92a2a');txt(c,'باس',310,406,14,'#fff')}
+  var n2=S.hands[0].length,sp=Math.min(26,(350-40)/Math.max(1,n2-1));
+  var legal={};if(S.turn==0&&S.win<0)txTrixLegal(S).forEach(function(m){legal[m.i]=1});
+  for(i=0;i<n2;i++){var dim=S.turn==0&&S.win<0&&!legal[i];
+   bsCard(c,S.hands[0][i],5+i*sp,430,40,56,S.turn==0&&legal[i]);
+   if(dim){c.fillStyle='rgba(0,0,0,.45)';rr(c,5+i*sp,430,40,56,6);c.fill()}}
+  return}
+ /* trick contracts */
+ var pos={0:[157,268],1:[60,203],2:[157,138],3:[254,203]};
+ S.trick.forEach(function(tc){var pp=pos[tc.p];bsCard(c,tc.cd,pp[0],pp[1],46,64,false)});
+ txt(c,'اليد: أنت '+S.pen[0]+' · ر2 '+S.pen[1]+' · ر3 '+S.pen[2]+' · ر4 '+S.pen[3],180,352,11,'#ffe066');
+ txt(c,'المجموع: أنت '+S.tot[0]+' · ر2 '+S.tot[1]+' · ر3 '+S.tot[2]+' · ر4 '+S.tot[3],180,370,11,'#fff');
+ if(S.msg)txt(c,S.msg,180,390,11,'#fff');
+ n2=S.hands[0].length;sp=Math.min(26,(350-40)/Math.max(1,n2-1));
+ legal={};if(S.turn==0&&S.win<0)txLegalTrick(S).forEach(function(m){legal[m.i]=1});
+ for(i=0;i<n2;i++){dim=S.turn==0&&S.win<0&&!legal[i];
+  bsCard(c,S.hands[0][i],5+i*sp,430,40,56,S.turn==0&&legal[i]);
+  if(dim){c.fillStyle='rgba(0,0,0,.45)';rr(c,5+i*sp,430,40,56,6);c.fill()}}
+ env.score('أنت '+S.tot[0])}
+/* === هاند (Hand rummy) — 4 players, partnerships, 2 decks + 2 jokers, wild indicator.
+   Rules: pagat.com/rummy/hand.html (Jordan/Lebanon/Palestine form).
+   First meld >=51; partial hand -30; full hand -60 and opponents doubled; 7 scored rounds. */
+function hdVal(r){return r==1?11:r>=11?10:r} /* natural card value */
+function hdWild(S,cd){return S.wildJ?cd.j==1:(!cd.j&&cd.r==1&&cd.s==S.wildS)}
+function hdNv(S,cd){if(cd.j)return{r:1,s:S.wildS};return{r:cd.r,s:cd.s}} /* natural view of a joker-as-ace */
+function hdHandVal(S,cd){if(hdWild(S,cd))return 15;return hdVal(hdNv(S,cd).r)}
+function hdDeck(R){var dk=[];for(var d=0;d<2;d++){for(var s=0;s<4;s++)for(var r=1;r<=13;r++)dk.push({r:r,s:s,d:d,j:0});
+ dk.push({r:0,s:0,d:d,j:1})}
+ for(var i=dk.length-1;i>0;i--){var j=(R()*(i+1))|0,t=dk[i];dk[i]=dk[j];dk[j]=t}return dk}
+function hdSort(S,h){h.sort(function(a,b){var wa=hdWild(S,a)?1:0,wb=hdWild(S,b)?1:0;if(wa!=wb)return wa-wb;
+ var na=hdNv(S,a),nb=hdNv(S,b);return na.s-nb.s||na.r-nb.r})}
+function hdDealRound(S,env){var R=env.rnd,dk=hdDeck(R),fp=(S.dealer+1)%4;
+ S.hands=[[],[],[],[]];S.melds=[[],[],[],[]];S.melded=[false,false,false,false];
+ for(var i=0;i<57;i++)S.hands[(fp+i)%4].push(dk[i]); /* fp gets 15, others 14 */
+ dk.splice(0,57);
+ var ind=dk.shift(),guard=0;
+ while(ind.j&&guard++<10){dk.splice((R()*dk.length)|0,0,ind);ind=dk.shift()}
+ S.ind=ind;S.wildS=ind.s;S.wildJ=(ind.r==1);
+ S.stock=dk;S.disc=[];S.turn=fp;S.phase='play';S.mustDiscOnly=true;S.took=null;
+ S.turnCount=0;S.sel=[];S.msel=null;S.roundOver=false;S.msg='';S.needNext=false;S.turnStartMelded=false;S.addedOther=false;
+ for(i=0;i<4;i++)hdSort(S,S.hands[i])}
+/* meld validation: cards = array of hand cards. Returns meld object or null.
+   Meld: {kind:'run',s, cards:[{cd,pos}], } or {kind:'set',r, cards:[{cd,s}]} (wild entry: {cd,wild:1}) */
+function hdTryMeld(S,cs){
+ if(cs.length<3)return null;
+ var wilds=[],nats=[];
+ cs.forEach(function(cd){(hdWild(S,cd)?wilds:nats).push(cd)});
+ if(wilds.length>1)return null;
+ /* try set */
+ if(nats.length){var r0=hdNv(S,nats[0]).r,suits={},ok=true;
+  nats.forEach(function(cd){var n=hdNv(S,cd);if(n.r!=r0||suits[n.s])ok=false;suits[n.s]=1});
+  if(ok&&(nats.length+wilds.length)<=4&&(nats.length+wilds.length)>=3){
+   var cards=nats.map(function(cd){return{cd:cd,s:hdNv(S,cd).s}});
+   wilds.forEach(function(cd){cards.push({cd:cd,wild:1})});
+   return{kind:'set',r:r0,cards:cards}}}
+ /* try run */
+ if(!nats.length)return null;
+ var s0=hdNv(S,nats[0]).s;
+ for(var i=0;i<nats.length;i++)if(hdNv(S,nats[i]).s!=s0)return null;
+ /* ace low(1) or high(14): try both */
+ for(var aHi=0;aHi<2;aHi++){
+  var pos=nats.map(function(cd){var r=hdNv(S,cd).r;return r==1?(aHi?14:1):r}),dup={},ok2=true;
+  pos.forEach(function(p){if(dup[p])ok2=false;dup[p]=1});
+  if(!ok2)continue;
+  var sorted=nats.map(function(cd,ix){return{cd:cd,pos:pos[ix]}}).sort(function(a,b){return a.pos-b.pos});
+  var lo=sorted[0].pos,hi=sorted[sorted.length-1].pos,span=hi-lo+1,n=sorted.length,w=wilds.length;
+  if(span==n){ /* consecutive without wild, or wild extends one end */
+   if(!w)return{kind:'run',s:s0,cards:sorted};
+   if(lo-1>=1){sorted.unshift({cd:wilds[0],pos:lo-1,wild:1});return{kind:'run',s:s0,cards:sorted}}
+   if(hi+1<=14){sorted.push({cd:wilds[0],pos:hi+1,wild:1});return{kind:'run',s:s0,cards:sorted}}
+   continue}
+  if(w&&span==n+1){ /* wild fills one interior gap */
+   var missing=-1,cnt=0;
+   for(var p=lo;p<=hi;p++)if(!dup[p]){missing=p;cnt++}
+   if(cnt==1){var out=[];sorted.forEach(function(e){out.push(e);if(missing==e.pos+1&&e.pos<missing&&!dup[missing]){}}); 
+    /* rebuild in order */
+    out=[];var inserted=false;
+    for(p=lo;p<=hi;p++){if(p==missing)out.push({cd:wilds[0],pos:p,wild:1});
+     for(var q=0;q<sorted.length;q++)if(sorted[q].pos==p)out.push(sorted[q])}
+    return{kind:'run',s:s0,cards:out}}}}
+ return null}
+function hdMeldVal(S,m){var v=0;m.cards.forEach(function(e){
+ if(e.wild){v+=m.kind=='set'?hdVal(m.r):(e.pos==1||e.pos==14?11:e.pos>=11?10:e.pos)}
+ else v+=hdVal(hdNv(S,e.cd).r)});return v}
+/* can card cd be added to meld m? returns position/suit info or null */
+function hdCanAdd(S,m,cd){
+ var w=hdWild(S,cd),hasWild=m.cards.some(function(e){return e.wild});
+ if(m.kind=='set'){
+  if(m.cards.length>=4)return null;
+  if(w)return hasWild?null:{wild:1};
+  var n=hdNv(S,cd);
+  if(n.r!=m.r)return null;
+  for(var i=0;i<m.cards.length;i++)if(!m.cards[i].wild&&m.cards[i].s==n.s)return null;
+  return{s:n.s}}
+ /* run */
+ var lo=99,hi=-1;m.cards.forEach(function(e){if(e.pos<lo)lo=e.pos;if(e.pos>hi)hi=e.pos});
+ if(w){if(hasWild)return null;
+  if(lo-1>=1)return{pos:lo-1,wild:1};
+  if(hi+1<=14)return{pos:hi+1,wild:1};
+  return null}
+ var n2=hdNv(S,cd);if(n2.s!=m.s)return null;
+ var p=n2.r==1?0:n2.r;
+ if(n2.r==1){ /* ace: low end of 2.. or high end of ..K */
+  if(lo==2)return{pos:1};
+  if(hi==13)return{pos:14};
+  return null}
+ if(p==lo-1&&p>=1)return{pos:p};
+ if(p==hi+1&&p<=14)return{pos:p};
+ return null}
+/* wild replacement options for player p over all table melds (must have melded).
+   Returns [{o:owner,m:meldIx,need:[natural cards from hand indexes],e:entryIx}] */
+function hdReplOpts(S,p){
+ if(!S.melded[p])return[];
+ var out=[];
+ for(var o=0;o<4;o++)for(var mi=0;mi<S.melds[o].length;mi++){var m=S.melds[o][mi];
+  for(var ei=0;ei<m.cards.length;ei++){var e=m.cards[ei];if(!e.wild)continue;
+   var need=[];
+   if(m.kind=='run'){var r=e.pos==14?1:e.pos;
+    for(var i=0;i<S.hands[p].length;i++){var cd=S.hands[p][i];
+     if(!hdWild(S,cd)&&!cd.j&&cd.r==r&&cd.s==m.s)need.push(i);
+     else if(cd.j&&!S.wildJ&&r==1&&m.s==S.wildS)need.push(i)}
+    if(need.length>=1)out.push({o:o,m:mi,e:ei,need:[need[0]]})}
+   else{var missing=[];for(var s2=0;s2<4;s2++){var found=false;
+     for(var q=0;q<m.cards.length;q++)if(!m.cards[q].wild&&m.cards[q].s==s2)found=true;
+     if(!found)missing.push(s2)}
+    var natCount=m.cards.length-1;
+    if(natCount==3&&missing.length==1){
+     for(i=0;i<S.hands[p].length;i++){cd=S.hands[p][i];var n=hdNv(S,cd);
+      if(!hdWild(S,cd)&&n.r==m.r&&n.s==missing[0])need.push(i)}
+     if(need.length>=1)out.push({o:o,m:mi,e:ei,need:[need[0]]})}
+    else if(natCount==2&&missing.length==2){
+     var ix0=-1,ix1=-1;
+     for(i=0;i<S.hands[p].length;i++){cd=S.hands[p][i];n=hdNv(S,cd);
+      if(!hdWild(S,cd)&&n.r==m.r){if(n.s==missing[0]&&ix0<0)ix0=i;else if(n.s==missing[1]&&ix1<0)ix1=i}}
+     if(ix0>=0&&ix1>=0)out.push({o:o,m:mi,e:ei,need:[ix0,ix1]})}}}}
+ return out}
+/* robot: find a good disjoint set of melds from hand. Returns {melds:[[cardIdx...]],val} */
+function hdFindMelds(S,p){return hdFindMelds2(S,S.hands[p])}
+function hdCanUseDisc(S,p){
+ if(!S.disc.length)return false;
+ var top=S.disc[S.disc.length-1],h=S.hands[p];
+ for(var i=0;i<h.length;i++)for(var j=i+1;j<h.length;j++){
+  var pairs=[[i,j]];
+  for(var k=j+1;k<h.length;k++)pairs.push([i,j,k]);
+  for(var c=0;c<pairs.length;c++){var ixs=pairs[c];
+   if(ixs.length>=h.length)continue; /* must keep one card to discard */
+   var cs=ixs.map(function(q){return h[q]});cs.push(top);
+   var m=hdTryMeld(S,cs);if(!m)continue;
+   if(S.melded[p])return true;
+   /* unmelded: need disjoint melds from the rest of the hand reaching 51 */
+   var excl={};ixs.forEach(function(q){excl[q]=1});
+   var rest=[];for(var q=0;q<h.length;q++)if(!excl[q])rest.push(h[q]);
+   var savedHands=S.hands,tmp={hands:[rest]}; /* reuse finder with rest */
+   var fm=hdFindMelds2(S,rest);
+   if(fm.val+hdMeldVal(S,m)>=51)return true}}
+ return false}
+function hdFindMelds2(S,h){
+ var n=h.length,cands=[];
+ function trySet(ixs){var cs=ixs.map(function(i){return h[i]});var m=hdTryMeld(S,cs);
+  if(m)cands.push({ixs:ixs.slice(),m:m,val:hdMeldVal(S,m)})}
+ var i,j,k,l;
+ for(i=0;i<n;i++)for(j=i+1;j<n;j++)for(k=j+1;k<n;k++)trySet([i,j,k]);
+ for(i=0;i<n;i++)for(j=i+1;j<n;j++)for(k=j+1;k<n;k++)for(l=k+1;l<n;l++)trySet([i,j,k,l]);
+ cands.sort(function(a,b){return b.val-a.val});
+ var used={},picked=[],tv=0;
+ cands.forEach(function(c){for(var q=0;q<c.ixs.length;q++)if(used[c.ixs[q]])return;
+  c.ixs.forEach(function(i){used[i]=1});picked.push(c);tv+=c.val});
+ return{melds:picked,val:tv}}
+function hdApply(S,m,p,env){
+ if(m.k=='draw'){
+  var cd;
+  if(m.src=='disc'){cd=S.disc.pop();S.took=cd}
+  else{cd=S.stock.pop();S.took=null}
+  S.hands[p].push(cd);hdSort(S,S.hands[p]);S.phase='play';S.mustDiscOnly=false;S.sel=[];S.msel=null;
+  S.turnStartMelded=S.melded[p];S.addedOther=false;return}
+ if(m.k=='meld'){ /* m.groups: array of index arrays (hand), each becomes a new meld */
+  var tot=0,newMelds=[],allIx=[];
+  m.groups.forEach(function(g){allIx=allIx.concat(g)});
+  allIx.sort(function(a,b){return b-a});
+  var cs=allIx.map(function(i){return S.hands[p][i]});
+  /* build melds per group from original hand refs */
+  m.groups.forEach(function(g){var gcs=g.map(function(i){return S.hands[p][i]});
+   var md=hdTryMeld(S,gcs);newMelds.push(md);tot+=hdMeldVal(S,md)});
+  if(allIx.length>=S.hands[p].length){S.msg='لازم تسيب ورقة ترميها';return}
+  var goingOut=S.hands[p].length-allIx.length==1;
+  if(goingOut&&S.turnCount<4){S.msg='مش ممكن تكسب قبل ما كل اللاعبين ياخدوا دورهم';return}
+  if(!S.melded[p]&&tot<51&&!goingOut){S.msg='أول نزلة لازم تجيب ٥١ على الأقل ('+tot+')';return}
+  if(S.took){var usedTook=false;newMelds.forEach(function(md){md.cards.forEach(function(e){if(e.cd==S.took)usedTook=true})});
+   if(!usedTook){S.msg='لازم أول نزلة تضم الورقة اللي سحبتها من المرمي';return}}
+  allIx.forEach(function(i){S.hands[p].splice(i,1)});
+  newMelds.forEach(function(md){S.melds[p].push(md)});
+  S.took=null;
+  S.melded[p]=true;S.sel=[];return}
+ if(m.k=='add'){ /* m.o owner, m.m meld index, m.i hand index */
+  if(!S.melded[p])return;
+  var md2=S.melds[m.o][m.m],cd2=S.hands[p][m.i],inf=hdCanAdd(S,md2,cd2);
+  if(!inf)return;
+  S.hands[p].splice(m.i,1);
+  if(m.o!=p)S.addedOther=true;
+  if(minfPosLess(inf,md2))md2.cards.unshift({cd:cd2,pos:inf.pos,s:inf.s,wild:inf.wild});
+  else md2.cards.push({cd:cd2,pos:inf.pos,s:inf.s,wild:inf.wild});
+  S.sel=[];return}
+ if(m.k=='repl'){ /* m.o, m.m, m.e, m.need[] hand indexes */
+  var md3=S.melds[m.o][m.m],e=md3.cards[m.e],wcd=e.cd;
+  var need=m.need.slice().sort(function(a,b){return b-a}),nats=need.map(function(i){return S.hands[p][i]});
+  need.forEach(function(i){S.hands[p].splice(i,1)});
+  if(md3.kind=='run'){md3.cards[m.e]={cd:nats[0],pos:e.pos}}
+  else{md3.cards.splice(m.e,1);nats.forEach(function(nc){md3.cards.push({cd:nc,s:hdNv(S,nc).s})})}
+  S.hands[p].push(wcd);hdSort(S,S.hands[p]);S.sel=[];S.msel=null;return}
+ if(m.k=='disc'){
+  if(S.took)return; /* must meld the taken card first */
+  if(S.hands[p].length<=0)return;
+  var going=S.hands[p].length==1;
+  if(going&&S.turnCount<4){S.msg='مش ممكن تكسب قبل ما كل اللاعبين ياخدوا دورهم';return}
+  var dc=S.hands[p].splice(m.i,1)[0];
+  S.disc.push(dc);S.turnCount++;S.mustDiscOnly=false;
+  if(S.hands[p].length==0){hdScoreRound(S,env,p);return}
+  /* stock exhaustion */
+  if(S.stock.length<=4){S.roundOver=true;S.noScore=true;
+   S.msg='الكوتشينة خلصت — الجولة ملغية وإعادة توزيع';
+   hdNextRound(S,env,false);return}
+  S.turn=(S.turn+1)%4;S.phase='draw';S.sel=[];S.msel=null;S.took=null;return}
+ if(m.k=='nextr'){ /* continue after round summary */
+  if(S.win>=0)return;
+  hdDealRound(S,env);return}}
+function minfPosLess(inf,md){if(inf.pos==null)return false;var lo=99;md.cards.forEach(function(e){if(e.pos!=null&&e.pos<lo)lo=e.pos});return inf.pos<lo}
+function hdScoreRound(S,env,w){
+ S.roundOver=true;S.noScore=false;
+ var team=w%2,opp=1-team;
+ var full=!S.turnStartMelded;
+ /* full hand also requires no adds to others' melds this turn — tracked via S.addedOther */
+ if(S.addedOther)full=false;
+ var pts=[0,0,0,0];
+ for(var q=0;q<4;q++){if(q==w||q==((w+2)%4))continue;
+  if(!S.melded[q])pts[q]=100;
+  else{var v=0;S.hands[q].forEach(function(cd){v+=hdHandVal(S,cd)});pts[q]=v}}
+ if(full)for(q=0;q<4;q++)pts[q]*=2;
+ S.tot[team]-=full?60:30;
+ S.tot[opp]+=pts[opp]+pts[opp+2];
+ S.roundsPlayed++;
+ S.msg=(w==0?'أنت':w==2?'شريكك':'روبوت '+(w+1))+(full?' نزّل هاند كامل! -60':' كسب الجولة · -30')+
+  ' · إحنا '+S.tot[0]+' · هما '+S.tot[1];
+ hdNextRound(S,env,true)}
+function hdNextRound(S,env,scored){
+ if(S.roundsPlayed>=7||(S.roundsPlayed==6&&S.attempts>=3)){
+  S.win=S.tot[0]<=S.tot[1]?0:1;return}
+ if(!scored){S.attempts=(S.attempts||0)+1;if(S.roundsPlayed==6&&S.attempts>=3){S.win=S.tot[0]<=S.tot[1]?0:1;return}}
+ else S.attempts=0;
+ S.dealer=(S.dealer+1)%4;
+ S.needNext=true;S.turn=0}
+/* split selected hand indexes into up to 2 valid meld groups (for multi-meld openings) */
+function hdSplitGroups(S,p,idxs){
+ if(!idxs.length)return null;
+ var h=S.hands[p],cs=idxs.map(function(i){return h[i]});
+ if(hdTryMeld(S,cs))return[idxs.slice()];
+ var n=idxs.length;
+ for(var mask=1;mask<(1<<n)-1;mask++){
+  var a=[],b=[];
+  for(var i=0;i<n;i++)(mask>>i&1?a:b).push(idxs[i]);
+  if(a.length<3||b.length<3)continue;
+  if(hdTryMeld(S,a.map(function(i){return h[i]}))&&hdTryMeld(S,b.map(function(i){return h[i]})))return[a,b]}
+ return null}
+function hdBotMove(S,p){
+ if(S.phase=='draw')return{k:'draw',src:hdCanUseDisc(S,p)?'disc':'stock'};
+ if(S.mustDiscOnly)return{k:'disc',i:hdBotDiscIx(S,p)};
+ var fm=hdFindMelds(S,p),h=S.hands[p];
+ if(S.took){ /* must meld a group containing the taken card */
+  var ti=-1;for(var i=0;i<h.length;i++)if(h[i]==S.took)ti=i;
+  var cands=[];
+  for(i=0;i<h.length;i++)for(var j=i+1;j<h.length;j++){
+   if(i==ti||j==ti)continue;
+   var ixs=[i,j,ti].sort(function(a,b){return a-b});
+   if(hdTryMeld(S,ixs.map(function(q){return h[q]})))cands.push(ixs);
+   for(var k=j+1;k<h.length;k++){if(k==ti)continue;
+    var ixs4=[i,j,k,ti].sort(function(a,b){return a-b});
+    if(hdTryMeld(S,ixs4.map(function(q){return h[q]})))cands.push(ixs4)}}
+  for(var ci=0;ci<cands.length;ci++){var groups=[cands[0]=cands[ci]];
+   var excl={};cands[ci].forEach(function(q){excl[q]=1});
+   var rest=[];for(i=0;i<h.length;i++)if(!excl[i])rest.push(i);
+   var fm2=hdFindMelds2(S,rest.map(function(q){return h[q]}));
+   fm2.melds.forEach(function(mm){groups.push(mm.ixs.map(function(q){return rest[q]}))});
+   if(S.melded[p])return{k:'meld',groups:groups};
+   var tot=0;groups.forEach(function(g2){tot+=hdMeldVal(S,hdTryMeld(S,g2.map(function(q){return h[q]})))});
+   var left=h.length-groups.reduce(function(a,g2){return a+g2.length},0);
+   if(left>=1&&(tot>=51||(left==1&&S.turnCount>=4)))return{k:'meld',groups:groups}}
+  return{k:'disc',i:hdBotDiscIx(S,p)}} /* shouldn't happen (canUse checked) */
+ var goingOut=fm.melds.length&&h.length-fm.melds.reduce(function(a,mm){return a+mm.ixs.length},0)==1;
+ if(!S.melded[p]){if(fm.val>=51||goingOut&&S.turnCount>=4){var left2=h.length-fm.melds.reduce(function(a,mm){return a+mm.ixs.length},0);
+   if(left2>=1)return{k:'meld',groups:fm.melds.map(function(mm){return mm.ixs})}}}
+ else if(fm.melds.length){var left=h.length-fm.melds.reduce(function(a,mm){return a+mm.ixs.length},0);
+   if(left>=1&&!(left==1&&S.turnCount<4))return{k:'meld',groups:fm.melds.map(function(mm){return mm.ixs})}}
+ /* add to table melds (only after opening) */
+ if(S.melded[p])for(i=0;i<h.length;i++){for(var o=0;o<4;o++)for(var mi=0;mi<S.melds[o].length;mi++)
+  if(hdCanAdd(S,S.melds[o][mi],h[i]))return{k:'add',o:o,m:mi,i:i}}
+ return{k:'disc',i:hdBotDiscIx(S,p)}}
+function hdBotDiscIx(S,p){
+ var h=S.hands[p],best=-1,bv=-1;
+ var fm=hdFindMelds(S,p),keep={};
+ fm.melds.forEach(function(mm){mm.ixs.forEach(function(i){keep[i]=1})});
+ for(var i=0;i<h.length;i++){if(h.length>1&&hdWild(S,h[i]))continue;
+  if(keep[i]&&h.length>3)continue;
+  var v=hdHandVal(S,h[i]);if(v>bv){bv=v;best=i}}
+ if(best<0)best=h.length-1;
+ if(h.length==1&&S.turnCount<4)return best; /* forced; apply blocks win on first turn */
+ return best}
+reg((function(){var g=turnGame({id:'hnd',name:'هاند',icon:'🃏',col:0,
+ isBot:function(S,env,p){return p>=S.H},noWrapBot:true,
+ init:function(env){var S={N:4,H:1,turn:0,win:-1,dealer:(env.rnd()*4)|0,roundsPlayed:0,attempts:0,tot:[0,0],
+  hands:[],melds:[[],[],[],[]],melded:[false,false,false,false],stock:[],disc:[],ind:null,wildS:0,wildJ:false,
+  phase:'draw',mustDiscOnly:false,took:null,turnCount:0,sel:[],msel:null,roundOver:false,noScore:false,needNext:false,
+  turnStartMelded:false,addedOther:false,msg:'',ui:{}};
+  hdDealRound(S,env);return S},
+ moves:function(S){if(S.win>=0)return[];
+  if(S.needNext)return[{k:'nextr'}];
+  if(S.phase=='draw'){var ms=[{k:'draw',src:'stock'}];if(hdCanUseDisc(S,S.turn))ms.push({k:'draw',src:'disc'});return ms}
+  if(S.mustDiscOnly||S.phase=='play'){
+   var ms2=[],p=S.turn,h=S.hands[p];
+   if(!S.mustDiscOnly&&!S.took){var fm=hdFindMelds(S,p);
+    if(fm.melds.length&&(S.melded[p]||fm.val>=51))ms2.push({k:'meld',groups:fm.melds.map(function(mm){return mm.ixs})});
+    for(var i=0;i<h.length&&ms2.length<10;i++){for(var o=0;o<4;o++)for(var mi=0;mi<S.melds[o].length;mi++)
+     if(hdCanAdd(S,S.melds[o][mi],h[i])){ms2.push({k:'add',o:o,m:mi,i:i});o=99;break}}
+    if(S.took)ms2=[]}
+   if(S.took){var bm=hdBotMove(S,p);if(bm.k=='meld')ms2.push(bm)}
+   else if(h.length)for(i=0;i<h.length;i++)ms2.push({k:'disc',i:i});
+   return ms2}
+  return[]},
+ apply:function(S,m,p,env){hdApply(S,m,p,env)},
+ tick:function(S,env,dt,after){var p=S.turn;if(S.win>=0||p<S.H||S.needNext)return;
+  S.ui.bt=(S.ui.bt||0)+dt*(window.__SPD||1);if(S.ui.bt<(window.__BOTDELAY!=null?window.__BOTDELAY:.8))return;S.ui.bt=0;
+  hdApply(S,hdBotMove(S,p),p,env);after()},
+ status:function(S){return 'جولة '+(S.roundsPlayed+1)+'/7 · إحنا '+S.tot[0]+' · هما '+S.tot[1]},
+ turnText:function(S,env){if(S.needNext)return 'خلصت الجولة';
+  if(S.turn==0)return S.phase=='draw'?'دورك — اسحب':'دورك';
+  return 'دور '+(S.turn==2?'شريكك':'روبوت '+(S.turn+1))},
+ winText:function(S,env,w){return w==0?'إحنا كسبنا! 🎉 إحنا '+S.tot[0]+' · هما '+S.tot[1]:'هما كسبوا · إحنا '+S.tot[0]+' · هما '+S.tot[1]},
+ score:function(S){return 'إحنا '+S.tot[0]},
+ tap:function(S,x,y,p,env,ty){if(ty!='down'||p!=0)return null;
+  if(S.needNext){if(inb(x,y,110,300,140,50)){env.snd('tap');return{k:'nextr'}}return null}
+  var i,hx,n=S.hands[0].length,sp=Math.min(30,(350-36)/Math.max(1,n-1));
+  /* draw phase: stock & discard */
+  if(S.phase=='draw'){
+   if(inb(x,y,120,150,44,60)){env.snd('tap');return{k:'draw',src:'stock'}}
+   if(inb(x,y,176,150,44,60)){if(!S.disc.length){env.snd('no');return null}
+    if(!hdCanUseDisc(S,0)){env.snd('no');S.msg=S.disc.length?'لازم تنزّل بالورقة دي مجموعة جديدة — مش ممكن دلوقتي':'';return null}
+    env.snd('tap');return{k:'draw',src:'disc'}}
+   return null}
+  /* play phase */
+  /* buttons */
+  if(inb(x,y,6,352,80,32)){ /* نزّل */
+   if(S.mustDiscOnly){env.snd('no');S.msg='أول لاعب بيرمي بس';return null}
+   if(!S.sel.length){env.snd('no');return null}
+   var groups=hdSplitGroups(S,0,S.sel);
+   if(!groups){env.snd('no');S.msg='المجموعة المختارة مش سليمة';return null}
+   env.snd('tap');return{k:'meld',groups:groups}}
+  if(inb(x,y,94,352,80,32)){ /* ضيف */
+   if(!S.msel||!S.sel.length){env.snd('no');S.msg=S.msel?'اختار ورقة من إيدك الأول':'اختار مجموعة من على الطاولة الأول';return null}
+   if(!S.melded[0]){env.snd('no');S.msg='لازم تنزّل أول نزلة (٥١) قبل ما تضيف';return null}
+   if(S.sel.length!=1){env.snd('no');S.msg='ضيف ورقة واحدة في المرة';return null}
+   var md=S.melds[S.msel.o][S.msel.m];
+   if(!hdCanAdd(S,md,S.hands[0][S.sel[0]])){env.snd('no');S.msg='الورقة مش بتناسب المجموعة دي';return null}
+   env.snd('tap');return{k:'add',o:S.msel.o,m:S.msel.m,i:S.sel[0]}}
+  if(inb(x,y,182,352,80,32)){ /* بدّل الجوكر */
+   if(!S.msel){env.snd('no');S.msg='اختار مجموعة فيها جوكر';return null}
+   var opts=hdReplOpts(S,0);
+   for(i=0;i<opts.length;i++)if(opts[i].o==S.msel.o&&opts[i].m==S.msel.m){env.snd('tap');return{k:'repl',o:opts[i].o,m:opts[i].m,e:opts[i].e,need:opts[i].need}}
+   env.snd('no');S.msg='مفيش استبدال ممكن هنا';return null}
+  if(inb(x,y,270,352,84,32)){ /* ارمي */
+   if(S.sel.length!=1){env.snd('no');S.msg='اختار ورقة واحدة ترميها';return null}
+   env.snd('tap');return{k:'disc',i:S.sel[0]}}
+  /* table meld select (own area + others) */
+  var hit=hdMeldAt(S,x,y);
+  if(hit){S.msel=hit;env.snd('tap');return null}
+  /* hand select */
+  for(i=n-1;i>=0;i--){hx=5+i*sp;
+   if(x>=hx&&x<hx+36&&y>=388&&y<438){env.snd('tap');
+    var ix=S.sel.indexOf(i);
+    if(ix>=0)S.sel.splice(ix,1);else S.sel.push(i);
+    return null}}
+  return null},
+ draw:function(S,c,env,t){hdDraw(S,c,env,t)}});g.soloOnly=true;return g})());
+/* meld layout rects shared by draw + hit test */
+function hdLayout(S){
+ var rects=[];
+ function rowArea(o,x0,y0,rowH,cw,ch,maxX){
+  var x=x0,y=y0;
+  for(var mi=0;mi<S.melds[o].length;mi++){var m=S.melds[o][mi],w=m.cards.length*(cw+1)+6;
+   if(x+w>maxX&&x>x0){x=x0;y+=rowH}
+   rects.push({o:o,m:mi,x:x,y:y,w:w,h:ch+4});
+   x+=w+8}}
+ rowArea(0,6,250,34,18,26,354);       /* you */
+ rowArea(2,66,26,26,13,19,354);       /* partner top */
+ rowArea(1,2,108,22,9,13,64);         /* robot 2 left */
+ rowArea(3,296,108,22,9,13,358);      /* robot 4 right */
+ return rects}
+function hdMeldAt(S,x,y){var rs=hdLayout(S);
+ for(var i=0;i<rs.length;i++){var r=rs[i];
+  if(x>=r.x-2&&x<r.x+r.w+2&&y>=r.y-2&&y<r.y+r.h+2)return{o:r.o,m:r.m}}
+ return null}
+function hdDraw(S,c,env,t){
+ var g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#155e75');g.addColorStop(1,'#082f3a');c.fillStyle=g;c.fillRect(0,0,W,H);
+ S.ui=S.ui||{};
+ var i,j;
+ /* opponents info */
+ var nm=['أنت','روبوت 2','شريكك','روبوت 4'];
+ txt(c,'شريكك: '+S.hands[2].length,6,10,11,'#fff','left');
+ txt(c,'روبوت 2: '+S.hands[1].length,4,96,10,'#fff','left');
+ txt(c,'روبوت 4: '+S.hands[3].length,356,96,10,'#fff','right');
+ /* card backs for opponents counts */
+ for(i=0;i<Math.min(5,S.hands[2].length);i++)bsBackImg(c,S.ui,1,10+i*10,26,12,17);
+ /* meld areas */
+ var rs=hdLayout(S);
+ rs.forEach(function(r){var m=S.melds[r.o][r.m],sel=S.msel&&S.msel.o==r.o&&S.msel.m==r.m;
+  c.fillStyle=sel?'rgba(255,213,90,.35)':'rgba(0,0,0,.25)';rr(c,r.x-2,r.y-2,r.w+4,r.h+4,4);c.fill();
+  var cw=r.o==0?18:(r.o==2?13:9),ch=r.o==0?26:(r.o==2?19:13);
+  m.cards.forEach(function(e,ix){hdRender(S,c,e.cd,r.x+ix*(cw+1),r.y,cw,ch,false)})});
+ /* center: stock, discard, indicator */
+ if(S.stock.length){bsBackImg(c,S.ui,0,120,150,44,60);txt(c,''+S.stock.length,142,214,11,'#fff')}
+ if(S.disc.length)hdRender(S,c,S.disc[S.disc.length-1],176,150,44,60,S.phase=='draw'&&S.turn==0);
+ else{c.strokeStyle='rgba(255,255,255,.3)';rr(c,176,150,44,60,6);c.stroke()}
+ if(S.ind){bsCard(c,S.ind,232,150,44,60,false);
+  c.strokeStyle='#ffd43b';c.lineWidth=2;rr(c,231,149,46,62,7);c.stroke()}
+ txt(c,S.wildJ?'الوايلد: الجوكر':'الوايلد: آس '+tnSuitName(S.wildS),254,220,10,'#ffe066');
+ if(S.phase=='draw'&&S.turn==0){txt(c,'اسحب من الكوتشينة أو من المرمي',180,140,11,'#fff')}
+ /* messages */
+ if(S.msg)txt(c,S.msg,180,240,11,'#ffe066');
+ /* announcements */
+ for(i=1;i<4;i++){var hl=S.hands[i].length;if(hl>=1&&hl<=3)txt(c,nm[i]+': '+(hl==1?'ورقة!':hl==2?'ورقتين!':'3 ورق!'),180,110+i*12,10,'#ff8787')}
+ /* buttons */
+ var ph=S.phase=='play'&&S.turn==0&&!S.needNext;
+ gloss(c,6,352,80,32,10,ph?'#ffd43b':'#8a8f98',ph?'#e8590c':'#5c626a');txt(c,'نزّل',46,374,13,'#fff');
+ gloss(c,94,352,80,32,10,ph?'#69db7c':'#8a8f98',ph?'#2b8a3e':'#5c626a');txt(c,'ضيف',134,374,13,'#fff');
+ gloss(c,182,352,80,32,10,ph?'#74c0fc':'#8a8f98',ph?'#1971c2':'#5c626a');txt(c,'بدّل',222,374,13,'#fff');
+ gloss(c,270,352,84,32,10,ph?'#ff8787':'#8a8f98',ph?'#c92a2a':'#5c626a');txt(c,'ارمي',312,374,13,'#fff');
+ /* your hand */
+ var n=S.hands[0].length,sp=Math.min(30,(350-36)/Math.max(1,n-1));
+ for(i=0;i<n;i++){var hx=5+i*sp,cd2=S.hands[0][i],sel=S.sel.indexOf(i)>=0,hy=sel?384:400;
+  hdRender(S,c,cd2,hx,hy,40,56,sel)}
+ /* round-over overlay */
+ if(S.needNext){c.fillStyle='rgba(0,0,0,.6)';c.fillRect(0,0,W,H);
+  txt(c,S.noScore?'الجولة اتلغت':'خلصت الجولة',180,200,22,'#fff');
+  txt(c,S.msg,180,248,12,'#fff');
+  gloss(c,110,300,140,50,14,'#ffd43b','#e8590c');txt(c,'الجولة الجاية',180,332,16,'#fff')}
+ env.score('إحنا '+S.tot[0])}
+function hdRender(S,c,cd,x,y,w,h,up){
+ if(cd.j&&S.wildJ){hdJoker(c,x,y,w,h,up);return}
+ if(cd.j){bsCard(c,{r:1,s:S.wildS},x,y,w,h,up);return}
+ bsCard(c,cd,x,y,w,h,up);
+ if(hdWild(S,cd)){c.strokeStyle='#ffd43b';c.lineWidth=1.5;rr(c,x-.5,y-.5,w+1,h+1,4);c.stroke()}}
+function hdJoker(c,x,y,w,h,up){
+ c.fillStyle='#fff';rr(c,x,y,w,h,5);c.fill();
+ c.strokeStyle=up?'#ffd65a':'#845ef7';c.lineWidth=up?2.5:1.5;rr(c,x+.5,y+.5,w-1,h-1,5);c.stroke();
+ var g=c.createLinearGradient(x,y,x,y+h);g.addColorStop(0,'#b197fc');g.addColorStop(1,'#5f3dc4');
+ c.fillStyle=g;c.font='bold '+Math.max(8,Math.round(w*.22))+'px NE';c.textAlign='center';c.textBaseline='middle';
+ c.fillText('JOKER',x+w/2,y+h/2);
+ c.fillStyle='#e8b400';c.beginPath();c.arc(x+w/2,y+h*.18,w*.1,0,7);c.fill()}
+/* === كونكان (Konkan) — Hand-family rummy, individual, 4 players, 2 decks + 2 jokers.
+   Rules per sahrat.online/games/concan/rules + jawna.app/ar/games/konkan + playqahwa.com/ar/games/konkan:
+   51 opening; winner -30, hand -60 (losers doubled); unmelded 100 (200 if hand ended it);
+   joker in hand 15 (stolen 2), joker never discarded; stock reshuffles from discards up to 3x;
+   konkan = all 14 in one turn as run10+set4 or run11+set3 (counts as hand; in the final round a
+   committed konkan wins the whole game instantly); 5 rounds, lowest total wins, tie -> extra round. */
+function knHandVal(cd){if(cd.j)return cd.stolen?2:15;return hdVal(cd.r)}
+function knDealRound(S,env){var R=env.rnd,dk=hdDeck(R),fp=(S.dealer+1)%4;
+ S.hands=[[],[],[],[]];S.melds=[[],[],[],[]];S.melded=[false,false,false,false];
+ for(var i=0;i<57;i++)S.hands[(fp+i)%4].push(dk[i]);
+ dk.splice(0,57);
+ S.stock=dk;S.disc=[];S.turn=fp;S.phase='play';S.mustDiscOnly=true;S.took=null;
+ S.turnCount=0;S.sel=[];S.msel=null;S.roundOver=false;S.msg='';S.needNext=false;
+ S.turnStartMelded=false;S.addedOther=false;S.reshuf=0;
+ S.committed=[false,false,false,false];S.knDecided=[false,false,false,false];S.konkanWin=false;
+ for(i=0;i<4;i++)hdSort(S,S.hands[i])}
+function knIsFinal(S){return S.roundsPlayed>=4}
+/* find a konkan layout for player p: 14 cards as run10+set4 or run11+set3.
+   Returns [runIxs,setIxs] (hand indexes) or null. */
+function knKonkanLayout(S,p){
+ var h=S.hands[p];
+ if(h.length<14)return null;
+ for(var skip=0;skip<h.length;skip++){
+  var ixs=[];for(var i=0;i<h.length;i++)if(i!=skip)ixs.push(i);
+  /* try every run within ixs: enumerate 3..14-card run candidates containing most cards */
+  for(var rlen=10;rlen<=11;rlen++){
+   var slen=14-rlen;
+   /* choose rlen indexes for the run */
+   var combo=[];
+   var found=knPickRun(S,h,ixs,rlen);
+   if(found){var rest=ixs.filter(function(q){return found.indexOf(q)<0});
+    if(rest.length==slen&&hdTryMeld(S,rest.map(function(q){return h[q]}))&&rest.length>=3){
+     var rm=hdTryMeld(S,found.map(function(q){return h[q]}));
+     if(rm&&rm.kind=='run')return[found,rest]}}}}
+ return null}
+function knPickRun(S,h,ixs,rlen){
+ /* brute force combinations of rlen from ixs (14 choose 10 = 1001, 14c11=364) */
+ var n=ixs.length,out=null;
+ function rec(start,pick){if(out)return;
+  if(pick.length==rlen){var m=hdTryMeld(S,pick.map(function(q){return h[q]}));
+   if(m&&m.kind=='run')out=pick.slice();return}
+  for(var i=start;i<n;i++){pick.push(ixs[i]);rec(i+1,pick);pick.pop();if(out)return}}
+ rec(0,[]);return out}
+function knScoreRound(S,env,w,dbl,msg){
+ var pts=[0,0,0,0];
+ for(var q=0;q<4;q++){if(q==w)continue;
+  if(!S.melded[q])pts[q]=100;
+  else{var v=0;S.hands[q].forEach(function(cd){v+=knHandVal(cd)});pts[q]=v}
+  if(dbl)pts[q]*=2}
+ S.tot[w]-=dbl?60:30;
+ for(q=0;q<4;q++)S.tot[q]+=pts[q];
+ S.roundsPlayed++;
+ S.msg=(w==0?'أنت':'روبوت '+(w+1))+msg+' · أنت '+S.tot[0];
+ knNextRound(S,env)}
+function knDeadRound(S,env){ /* stock exhausted 4th time: everyone counts, no winner */
+ for(var q=0;q<4;q++){var v=0;
+  if(!S.melded[q])v=100;else S.hands[q].forEach(function(cd){v+=knHandVal(cd)});
+  S.tot[q]+=v}
+ S.roundsPlayed++;
+ S.msg='الكوتشينة خلصت — الكل بيحسب ورقه · أنت '+S.tot[0];
+ knNextRound(S,env)}
+function knNextRound(S,env){
+ if(S.roundsPlayed>=5){
+  var mn=Math.min.apply(null,S.tot),cnt=0,w=-1;
+  for(var q=0;q<4;q++)if(S.tot[q]==mn){cnt++;w=q}
+  if(cnt==1){S.win=w;return}}
+ S.dealer=(S.dealer+1)%4;S.needNext=true;S.turn=0}
+function knApply(S,m,p,env){
+ if(m.k=='kncommit'){S.committed[p]=true;S.knDecided[p]=true;S.msg='التزمت بالكونكان — ما تنزلش غير كونكان كاملة';return}
+ if(m.k=='kndecline'){S.knDecided[p]=true;return}
+ if(m.k=='draw'){
+  var cd;
+  if(m.src=='disc'){cd=S.disc.pop();S.took=S.committed[p]?null:cd}
+  else{if(!S.stock.length){ /* reshuffle discards (max 3) else dead round */
+    if(S.reshuf<3&&S.disc.length>1){var top=S.disc.pop();S.stock=S.disc;S.disc=[top];S.reshuf++;
+     for(var i=S.stock.length-1;i>0;i--){var j=(env.rnd()*(i+1))|0,t=S.stock[i];S.stock[i]=S.stock[j];S.stock[j]=t}
+     S.msg='اتخلطت كومة الرمي ('+S.reshuf+'/3)'}
+    else{knDeadRound(S,env);return}}
+   cd=S.stock.pop();S.took=null}
+  S.hands[p].push(cd);hdSort(S,S.hands[p]);S.phase='play';S.mustDiscOnly=false;S.sel=[];S.msel=null;
+  S.turnStartMelded=S.melded[p];S.addedOther=false;return}
+ if(m.k=='meld'){
+  if(S.committed[p]&&!m.konkan){S.msg='ملتزم بالكونكان — ما تنزلش غيرها';return}
+  var tot=0,newMelds=[],allIx=[];
+  m.groups.forEach(function(g){allIx=allIx.concat(g)});
+  allIx.sort(function(a,b){return b-a});
+  m.groups.forEach(function(g){var gcs=g.map(function(i){return S.hands[p][i]});
+   var md=hdTryMeld(S,gcs);newMelds.push(md);tot+=hdMeldVal(S,md)});
+  if(m.konkan){ /* validate: exactly run10+set4 or run11+set3 covering 14 cards */
+   if(allIx.length!=14||newMelds.length!=2)return;
+   var run=null,set=null;newMelds.forEach(function(md){if(md.kind=='run')run=md;else set=md});
+   if(!run||!set)return;
+   if(!((run.cards.length==10&&set.cards.length==4)||(run.cards.length==11&&set.cards.length==3)))return}
+  var goingOut=S.hands[p].length-allIx.length==1;
+  if(allIx.length>=S.hands[p].length){S.msg='لازم تسيب ورقة ترميها';return}
+  if(goingOut&&S.turnCount<4){S.msg='مش ممكن تكسب قبل ما كل اللاعبين ياخدوا دورهم';return}
+  if(!S.melded[p]&&!m.konkan&&tot<51&&!goingOut){S.msg='أول نزلة لازم تجيب ٥١ على الأقل ('+tot+')';return}
+  if(S.took){var usedTook=false;newMelds.forEach(function(md){md.cards.forEach(function(e){if(e.cd==S.took)usedTook=true})});
+   if(!usedTook){S.msg='لازم أول نزلة تضم الورقة اللي سحبتها من المرمي';return}}
+  allIx.forEach(function(i){S.hands[p].splice(i,1)});
+  newMelds.forEach(function(md){S.melds[p].push(md)});
+  S.took=null;
+  if(m.konkan)S.konkanWin=true;
+  S.melded[p]=true;S.sel=[];return}
+ if(m.k=='add'){
+  if(S.committed[p]){S.msg='ملتزم بالكونكان';return}
+  var md2=S.melds[m.o][m.m],cd2=S.hands[p][m.i],inf=hdCanAdd(S,md2,cd2);
+  if(!inf)return;
+  if(!S.melded[p])return;
+  S.hands[p].splice(m.i,1);
+  if(m.o!=p)S.addedOther=true;
+  if(minfPosLess(inf,md2))md2.cards.unshift({cd:cd2,pos:inf.pos,s:inf.s,wild:inf.wild});
+  else md2.cards.push({cd:cd2,pos:inf.pos,s:inf.s,wild:inf.wild});
+  S.sel=[];return}
+ if(m.k=='repl'){
+  var md3=S.melds[m.o][m.m],e=md3.cards[m.e],wcd=e.cd;
+  var need=m.need.slice().sort(function(a,b){return b-a}),nats=need.map(function(i){return S.hands[p][i]});
+  need.forEach(function(i){S.hands[p].splice(i,1)});
+  if(md3.kind=='run'){md3.cards[m.e]={cd:nats[0],pos:e.pos}}
+  else{md3.cards.splice(m.e,1);nats.forEach(function(nc){md3.cards.push({cd:nc,s:hdNv(S,nc).s})})}
+  wcd.stolen=1;
+  S.hands[p].push(wcd);hdSort(S,S.hands[p]);S.sel=[];S.msel=null;return}
+ if(m.k=='disc'){
+  if(S.took)return;
+  var dc0=S.hands[p][m.i];
+  if(dc0.j&&S.hands[p].some(function(c){return!c.j})){S.msg='الجوكر ما يترميش';return}
+  var going=S.hands[p].length==1;
+  if(going&&S.turnCount<4){S.msg='مش ممكن تكسب قبل ما كل اللاعبين ياخدوا دورهم';return}
+  var dc=S.hands[p].splice(m.i,1)[0];
+  S.disc.push(dc);S.turnCount++;S.mustDiscOnly=false;
+  if(S.hands[p].length==0){
+   if(S.konkanWin){if(knIsFinal(S)&&S.committed[p]){S.win=p;S.msg='كونكان ملتزمة! الصكة خلصت';return}
+    knScoreRound(S,env,p,true,' نزّل كونكان! -60');return}
+   var full=!S.turnStartMelded&&!S.addedOther;
+   knScoreRound(S,env,p,full,full?' نزّل هاند! -60':' كسب الجولة · -30');return}
+  S.turn=(S.turn+1)%4;S.phase='draw';S.sel=[];S.msel=null;S.took=null;return}
+ if(m.k=='nextr'){if(S.win>=0)return;knDealRound(S,env);return}}
+function knDiscIx(S,p){
+ var h=S.hands[p],best=-1,bv=-1;
+ var fm=hdFindMelds(S,p),keep={};
+ fm.melds.forEach(function(mm){mm.ixs.forEach(function(i){keep[i]=1})});
+ for(var i=0;i<h.length;i++){if(h[i].j)continue;
+  if(keep[i]&&h.length>3)continue;
+  var v=knHandVal(h[i]);if(v>bv){bv=v;best=i}}
+ if(best<0){for(i=0;i<h.length;i++)if(!h[i].j){best=i;break}}
+ if(best<0)best=0; /* all jokers: forced fallback */
+ return best}
+function knBotMove(S,p){
+ var m=hdBotMove(S,p);
+ if(m.k=='disc')m.i=knDiscIx(S,p);
+ return m}
+reg((function(){var g=turnGame({id:'knk',name:'كونكان',icon:'🀄',col:0,
+ isBot:function(S,env,p){return p>=S.H},noWrapBot:true,
+ init:function(env){var S={N:4,H:1,turn:0,win:-1,dealer:(env.rnd()*4)|0,roundsPlayed:0,tot:[0,0,0,0],
+  hands:[],melds:[[],[],[],[]],melded:[false,false,false,false],stock:[],disc:[],wildJ:true,wildS:0,
+  phase:'draw',mustDiscOnly:false,took:null,turnCount:0,sel:[],msel:null,roundOver:false,needNext:false,
+  turnStartMelded:false,addedOther:false,reshuf:0,committed:[false,false,false,false],
+  knDecided:[false,false,false,false],konkanWin:false,msg:'',ui:{}};
+  knDealRound(S,env);return S},
+ moves:function(S){if(S.win>=0)return[];
+  if(S.needNext)return[{k:'nextr'}];
+  var p=S.turn,h=S.hands[p];
+  if(S.phase=='draw'){var ms=[{k:'draw',src:'stock'}];
+   if(S.committed[p]?S.disc.length:hdCanUseDisc(S,p))ms.push({k:'draw',src:'disc'});return ms}
+  if(S.mustDiscOnly||S.phase=='play'){
+   var ms2=[];
+   if(!S.mustDiscOnly&&!S.took&&!S.committed[p]){var fm=hdFindMelds(S,p);
+    if(fm.melds.length&&(S.melded[p]||fm.val>=51)){var left=h.length-fm.melds.reduce(function(a,mm){return a+mm.ixs.length},0);
+     if(left>=1)ms2.push({k:'meld',groups:fm.melds.map(function(mm){return mm.ixs})})}
+    for(var i=0;i<h.length&&ms2.length<10;i++){if(!S.melded[p])break;
+     for(var o=0;o<4;o++)for(var mi=0;mi<S.melds[o].length;mi++)
+      if(hdCanAdd(S,S.melds[o][mi],h[i])){ms2.push({k:'add',o:o,m:mi,i:i});o=99;break}}}
+   if(S.committed[p]){var lay=knKonkanLayout(S,p);
+    if(lay)ms2.push({k:'meld',groups:lay,konkan:true})}
+   else if(S.took){var bm=knBotMove(S,p);if(bm.k=='meld')ms2.push(bm)}
+   else for(i=0;i<h.length;i++){if(h[i].j&&h.some(function(c){return!c.j}))continue;ms2.push({k:'disc',i:i})}
+   return ms2}
+  return[]},
+ apply:function(S,m,p,env){knApply(S,m,p,env)},
+ tick:function(S,env,dt,after){var p=S.turn;if(S.win>=0||p<S.H||S.needNext)return;
+  S.ui.bt=(S.ui.bt||0)+dt*(window.__SPD||1);if(S.ui.bt<(window.__BOTDELAY!=null?window.__BOTDELAY:.8))return;S.ui.bt=0;
+  knApply(S,knBotMove(S,p),p,env);after()},
+ status:function(S){return 'جولة '+(S.roundsPlayed+1)+(knIsFinal(S)?' (أخيرة)':'')+'/5 · أنت '+S.tot[0]},
+ turnText:function(S,env){if(S.needNext)return 'خلصت الجولة';
+  if(S.turn==0)return S.phase=='draw'?'دورك — اسحب':'دورك';
+  return 'دور روبوت '+(S.turn+1)},
+ winText:function(S,env,w){var mn=Math.min.apply(null,S.tot);
+  return w==0?'أنت كسبت الصكة! 🎉 نقاطك '+S.tot[0]:'كسب روبوت '+(w+1)+' ('+S.tot[w]+') · نقاطك '+S.tot[0]},
+ score:function(S){return 'أنت '+S.tot[0]},
+ tap:function(S,x,y,p,env,ty){if(ty!='down'||p!=0)return null;
+  if(S.needNext){if(inb(x,y,110,300,140,50)){env.snd('tap');return{k:'nextr'}}return null}
+  /* final-round konkan commitment offer */
+  if(knIsFinal(S)&&!S.knDecided[0]&&S.phase=='draw'&&!S.melded[0]){
+   if(inb(x,y,40,300,130,54)){env.snd('tap');return{k:'kncommit'}}
+   if(inb(x,y,190,300,130,54)){env.snd('tap');return{k:'kndecline'}}
+   return null}
+  var i,hx,n=S.hands[0].length,sp=Math.min(30,(350-36)/Math.max(1,n-1));
+  if(S.phase=='draw'){
+   if(inb(x,y,120,150,44,60)){env.snd('tap');return{k:'draw',src:'stock'}}
+   if(inb(x,y,176,150,44,60)){if(!S.disc.length){env.snd('no');return null}
+    if(!S.committed[0]&&!hdCanUseDisc(S,0)){env.snd('no');S.msg='لازم تنزّل بالورقة دي مجموعة جديدة — مش ممكن دلوقتي';return null}
+    env.snd('tap');return{k:'draw',src:'disc'}}
+   return null}
+  /* committed: konkan layout button */
+  if(S.committed[0]&&inb(x,y,6,352,168,32)){
+   var lay=knKonkanLayout(S,0);
+   if(!lay){env.snd('no');S.msg='لسه مش كونكان — كمّل تجميع';return null}
+   env.snd('tap');return{k:'meld',groups:lay,konkan:true}}
+  if(inb(x,y,6,352,80,32)){
+   if(S.committed[0]){env.snd('no');S.msg='ملتزم بالكونكان';return null}
+   if(S.mustDiscOnly){env.snd('no');S.msg='أول لاعب بيرمي بس';return null}
+   if(!S.sel.length){env.snd('no');return null}
+   var groups=hdSplitGroups(S,0,S.sel);
+   if(!groups){env.snd('no');S.msg='المجموعة المختارة مش سليمة';return null}
+   env.snd('tap');return{k:'meld',groups:groups}}
+  if(inb(x,y,94,352,80,32)){
+   if(S.committed[0]){env.snd('no');S.msg='ملتزم بالكونكان';return null}
+   if(!S.msel||!S.sel.length){env.snd('no');S.msg=S.msel?'اختار ورقة من إيدك الأول':'اختار مجموعة من على الطاولة الأول';return null}
+   if(!S.melded[0]){env.snd('no');S.msg='لازم تنزّل أول نزلة (٥١) قبل ما تضيف';return null}
+   if(S.sel.length!=1){env.snd('no');S.msg='ضيف ورقة واحدة في المرة';return null}
+   var md=S.melds[S.msel.o][S.msel.m];
+   if(!hdCanAdd(S,md,S.hands[0][S.sel[0]])){env.snd('no');S.msg='الورقة مش بتناسب المجموعة دي';return null}
+   env.snd('tap');return{k:'add',o:S.msel.o,m:S.msel.m,i:S.sel[0]}}
+  if(inb(x,y,182,352,80,32)){
+   if(!S.msel){env.snd('no');S.msg='اختار مجموعة فيها جوكر';return null}
+   var opts=hdReplOpts(S,0);
+   for(i=0;i<opts.length;i++)if(opts[i].o==S.msel.o&&opts[i].m==S.msel.m){env.snd('tap');return{k:'repl',o:opts[i].o,m:opts[i].m,e:opts[i].e,need:opts[i].need}}
+   env.snd('no');S.msg='مفيش استبدال ممكن هنا';return null}
+  if(inb(x,y,270,352,84,32)){
+   if(S.sel.length!=1){env.snd('no');S.msg='اختار ورقة واحدة ترميها';return null}
+   env.snd('tap');return{k:'disc',i:S.sel[0]}}
+  var hit=hdMeldAt(S,x,y);
+  if(hit){S.msel=hit;env.snd('tap');return null}
+  for(i=n-1;i>=0;i--){hx=5+i*sp;
+   if(x>=hx&&x<hx+36&&y>=388&&y<438){env.snd('tap');
+    var ix=S.sel.indexOf(i);
+    if(ix>=0)S.sel.splice(ix,1);else S.sel.push(i);
+    return null}}
+  return null},
+ draw:function(S,c,env,t){knDraw(S,c,env,t)}});g.soloOnly=true;return g})());
+function knDraw(S,c,env,t){
+ var g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#7c2d12');g.addColorStop(1,'#1c0a06');c.fillStyle=g;c.fillRect(0,0,W,H);
+ S.ui=S.ui||{};
+ var i;
+ var nm=['أنت','روبوت 2','روبوت 3','روبوت 4'];
+ txt(c,'روبوت 3: '+S.hands[2].length,6,10,11,'#fff','left');
+ txt(c,'روبوت 2: '+S.hands[1].length,4,96,10,'#fff','left');
+ txt(c,'روبوت 4: '+S.hands[3].length,356,96,10,'#fff','right');
+ for(i=0;i<Math.min(5,S.hands[2].length);i++)bsBackImg(c,S.ui,1,10+i*10,26,12,17);
+ var rs=hdLayout(S);
+ rs.forEach(function(r){var m=S.melds[r.o][r.m],sel=S.msel&&S.msel.o==r.o&&S.msel.m==r.m;
+  c.fillStyle=sel?'rgba(255,213,90,.35)':'rgba(0,0,0,.25)';rr(c,r.x-2,r.y-2,r.w+4,r.h+4,4);c.fill();
+  var cw=r.o==0?18:(r.o==2?13:9),ch=r.o==0?26:(r.o==2?19:13);
+  m.cards.forEach(function(e,ix){hdRender(S,c,e.cd,r.x+ix*(cw+1),r.y,cw,ch,false)})});
+ /* center: stock + discard */
+ if(S.stock.length){bsBackImg(c,S.ui,0,120,150,44,60);txt(c,''+S.stock.length,142,214,11,'#fff')}
+ else txt(c,'فاضية',142,180,11,'#ff8787');
+ if(S.disc.length)hdRender(S,c,S.disc[S.disc.length-1],176,150,44,60,S.phase=='draw'&&S.turn==0);
+ else{c.strokeStyle='rgba(255,255,255,.3)';rr(c,176,150,44,60,6);c.stroke()}
+ if(S.reshuf)txt(c,'خلط '+S.reshuf+'/3',254,180,10,'#ffe066');
+ if(S.phase=='draw'&&S.turn==0&&S.knDecided[0]!==false&&(S.knDecided[0]||!knIsFinal(S)))txt(c,'اسحب من الكوتشينة أو من المرمي',180,140,11,'#fff');
+ if(S.msg)txt(c,S.msg,180,240,11,'#ffe066');
+ for(i=1;i<4;i++){var hl=S.hands[i].length;if(hl>=1&&hl<=3)txt(c,nm[i]+': '+(hl==1?'ورقة!':hl==2?'ورقتين!':'3 ورق!'),180,110+i*12,10,'#ff8787')}
+ /* buttons */
+ var ph=S.phase=='play'&&S.turn==0&&!S.needNext;
+ if(S.committed[0]){var lay=ph&&knKonkanLayout(S,0);
+  gloss(c,6,352,168,32,10,lay?'#ffd43b':'#8a8f98',lay?'#e8590c':'#5c626a');
+  txt(c,lay?'نزّل الكونكان!':'كونكان…',90,374,13,'#fff')}
+ else{gloss(c,6,352,80,32,10,ph?'#ffd43b':'#8a8f98',ph?'#e8590c':'#5c626a');txt(c,'نزّل',46,374,13,'#fff');
+  gloss(c,94,352,80,32,10,ph?'#69db7c':'#8a8f98',ph?'#2b8a3e':'#5c626a');txt(c,'ضيف',134,374,13,'#fff')}
+ gloss(c,182,352,80,32,10,ph?'#74c0fc':'#8a8f98',ph?'#1971c2':'#5c626a');txt(c,'بدّل',222,374,13,'#fff');
+ gloss(c,270,352,84,32,10,ph?'#ff8787':'#8a8f98',ph?'#c92a2a':'#5c626a');txt(c,'ارمي',312,374,13,'#fff');
+ /* your hand */
+ var n=S.hands[0].length,sp=Math.min(30,(350-36)/Math.max(1,n-1));
+ for(i=0;i<n;i++){var hx=5+i*sp,cd2=S.hands[0][i],sel=S.sel.indexOf(i)>=0,hy=sel?384:400;
+  hdRender(S,c,cd2,hx,hy,40,56,sel)}
+ /* commitment offer (final round, before your first draw) */
+ if(knIsFinal(S)&&!S.knDecided[0]&&S.phase=='draw'&&S.turn==0&&!S.melded[0]){
+  c.fillStyle='rgba(0,0,0,.55)';c.fillRect(0,0,W,H);
+  txt(c,'الجولة الأخيرة!',180,180,20,'#ffe066');
+  txt(c,'تلتزم بالكونكان؟ (متتالية 10+مجموعة 4 أو متتالية 11+مجموعة 3)',180,224,11,'#fff');
+  txt(c,'لو كمّلتها بتكسب الصكة على طول · لو لا بتحسب 100',180,246,11,'rgba(255,255,255,.75)');
+  gloss(c,40,300,130,54,14,'#ffd43b','#e8590c');txt(c,'التزام',105,336,16,'#fff');
+  gloss(c,190,300,130,54,14,'#90a4ae','#546e7a');txt(c,'لعب عادي',255,336,16,'#fff')}
+ /* round-over overlay */
+ if(S.needNext){c.fillStyle='rgba(0,0,0,.6)';c.fillRect(0,0,W,H);
+  txt(c,'خلصت الجولة '+(S.roundsPlayed)+'/5',180,200,22,'#fff');
+  txt(c,S.msg,180,248,12,'#fff');
+  txt(c,'أنت '+S.tot[0]+' · ر2 '+S.tot[1]+' · ر3 '+S.tot[2]+' · ر4 '+S.tot[3],180,272,12,'#ffe066');
+  gloss(c,110,300,140,50,14,'#ffd43b','#e8590c');txt(c,'الجولة الجاية',180,332,16,'#fff')}
+ env.score('أنت '+S.tot[0])}
 /* ===== realtime helpers ===== */
 function rt(d){return{id:d.id,name:d.name,icon:d.icon,col:d.col,btOnly:d.btOnly,create:function(env){var I=d.make(env),flip=env.mode=='bt'&&env.me==1;
  I.draw0=I.draw;I.draw=function(t){var c=env.ctx;c.save();if(flip&&d.flip){c.translate(W,H);c.scale(-1,-1)}__kit=__kitIds[d.id]?1:0;try{I.draw0(t,flip)}finally{__kit=0}c.restore();if(d.hud)d.hud(c,I)};
@@ -3387,6 +5326,241 @@ reg(rt({id:'rps',name:'حجر ورقة مقص',icon:'✌️',col:4,make:function
   for(var k=0;k<3;k++){var sel=lock&&my==k,x0=15+k*110+5,g=c.createLinearGradient(0,300,0,410);if(sel){g.addColorStop(0,'#fff3a8');g.addColorStop(1,'#e0a800')}else{g.addColorStop(0,'#ffffff');g.addColorStop(1,'#bdb2f0')}
    c.save();c.shadowColor=sel?'rgba(255,220,80,.8)':'rgba(0,0,0,.5)';c.shadowBlur=sel?16:8;c.fillStyle=g;rr(c,x0,300,90,110,20);c.fill();c.restore();c.strokeStyle='rgba(255,255,255,.55)';c.lineWidth=2;rr(c,x0,300,90,110,20);c.stroke();txt(c,E[k],x0+45,355,48)}}};
  env.info('اختاروا في نفس الوقت، الاختيار مخفي لحد ما الاتنين يختاروا');env.score('0 : 0');return I}}));
+/* === بوكر (Texas Hold'em, fixed-limit) — 4 players, blinds 5/10, bets 10 preflop/flop and
+   20 turn/river, bet+3 raises cap per round. Rules: pagat.com/poker/variants/texasholdem.html
+   + BARGE rulebook (limit structure). Proper side pots by contribution layers. */
+function pkDeck(R){var dk=[];for(var s=0;s<4;s++)for(var r=2;r<=14;r++)dk.push({r:r,s:s});
+ for(var i=dk.length-1;i>0;i--){var j=(R()*(i+1))|0,t=dk[i];dk[i]=dk[j];dk[j]=t}return dk}
+/* 5-card eval -> comparable array [cat, tb...] */
+function pkEval5(cs){
+ var rs=cs.map(function(c){return c.r}).sort(function(a,b){return b-a}),ss=cs.map(function(c){return c.s});
+ var flush=ss.every(function(s){return s==ss[0]});
+ var cnt={},uniq=[];rs.forEach(function(r){if(!cnt[r]){cnt[r]=0;uniq.push(r)}cnt[r]++});
+ uniq.sort(function(a,b){return b-a});
+ var strHi=0;
+ if(uniq.length==5){if(uniq[0]-uniq[4]==4)strHi=uniq[0];else if(uniq[0]==14&&uniq[1]==5)strHi=5}
+ var groups=uniq.map(function(r){return{r:r,n:cnt[r]}}).sort(function(a,b){return b.n-a.n||b.r-a.r});
+ if(strHi&&flush)return[8,strHi];
+ if(groups[0].n==4)return[7,groups[0].r,groups[1].r];
+ if(groups[0].n==3&&groups[1].n==2)return[6,groups[0].r,groups[1].r];
+ if(flush)return[5].concat(rs);
+ if(strHi)return[4,strHi];
+ if(groups[0].n==3)return[3,groups[0].r,groups[1].r,groups[2].r];
+ if(groups[0].n==2&&groups[1].n==2)return[2,groups[0].r,groups[1].r,groups[2].r];
+ if(groups[0].n==2)return[1,groups[0].r,groups[1].r,groups[2].r,groups[3].r];
+ return[0].concat(rs)}
+function pkCmp(a,b){for(var i=0;i<Math.max(a.length,b.length);i++){var d=(a[i]||0)-(b[i]||0);if(d)return d}return 0}
+function pkEval7(hole,board){
+ var all=hole.concat(board),best=null,n=all.length;
+ for(var a=0;a<n-4;a++)for(var b=a+1;b<n-3;b++)for(var c=b+1;c<n-2;c++)for(var d=c+1;d<n-1;d++)for(var e=d+1;e<n;e++){
+  var v=pkEval5([all[a],all[b],all[c],all[d],all[e]]);
+  if(!best||pkCmp(v,best)>0)best=v}
+ return best}
+var PKCAT=['كرت عالي','زوج','زوجين','تلاتة','ستريت','فلش','فول هاوس','أربعة','ستريت فلش'];
+function pkHandName(v){return PKCAT[v[0]]||''}
+function pkNewHand(S,env){
+ var R=env.rnd;S.deck=pkDeck(R);
+ S.holes=[[],[],[],[]];
+ for(var i=0;i<8;i++)S.holes[(S.dealer+1+(i%4))%4].push(S.deck.pop());
+ S.board=[];S.pot=0;S.bets=[0,0,0,0];S.totalIn=[0,0,0,0];
+ S.folded=[false,false,false,false];S.allin=[false,false,false,false];
+ for(i=0;i<4;i++)if(S.stacks[i]<=0)S.folded[i]=true;
+ S.phase='bet';S.round=0;S.msg='';S.needNext=false;S.showdown=false;
+ var sb=(S.dealer+1)%4,bb=(S.dealer+2)%4;
+ /* skip busted seats for blinds: find next non-busted */
+ function alive(p){return!S.folded[p]}
+ var g=0;while(!alive(sb)&&g++<8)sb=(sb+1)%4;g=0;while(!alive(bb)&&g++<8)bb=(bb+1)%4;
+ pkPut(S,sb,5);pkPut(S,bb,10);
+ S.curBet=10;S.raises=1; /* BB counts as the first bet */
+ S.betSize=10;
+ S.toAct=[];var p=(bb+1)%4;
+ for(i=0;i<4;i++){if(alive(p))S.toAct.push(p);p=(p+1)%4}
+ S.turn=S.toAct[0];S.handNum++}
+function pkPut(S,p,amt){ /* move chips from stack to round bet; may go all-in */
+ var put=Math.min(amt,S.stacks[p]);
+ S.stacks[p]-=put;S.bets[p]+=put;S.totalIn[p]+=put;S.pot+=put;
+ if(S.stacks[p]<=0)S.allin[p]=true}
+function pkActive(S){var a=[];for(var p=0;p<4;p++)if(!S.folded[p])a.push(p);return a}
+function pkAliveNotAllin(S){var a=[];for(var p=0;p<4;p++)if(!S.folded[p]&&!S.allin[p])a.push(p);return a}
+function pkNext(S,env){ /* advance after an action */
+ var act=pkActive(S);
+ if(act.length==1){pkWinFold(S,env,act[0]);return}
+ if(S.toAct.length==0)pkNextStreet(S,env);
+ else S.turn=S.toAct[0]}
+function pkNextStreet(S,env){
+ if(pkAliveNotAllin(S).length<=1&&pkActive(S).length>=2){ /* no more betting possible: deal out */
+  while(S.board.length<5){S.board.push(S.deck.pop())}
+  pkShowdown(S,env);return}
+ if(S.round>=3){pkShowdown(S,env);return}
+ S.round++;
+ var n=S.round==1?3:1;
+ for(var i=0;i<n;i++)S.board.push(S.deck.pop());
+ S.bets=[0,0,0,0];S.curBet=0;S.raises=0;S.betSize=S.round>=2?20:10;
+ S.toAct=[];var p=(S.dealer+1)%4;
+ for(i=0;i<4;i++){if(!S.folded[p]&&!S.allin[p])S.toAct.push(p);p=(p+1)%4}
+ if(!S.toAct.length){pkNextStreet(S,env);return}
+ S.turn=S.toAct[0]}
+function pkWinFold(S,env,w){
+ var t=S.pot;S.stacks[w]+=t;
+ S.msg=(w==0?'أنت':'روبوت '+(w+1))+' كسب '+t+' — الكل فولد';
+ pkEndHand(S,env)}
+function pkShowdown(S,env){
+ var act=pkActive(S),vals={};
+ act.forEach(function(p){vals[p]=pkEval7(S.holes[p],S.board)});
+ /* side pots by contribution layers */
+ var contrib=pkActiveAll(S),layers=[];
+ for(var p=0;p<4;p++)if(S.totalIn[p]>0)layers.push(S.totalIn[p]);
+ layers=layers.filter(function(v,i){return layers.indexOf(v)==i}).sort(function(a,b){return a-b});
+ var prev=0,results=[];
+ layers.forEach(function(L){
+  var inLayer=[];for(var q=0;q<4;q++)if(S.totalIn[q]>=L)inLayer.push(q);
+  var potL=(L-prev)*inLayer.length;prev=L;
+  var elig=inLayer.filter(function(q){return!S.folded[q]});
+  if(!elig.length)return;
+  var best=null;
+  elig.forEach(function(q){if(!best||pkCmp(vals[q],best)>0)best=vals[q]});
+  var winners=elig.filter(function(q){return pkCmp(vals[q],best)==0});
+  var share=Math.floor(potL/winners.length),rem=potL-share*winners.length;
+  winners.forEach(function(q){S.stacks[q]+=share;results.push(q)});
+  if(rem)S.stacks[winners[0]]+=rem});
+ var w0=results.length?results[0]:act[0];
+ S.showdown=true;
+ var names=act.map(function(q){return(q==0?'أنت':'ر'+(q+1))+': '+pkHandName(vals[q])}).join(' · ');
+ var mainW=eligWinners(S,act,vals);
+ S.msg='شو داون — '+names+' · '+(mainW.indexOf(0)>=0?'أنت كسبت!':'كسب '+(mainW.length>1?'تعادل':'روبوت '+(mainW[0]+1)));
+ pkEndHand(S,env)}
+function pkActiveAll(S){var a=[];for(var p=0;p<4;p++)if(S.totalIn[p]>0)a.push(p);return a}
+function eligWinners(S,act,vals){var best=null;
+ act.forEach(function(q){if(!best||pkCmp(vals[q],best)>0)best=vals[q]});
+ return act.filter(function(q){return pkCmp(vals[q],best)==0})}
+function pkEndHand(S,env){
+ for(var p=0;p<4;p++)if(S.stacks[p]<=0)S.folded[p]=true;
+ var alive=0,winner=-1;
+ for(p=0;p<4;p++)if(S.stacks[p]>0){alive++;winner=p}
+ if(alive<=1||S.stacks[0]<=0||S.handNum>=20){
+  if(alive>1){var mx=-1;for(p=0;p<4;p++)if(S.stacks[p]>mx){mx=S.stacks[p];winner=p}}
+  S.win=winner;S.msg+=(S.win==0?' · أنت كسبت الماتش! 🎉':' · روبوت '+(S.win+1)+' كسب الماتش');
+  return}
+ S.dealer=(S.dealer+1)%4;
+ S.needNext=true;S.turn=0}
+function pkApply(S,m,p,env){
+ if(m.k=='nextr'){if(S.win>=0)return;pkNewHand(S,env);return}
+ if(S.phase!='bet'||S.toAct[0]!=p)return;
+ var nm=p==0?'أنت':'روبوت '+(p+1);
+ if(m.k=='fold'){S.folded[p]=true;S.msg=nm+' فولد'}
+ else if(m.k=='call'){
+  var need=S.curBet-S.bets[p];
+  if(need<=0){S.msg=nm+' تشيك'}
+  else{pkPut(S,p,need);S.msg=nm+' كول '+(S.allin[p]?'(أول إن) ':'')+S.bets[p]}}
+ else if(m.k=='raise'){
+  var to=S.curBet+S.betSize;
+  pkPut(S,p,to-S.bets[p]);
+  if(S.bets[p]>S.curBet){S.curBet=S.bets[p];S.raises++}
+  S.msg=nm+(S.curBet==S.betSize||S.curBet==10&&S.round==0?' بيت ':' ريز لـ')+S.curBet+(S.allin[p]?' (أول إن)':'');
+  S.toAct=[];var q=(p+1)%4;
+  for(var i=0;i<4;i++){if(!S.folded[q]&&!S.allin[q])S.toAct.push(q);q=(q+1)%4}
+  pkNext(S,env);return}
+ var ix=S.toAct.indexOf(p);if(ix>=0)S.toAct.splice(ix,1);
+ pkNext(S,env)}
+function pkLegal(S,p){
+ var need=S.curBet-S.bets[p];
+ return{need:need,canCheck:need<=0,canRaise:S.raises<3&&S.stacks[p]>need}}
+function pkStrength(S,p){ /* 0..1 rough */
+ var h=S.holes[p],b=S.board;
+ if(!b.length){
+  var r1=Math.max(h[0].r,h[1].r),r2=Math.min(h[0].r,h[1].r),pair=h[0].r==h[1].r,su=h[0].s==h[1].s;
+  if(pair)return .55+r1/14*.45;
+  var sc=(r1+r2)/28*.5+(su?.1:0)+(r1==14?.15:0)+(r1-r2<=2?.08:0);
+  return sc}
+ var v=pkEval7(h,b),cat=v[0];
+ if(b.length<5){ /* draws add equity */
+  var suits={},mxS=0;b.concat(h).forEach(function(cd){suits[cd.s]=(suits[cd.s]||0)+1;if(suits[cd.s]>mxS)mxS=suits[cd.s]});
+  if(mxS==4)cat=Math.max(cat,1.6)}
+ return Math.min(1,cat/6+v[1]/14/6)}
+function pkBotMove(S,p){
+ var L=pkLegal(S,p),st=pkStrength(S,p),r=Math.random;
+ if(L.need>0){ /* facing a bet */
+  if(st>=.62&&L.canRaise)return{k:'raise'};
+  if(st>=.34||L.need<=0)return{k:'call'};
+  if(S.pot>=L.need*6&&st>=.22)return{k:'call'};
+  return{k:'fold'}}
+ if(st>=.62&&L.canRaise)return{k:'raise'};
+ if(st>=.5&&L.canRaise&&r()<.4)return{k:'raise'};
+ return{k:'call'}}
+reg((function(){var g=turnGame({id:'pkr',name:'بوكر',icon:'♠',col:0,
+ isBot:function(S,env,p){return p>=S.H},noWrapBot:true,
+ init:function(env){var S={N:4,H:1,turn:0,win:-1,dealer:0,handNum:0,stacks:[1000,1000,1000,1000],
+  holes:[[],[],[],[]],board:[],deck:[],pot:0,bets:[0,0,0,0],totalIn:[0,0,0,0],
+  folded:[false,false,false,false],allin:[false,false,false,false],phase:'bet',round:0,curBet:0,raises:0,
+  betSize:10,toAct:[],needNext:false,showdown:false,msg:'',ui:{}};
+  S.dealer=(env.rnd()*4)|0;pkNewHand(S,env);return S},
+ moves:function(S){if(S.win>=0)return[];
+  if(S.needNext)return[{k:'nextr'}];
+  if(S.phase!='bet')return[];
+  var p=S.turn,L=pkLegal(S,p),ms=[{k:'fold'},{k:'call'}];
+  if(L.canRaise)ms.push({k:'raise'});return ms},
+ apply:function(S,m,p,env){pkApply(S,m,p,env)},
+ tick:function(S,env,dt,after){var p=S.turn;if(S.win>=0||p<S.H||S.needNext)return;
+  S.ui.bt=(S.ui.bt||0)+dt*(window.__SPD||1);if(S.ui.bt<(window.__BOTDELAY!=null?window.__BOTDELAY:.8))return;S.ui.bt=0;
+  pkApply(S,pkBotMove(S,p),p,env);after()},
+ status:function(S){return 'يد '+S.handNum+'/20 · البوت '+S.pot},
+ turnText:function(S,env){if(S.needNext)return 'خلصت اليد';
+  return S.turn==0?'دورك':'دور روبوت '+(S.turn+1)},
+ winText:function(S,env,w){return w==0?'أنت كسبت الماتش! 🎉 رصيدك '+S.stacks[0]:'كسب روبوت '+(w+1)+' ('+S.stacks[w]+') · رصيدك '+S.stacks[0]},
+ score:function(S){return 'رصيدك '+S.stacks[0]},
+ tap:function(S,x,y,p,env,ty){if(ty!='down'||p!=0)return null;
+  if(S.needNext){if(inb(x,y,110,300,140,50)){env.snd('tap');return{k:'nextr'}}return null}
+  if(inb(x,y,10,452,106,38)){env.snd('tap');return{k:'fold'}}
+  if(inb(x,y,127,452,106,38)){env.snd('tap');return{k:'call'}}
+  if(inb(x,y,244,452,106,38)){var L=pkLegal(S,0);
+   if(!L.canRaise){env.snd('no');return null}
+   env.snd('tap');return{k:'raise'}}
+  return null},
+ draw:function(S,c,env,t){pkDraw(S,c,env,t)}});g.soloOnly=true;return g})());
+function pkDraw(S,c,env,t){
+ var g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0b5d3b');g.addColorStop(1,'#052e1c');c.fillStyle=g;c.fillRect(0,0,W,H);
+ S.ui=S.ui||{};
+ c.fillStyle='rgba(0,0,0,.3)';c.beginPath();c.ellipse(180,210,150,110,0,0,7);c.fill();
+ var i;
+ /* seats: 1 left, 2 top, 3 right */
+ var seatPos={1:[10,120],2:[140,30],3:[290,120]};
+ var nm=['أنت','روبوت 2','روبوت 3','روبوت 4'];
+ for(i=1;i<4;i++){var sp=seatPos[i],sx=sp[0],sy=sp[1];
+  var folded=S.folded[i];
+  txt(c,nm[i]+(S.stacks[i]<=0?' (خارج)':': '+S.stacks[i]),i==3?60+sx-10:sx+30,sy-4,10,folded?'rgba(255,255,255,.4)':'#fff','center');
+  for(var j=0;j<2;j++){var cx=sx+j*30;
+   if(S.showdown&&!folded)bsCard(c,S.holes[i][j],cx,sy+6,28,40,false);
+   else bsBackImg(c,S.ui,folded?0:1,cx,sy+6,28,40)}
+  if(folded)txt(c,'فولد',sx+28,sy+26,10,'#ff8787');
+  if(S.dealer==i){c.fillStyle='#ffd43b';c.beginPath();c.arc(sx+66,sy+12,8,0,7);c.fill();txt(c,'D',sx+66,sy+16,9,'#000')}
+  if(S.bets[i]>0)txt(c,''+S.bets[i],sx+30,sy+56,11,'#ffe066');
+  if(S.turn==i&&S.phase=='bet'&&!S.needNext){c.strokeStyle='#ffd43b';c.lineWidth=2;rr(c,sx-4,sy-16,68,72,8);c.stroke()}}
+ /* board + pot */
+ txt(c,'البوت: '+S.pot,180,168,14,'#ffe066');
+ var bn=S.board.length,bx=180-(bn*46-6)/2;
+ for(i=0;i<bn;i++)bsCard(c,S.board[i],bx+i*46,186,42,58,false);
+ for(i=bn;i<5;i++){c.strokeStyle='rgba(255,255,255,.18)';rr(c,bx+i*46,186,42,58,6);c.stroke()}
+ /* your seat */
+ txt(c,'أنت: '+S.stacks[0],180,338,12,'#fff');
+ if(S.dealer==0){c.fillStyle='#ffd43b';c.beginPath();c.arc(232,352,8,0,7);c.fill();txt(c,'D',232,356,9,'#000')}
+ for(i=0;i<2;i++)bsCard(c,S.holes[0][i],145+i*55,352,50,70,S.turn==0&&S.phase=='bet');
+ if(S.bets[0]>0)txt(c,'رهانك: '+S.bets[0],180,432,11,'#ffe066');
+ if(S.folded[0])txt(c,'فولد',180,432,12,'#ff8787');
+ if(S.msg)txt(c,S.msg,180,146,10,'#fff');
+ /* buttons */
+ if(S.phase=='bet'&&S.turn==0&&!S.needNext){var L=pkLegal(S,0);
+  gloss(c,10,452,106,38,10,'#ff8787','#c92a2a');txt(c,'فولد',63,477,14,'#fff');
+  gloss(c,127,452,106,38,10,'#69db7c','#2b8a3e');txt(c,L.need>0?'كول '+Math.min(L.need,S.stacks[0]):'تشيك',180,477,13,'#fff');
+  gloss(c,244,452,106,38,10,L.canRaise?'#ffd43b':'#8a8f98',L.canRaise?'#e8590c':'#5c626a');
+  txt(c,'ريز +'+(S.curBet+S.betSize),297,477,13,'#fff')}
+ /* hand-over overlay */
+ if(S.needNext){c.fillStyle='rgba(0,0,0,.62)';c.fillRect(0,0,W,H);
+  c.fillStyle='#16324a';rr(c,30,158,300,204,14);c.fill();c.strokeStyle='rgba(255,255,255,.25)';rr(c,30,158,300,204,14);c.stroke();
+  txt(c,'خلصت اليد '+S.handNum+'/20',180,206,20,'#fff');
+  txt(c,S.msg,180,246,11,'#fff');
+  txt(c,'أنت '+S.stacks[0]+' · ر2 '+S.stacks[1]+' · ر3 '+S.stacks[2]+' · ر4 '+S.stacks[3],180,278,12,'#ffe066');
+  gloss(c,110,300,140,50,14,'#ffd43b','#e8590c');txt(c,'اليد الجاية',180,332,16,'#fff')}
+ env.score('رصيدك '+S.stacks[0])}
 /* ===== Hex ===== */
 (function(){var N=9;function nb(i){var r=(i/N)|0,c=i%N,o=[];[[0,-1],[0,1],[-1,0],[1,0],[-1,1],[1,-1]].forEach(function(d){var a=r+d[0],b=c+d[1];if(a>=0&&a<N&&b>=0&&b<N)o.push(a*N+b)});return o}
  function cx(i){return 44+(i%N)*24+((i/N)|0)*12}function cy(i){return 110+((i/N)|0)*24}
