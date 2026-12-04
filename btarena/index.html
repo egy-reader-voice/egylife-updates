@@ -137,7 +137,7 @@ function doJoin(){if(!hasBT()){dlg('البلوتوث',"التطبيق بيشتغ
 function listDevs(){var l=$('dl');l.innerHTML='';Net.devs.forEach(function(d){var e=document.createElement('div');e.className='dv';e.textContent=d[1]+(d[2]?' ✓':'');e.onclick=function(){Net.pick=false;BT.connect(d[0]);dlg('بتوصّل…','بيتصل بـ '+d[1],[['إلغاء',function(){BT.close();closeDlg()},'alt']])};l.appendChild(e)});dlg('اختار موبايل صاحبك','✓ = مقترن قبل كده. لو مش ظاهر اقترن بيه من إعدادات البلوتوث وارجع. في أندرويد 11 وأقدم لازم الموقع (GPS) يبقى شغّال عشان البحث يشتغل.',[['إلغاء',function(){BT.close();closeDlg()},'alt'],['بحث تاني',function(){BT.scan()}]],1);}
 function doDisc(){if(window.BT)BT.close();Net.linked=false;drawMenu()}
 /* menu */
-var SECS=[['ألعاب لوحية','#ff8a5c',['connect4','gomoku','checkers','chess','reversi','mancala','morris','hex','backgammon','utt','bkt','atarigo','pentago','quoridor','konane','loa']],['حظ وسباق','#b197fc',['xo','ludo','snakes','dominoes','rps','memory','simon','nim','fox','uno','basra','chr','bmb']],['حرب وأكشن','#25c9c0',['battleship','dots','artillery','pong','hockey','tug','react','math','snake','twd','fsb','tnk','hsc','box','ping']],['سباق وبطولة','#ffa94d',['fly','dodge','catch','brick','balloon','bil','coi','twr','traf','fish','btk','jmp','sqs','dsm','tank','srf','bgd','rwl','spk','hdl','gsn','twb','mgn','brt','zgk','vol','ttr','mol','sim','sli','str','cnt','prc','rop','bal','ln3','rhy','ord','sqz','stk','srt','dir','odd','big','mth','mdt','ink','lnr','nxt','shm','pty','stp','cls','srn','mzr','prv','cnb','lgt','pat','frz','slp','mkt','fnd','shd','gmp','lmp','cld','ptn','bln','stc','cin','clr','bsk','ffl','rkd','lan','fcl','ice','clk','gls','dic','bks','bdg','mnt','pzz','rbw','spt','pie','pac','mrg','rope','bwl','snk','zum','glf','pin','duk','btf','knf','tmb','cns','rng','typ','squid','chkn','heli','jetp','keep','camel','moto','jetski','bump','ski','sled','boat','estg','egg','wbal','thumb','kora','taht','hogl','till','elst']],['حسابات','#51cf66',['mtbe','mtbt','mtbh','cupf','cupm','mns','inv','bask','grv','rkl','txi','slg','arc','drt','pnl','qiz','flg','brn']]];
+var SECS=[['ألعاب لوحية','#ff8a5c',['connect4','gomoku','checkers','chess','reversi','mancala','morris','hex','backgammon','utt','bkt','atarigo','pentago','quoridor','konane','loa']],['حظ وسباق','#b197fc',['xo','ludo','snakes','dominoes','rps','memory','simon','nim','fox','uno','basra','fulus','chr','bmb']],['حرب وأكشن','#25c9c0',['battleship','dots','artillery','pong','hockey','tug','react','math','snake','twd','fsb','tnk','hsc','box','ping']],['سباق وبطولة','#ffa94d',['fly','dodge','catch','brick','balloon','bil','coi','twr','traf','fish','btk','jmp','sqs','dsm','tank','srf','bgd','rwl','spk','hdl','gsn','twb','mgn','brt','zgk','vol','ttr','mol','sim','sli','str','cnt','prc','rop','bal','ln3','rhy','ord','sqz','stk','srt','dir','odd','big','mth','mdt','ink','lnr','nxt','shm','pty','stp','cls','srn','mzr','prv','cnb','lgt','pat','frz','slp','mkt','fnd','shd','gmp','lmp','cld','ptn','bln','stc','cin','clr','bsk','ffl','rkd','lan','fcl','ice','clk','gls','dic','bks','bdg','mnt','pzz','rbw','spt','pie','pac','mrg','rope','bwl','snk','zum','glf','pin','duk','btf','knf','tmb','cns','rng','typ','squid','chkn','heli','jetp','keep','camel','moto','jetski','bump','ski','sled','boat','estg','egg','wbal','thumb','kora','taht','hogl','till','elst']],['حسابات','#51cf66',['mtbe','mtbt','mtbh','cupf','cupm','mns','inv','bask','grv','rkl','txi','slg','arc','drt','pnl','qiz','flg','brn']]];
 function favs(){try{return JSON.parse(localStorage.getItem('btfav')||'[]')}catch(e){return[]}}
 function setFavs(a){try{localStorage.setItem('btfav',JSON.stringify(a))}catch(e){}}
 function isFav(id){return favs().indexOf(id)>=0}
@@ -2990,7 +2990,7 @@ reg(raceGame({id:'hogl',name:'الحجلة',icon:'🟦',col:9,hint:'الحجلة
  function stoneFor(r){return 1+Math.floor(hs2(seed+2,r)*8)}
  S.stone=stoneFor(0);
  return{ptr:function(x,y,ty){if(ty!='down')return;
-  var col=x<180?0:1,row=Math.floor((y-120)/90);if(row<0||row>4)return;
+  var col=x<180?0:1,row=Math.floor((y-88)/74);if(row<0||row>4)return;
   var num=row==4?9:(row*2+col+1);if(num>8)return;
   var want=S.step;
   while(want==S.stone)want++;
@@ -3006,12 +3006,12 @@ reg(raceGame({id:'hogl',name:'الحجلة',icon:'🟦',col:9,hint:'الحجلة
   c.strokeStyle='rgba(255,255,255,.25)';c.lineWidth=1;for(var i=0;i<12;i++){c.beginPath();c.moveTo(0,i*52);c.lineTo(W,i*52);c.stroke()}
   var want=S.step;while(want==S.stone)want++;
   for(var n=1;n<=9;n++){var r=n==9?4:Math.floor((n-1)/2),col=n==9?0:(n-1)%2,w=n==9?260:130;
-   var x=n==9?50:50+col*140,y=120+r*90;
+   var x=n==9?50:50+col*140,y=88+r*74;
    var isNext=n==want,isStone=n==S.stone;
    c.fillStyle=isStone?'#495057':isNext?(S.flash>0?'#69db7c':'#51cf66'):'#f8f9fa';
-   rr(c,x,y,w,80,8);c.fill();c.strokeStyle=isNext?'#2b8a3e':'#495057';c.lineWidth=isNext?4:2.5;rr(c,x,y,w,80,8);c.stroke();
-   txt(c,''+n,x+w/2,y+40,30,isStone?'#fff':isNext?'#fff':'#495057');
-   if(isStone){c.fillStyle='#868e96';c.beginPath();c.arc(x+w-24,y+20,10,0,7);c.fill();c.strokeStyle='#495057';c.lineWidth=2;c.stroke()}}
+   rr(c,x,y,w,64,8);c.fill();c.strokeStyle=isNext?'#2b8a3e':'#495057';c.lineWidth=isNext?4:2.5;rr(c,x,y,w,64,8);c.stroke();
+   txt(c,''+n,x+w/2,y+32,26,isStone?'#fff':isNext?'#fff':'#495057');
+   if(isStone){c.fillStyle='#868e96';c.beginPath();c.arc(x+w-20,y+16,9,0,7);c.fill();c.strokeStyle='#495057';c.lineWidth=2;c.stroke()}}
   txt(c,'الحجر على: '+S.stone,10,30,14,'#fff','left');
   txt(c,'دورات: '+S.rounds,10,52,13,'#ffe066','left');txt(c,'غلطات: '+S.fouls+'/3',10,74,13,S.fouls?'#ff8787':'#fff','left');
   hud(c,S.rounds*20+S.step,peer,dn)}}}}));
@@ -3035,7 +3035,7 @@ reg(raceGame({id:'till',name:'التيلة',icon:'🔮',col:1,hint:'التيلة
     m.x+=m.vx*dt;m.y+=m.vy*dt;m.vx*=Math.pow(.25,dt);m.vy*=Math.pow(.25,dt);
     if(!m.out&&Math.hypot(m.x-CX,m.y-CY)>R){m.out=true;S.got++;env.snd('pop')}}
    if(S.sx<20){S.sx=20;S.vx=Math.abs(S.vx)*.6}if(S.sx>340){S.sx=340;S.vx=-Math.abs(S.vx)*.6}
-   if(S.sy<20){S.sy=20;S.vy=Math.abs(S.vy)*.6}if(S.sy>540){S.sy=540;S.vy=-Math.abs(S.vy)*.6}
+   if(S.sy<20){S.sy=20;S.vy=Math.abs(S.vy)*.6}if(S.sy>478){S.sy=478;S.vy=-Math.abs(S.vy)*.6}
    if(Math.hypot(S.vx,S.vy)<8){S.mv=false;S.rest=0;
     if(Math.hypot(S.sx-CX,S.sy-CY)<R){S.sx=CX;S.sy=CY+150}
     if(S.shots<=0)S.dead=true}}},
@@ -3097,6 +3097,93 @@ reg(raceGame({id:'elst',name:'نط المطاط',icon:'🤸',col:2,hint:'الب�
   c.strokeStyle='#c92a2a';c.lineWidth=3;c.setLineDash([6,8]);c.beginPath();c.moveTo(0,430);c.lineTo(W,430);c.stroke();c.setLineDash([]);
   for(i=0;i<3;i++){c.fillStyle=i<S.trips?'#e03131':'rgba(255,255,255,.5)';c.beginPath();c.arc(20+i*24,26,8,0,7);c.fill()}
   txt(c,'نطات: '+S.jumps,10,52,14,'#c2255c','left');hud(c,S.jumps,peer,dn)}}}}));
+/* ===== الفلوس: Egyptian money game (per dotmsr.com article + his description) =====
+   Deck 52 split face-down: each gets 20 plain + 2J+2Q+2K. Alternate throws on the floor pile
+   without looking. Matching rank with the card below takes the whole pile and you throw again.
+   الكومي (7♦) sweeps everything always. Empty at your turn: buy back in with a picture card
+   (ولد=15، بنت=10، شايب=10 cards) taken from the pile (or the opponent if pile empty).
+   No cards and no pictures at your turn = you lose. */
+var FL_PRICE={J:15,Q:10,K:10};
+function flDeal(env){var plain=[],pics={J:[],Q:[],K:[]};
+ for(var s=0;s<4;s++)for(var r=1;r<=13;r++){var cd={r:r,s:s};if(r==11)pics.J.push(cd);else if(r==12)pics.Q.push(cd);else if(r==13)pics.K.push(cd);else plain.push(cd)}
+ var R=env.rnd;function sh(a){for(var i=a.length-1;i>0;i--){var j=(R()*(i+1))|0;var t=a[i];a[i]=a[j];a[j]=t}}
+ sh(plain);['J','Q','K'].forEach(function(k){sh(pics[k])});
+ var h0=plain.slice(0,20).concat(pics.J.slice(0,2),pics.Q.slice(0,2),pics.K.slice(0,2));
+ var h1=plain.slice(20).concat(pics.J.slice(2),pics.Q.slice(2),pics.K.slice(2));
+ sh(h0);sh(h1);return[h0,h1]}
+function flCount(S,p){var n={J:0,Q:0,K:0};S.hands[p].forEach(function(c){if(c.r==11)n.J++;else if(c.r==12)n.Q++;else if(c.r==13)n.K++});return n}
+function flThrow(S,p,env){var card=S.hands[p].shift();S.pile.push(card);S.last={p:p,r:card.r};
+ var prev=S.pile.length>1?S.pile[S.pile.length-2]:null;
+ var komi=card.r==7&&card.s==3;
+ if(komi||(prev&&prev.r==card.r)){
+  S.hands[p]=S.hands[p].concat(S.pile);S.pile=[];
+  S.msg=komi?'الكومي كنس الكل!':'تشابه! '+bsNameFl(S,env,p)+' أخد الفلوس ('+S.hands[p].length+' ورقة)';env.snd('win')}
+ else{S.msg='';S.turn=(S.turn+1)%2}
+ S.phase='play'}
+function flMustBuy(S,p){return S.hands[p].length==0}
+function flCanBuy(S,p){var n=flCount(S,p);return n.J>0||n.Q>0||n.K>0}
+function flBuy(S,p,pic,env){var r=pic=='J'?11:pic=='Q'?12:13;
+ var ix=S.hands[p].findIndex(function(c){return c.r==r});if(ix<0)return;
+ S.hands[p].splice(ix,1);S.spent[p].push(pic);
+ var price=FL_PRICE[pic],taken=[];
+ for(var i=0;i<price&&S.pile.length;i++)taken.push(S.pile.pop());
+ while(taken.length<price&&S.hands[1-p].length)taken.push(S.hands[1-p].pop());
+ S.hands[p]=S.hands[p].concat(taken);
+ S.msg=bsNameFl(S,env,p)+' اشترى '+taken.length+' ورقة بـ'+(pic=='J'?'ولد':pic=='Q'?'بنت':'شايب');env.snd('pop')}
+function bsNameFl(S,env,p){if(env.mode=='bt')return p==env.me?'أنت':'صاحبك';return p==0?'أنت':'الروبوت'}
+function flCheckEnd(S,env){for(var p=0;p<2;p++){if(S.turn==p&&flMustBuy(S,p)&&!flCanBuy(S,p)){S.win=1-p;return true}}return false}
+reg(turnGame({id:'fulus',name:'الفلوس',icon:'💰',col:0,multi:true,
+ isBot:function(S,env,p){return p>=S.H},
+ tick:function(S,env,dt,after){if(S.win>=0)return;
+  if(S.turn<S.H){S.ui.bt=0;return}
+  S.ui.bt=(S.ui.bt||0)+dt*(window.__SPD||1);if(S.ui.bt<(window.__BOTDELAY!=null?window.__BOTDELAY:.6))return;S.ui.bt=0;
+  var p=S.turn;
+  if(flMustBuy(S,p)){if(flCanBuy(S,p)){var n=flCount(S,p);var pic=n.Q>0?'Q':n.K>0?'K':'J';flBuy(S,p,pic,env)}
+   if(flCheckEnd(S,env)){after();return}
+   if(flMustBuy(S,p)){S.win=1-p;after();return}}
+  flThrow(S,p,env);flCheckEnd(S,env);after()},
+ init:function(env){var hh=flDeal(env);
+  return{N:2,H:env.mode=='bt'?2:(env.solo?1:2),turn:0,win:-1,hands:hh,pile:[],spent:[[],[]],msg:'',phase:'play',ui:{}}},
+ tap:function(S,x,y,p,env,ty){if(ty!='down')return null;
+  var me=env.mode=='bt'?env.me:(env.solo?0:S.turn);if(S.turn!=me)return null;
+  if(flMustBuy(S,me)){var n=flCount(S,me);
+   if(inb(x,y,30,342,88,56)&&n.J>0)return{k:'buy',pic:'J'};
+   if(inb(x,y,136,342,88,56)&&n.Q>0)return{k:'buy',pic:'Q'};
+   if(inb(x,y,242,342,88,56)&&n.K>0)return{k:'buy',pic:'K'};
+   return null}
+  if(inb(x,y,20,410,140,56))return{k:'throw'};
+  return null},
+ apply:function(S,m,p,env){if(m.k=='throw'){flThrow(S,p,env);flCheckEnd(S,env)}
+  else if(m.k=='buy'){flBuy(S,p,m.pic,env);flCheckEnd(S,env)}
+  else if(m.k=='lose'){S.win=1-p}},
+ moves:function(S){var p=S.turn,ms=[];
+  if(flMustBuy(S,p)){var n=flCount(S,p);['J','Q','K'].forEach(function(k){if(n[k]>0)ms.push({k:'buy',pic:k})});return ms.length?ms:[{k:'lose'}]}
+  return[{k:'throw'}]},
+ status:function(S){return 'الأرض: '+S.pile.length},
+ turnText:function(S,env){return env.mode=='bt'&&S.turn==env.me?'دورك':'دور '+bsNameFl(S,env,S.turn)},
+ winText:function(S,env,w){return (env.mode=='bt'?w==env.me:w==0)?'كسبت كل الفلوس! 🎉':bsNameFl(S,env,w)+' كسب كل الفلوس'},
+ draw:function(S,c,env,t){var ui=S.ui;
+  var g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#1b5e20');g.addColorStop(1,'#06230b');c.fillStyle=g;c.fillRect(0,0,W,H);
+  c.fillStyle='rgba(0,0,0,.3)';c.beginPath();c.ellipse(180,290,150,130,0,0,7);c.fill();
+  var me=env.mode=='bt'?env.me:0,op=1-me;
+  txt(c,bsNameFl(S,env,op)+': '+S.hands[op].length+' ورقة',180,96,15,'#fff');
+  var nop=Math.min(6,S.hands[op].length);for(var i=0;i<nop;i++){c.fillStyle='#2f9e44';rr(c,120+i*24,110,20,30,4);c.fill();c.strokeStyle='rgba(255,255,255,.3)';c.lineWidth=1;c.stroke()}
+  txt(c,'الفلوس على الأرض: '+S.pile.length,180,180,16,'#ffe066');
+  var nv=Math.min(3,S.pile.length);
+  for(i=0;i<nv;i++){var cd=S.pile[S.pile.length-nv+i];bsCard(c,cd,130+i*50,196,52,74,false)}
+  if(S.pile.length>3)txt(c,'+'+(S.pile.length-3),300,232,13,'#fff','left');
+  if(S.msg)txt(c,S.msg,180,300,13,'#ffe066');
+  var n=flCount(S,me);
+  txt(c,'صورك (فلوسك):',180,330,12,'#a5d6a7');
+  var bx=[30,136,242],nm=['ولد','بنت','شايب'],ky=['J','Q','K'];
+  for(i=0;i<3;i++){var on=n[ky[i]]>0;
+   gloss(c,bx[i],342,88,56,10,on?'#ffd43b':'#90a4ae',on?'#e8590c':'#546e7a');
+   txt(c,nm[i],bx[i]+44,360,14,'#fff');txt(c,'×'+n[ky[i]]+' = '+FL_PRICE[ky[i]],bx[i]+44,380,11,'#fff')}
+  if(flMustBuy(S,me)&&S.turn==me)txt(c,'ورقك خلص! دوس على صورة عشان تشتري ورق تاني',180,424,12,'#ff8787');
+  else{gloss(c,20,410,140,56,12,S.turn==me?'#51cf66':'#90a4ae',S.turn==me?'#2b8a3e':'#546e7a');
+   txt(c,'ارمي ورقة',90,436,16,'#fff');txt(c,'('+S.hands[me].length+')',90,452,11,'#fff')}
+  txt(c,bsNameFl(S,env,me)+': '+S.hands[me].length+' ورقة',250,440,13,'#fff','left');
+  env.score('أنت '+S.hands[me].length+' : '+S.hands[op].length)}}));
 /* ===== Dominoes ===== */
 (function(){function ends(S){return S.ch.length?[S.ch[0][0],S.ch[S.ch.length-1][1]]:null}
  function can(S,t){var e=ends(S);if(!e)return[2];var o=[];if(t[0]==e[0]||t[1]==e[0])o.push(0);if(t[0]==e[1]||t[1]==e[1])o.push(1);return o}
